@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dog Fresh Food Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+    }
+    .font-display {
+      font-family: 'Fredoka', 'Noto Sans TC', sans-serif;
+    }
+    body {
+      background-color: #feded3;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg transform='translate(45 45) rotate(-14) scale(0.54) translate(-50 -50)' fill='%23ffffff' fill-opacity='0.48'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3Cg transform='translate(135 135) rotate(16) scale(0.54) translate(-50 -50)' fill='%23ffffff' fill-opacity='0.48'%3E%3Cellipse cx='28' cy='44' rx='5.5' ry='7.5' transform='rotate(-22 28 44)'/%3E%3Cellipse cx='41' cy='33' rx='5.5' ry='8' transform='rotate(-8 41 33)'/%3E%3Cellipse cx='59' cy='33' rx='5.5' ry='8' transform='rotate(8 59 33)'/%3E%3Cellipse cx='72' cy='44' rx='5.5' ry='7.5' transform='rotate(22 72 44)'/%3E%3Cpath d='M50 47c7 0 15 8 15 16 0 6-5 9-10 8-3-.5-4-2-5-2s-2 1.5-5 2c-5 1-10-2-10-8 0-8 8-16 15-16z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      background-repeat: repeat;
+      animation: pawWalk 22s linear infinite;
+      color: #4a342a;
+      margin: 0;
+      padding: 40px 20px 64px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    @keyframes pawWalk {
+      from { background-position: 0 0; }
+      to { background-position: 180px 180px; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dp-card {
+      background: #fffaf7;
+      border-radius: 35px;
+      border: 1px solid rgba(92, 64, 51, 0.14);
+      box-shadow: 0 16px 40px rgba(92, 64, 51, 0.08);
+      animation: fadeInUp 0.6s ease-out;
+    }
+    .dp-subcard {
+      background: #ffffff;
+      border-radius: 22px;
+      border: 1px solid rgba(92, 64, 51, 0.14);
+    }
+    .dp-input {
+      background-color: rgba(254, 222, 211, 0.28);
+      border: 1px solid rgba(92, 64, 51, 0.18);
+      border-radius: 15px;
+      color: #4a342a;
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .dp-input::placeholder {
+      color: #a89088;
+    }
+    .dp-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #5c4033;
+      box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.08);
+    }
+    .dp-input-wrap:focus-within {
+      background-color: #ffffff;
+      border-color: #5c4033;
+      box-shadow: 0 0 0 3px rgba(92, 64, 51, 0.08);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(to right, #5c4033 var(--ratio-pct, 100%), rgba(254, 222, 211, 0.9) var(--ratio-pct, 100%));
+      border: 1px solid rgba(92, 64, 51, 0.1);
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: transparent;
+    }
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: transparent;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 38px;
+      height: 38px;
+      margin-top: -15px;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: grab;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      filter: drop-shadow(0 2px 4px rgba(92, 64, 51, 0.2));
+      transition: transform 0.15s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27%235c4033%27%3E%3Cpath d=%27M18.5 7c-1.1 0-2 .7-2.3 1.7-.4-.2-.9-.2-1.4-.2H9.2c-.5 0-1 0-1.4.2C7.5 7.7 6.6 7 5.5 7 4.1 7 3 8.1 3 9.5c0 .9.5 1.7 1.2 2.1-.7.4-1.2 1.2-1.2 2.1C3 15.1 4.1 16.2 5.5 16.2c1.1 0 2-.7 2.3-1.7.4.2.9.2 1.4.2h5.6c.5 0 1 0 1.4-.2.3 1 1.2 1.7 2.3 1.7 1.4 0 2.5-1.1 2.5-2.5 0-.9-.5-1.7-1.2-2.1.7-.4 1.2-1.2 1.2-2.1C21 8.1 19.9 7 18.5 7z%27/%3E%3C/svg%3E");
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+    input[type="range"]::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.02);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 38px;
+      height: 38px;
+      background-color: transparent;
+      border: none;
+      box-shadow: none;
+      cursor: grab;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      filter: drop-shadow(0 2px 4px rgba(92, 64, 51, 0.2));
+      transition: transform 0.15s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27%235c4033%27%3E%3Cpath d=%27M18.5 7c-1.1 0-2 .7-2.3 1.7-.4-.2-.9-.2-1.4-.2H9.2c-.5 0-1 0-1.4.2C7.5 7.7 6.6 7 5.5 7 4.1 7 3 8.1 3 9.5c0 .9.5 1.7 1.2 2.1-.7.4-1.2 1.2-1.2 2.1C3 15.1 4.1 16.2 5.5 16.2c1.1 0 2-.7 2.3-1.7.4.2.9.2 1.4.2h5.6c.5 0 1 0 1.4-.2.3 1 1.2 1.7 2.3 1.7 1.4 0 2.5-1.1 2.5-2.5 0-.9-.5-1.7-1.2-2.1.7-.4 1.2-1.2 1.2-2.1C21 8.1 19.9 7 18.5 7z%27/%3E%3C/svg%3E");
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.45;
+    }
+    .bone-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .bone-list li {
+      position: relative;
+      padding-left: 22px;
+    }
+    .bone-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27%235c4033%27%3E%3Cpath d=%27M18.5 7c-1.1 0-2 .7-2.3 1.7-.4-.2-.9-.2-1.4-.2H9.2c-.5 0-1 0-1.4.2C7.5 7.7 6.6 7 5.5 7 4.1 7 3 8.1 3 9.5c0 .9.5 1.7 1.2 2.1-.7.4-1.2 1.2-1.2 2.1C3 15.1 4.1 16.2 5.5 16.2c1.1 0 2-.7 2.3-1.7.4.2.9.2 1.4.2h5.6c.5 0 1 0 1.4-.2.3 1 1.2 1.7 2.3 1.7 1.4 0 2.5-1.1 2.5-2.5 0-.9-.5-1.7-1.2-2.1.7-.4 1.2-1.2 1.2-2.1C21 8.1 19.9 7 18.5 7z%27/%3E%3C/svg%3E");
+    }
+    .warn-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .warn-list li {
+      position: relative;
+      padding-left: 22px;
+    }
+    .warn-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 3px;
+      width: 15px;
+      height: 15px;
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235c4033%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z%27/%3E%3Cline x1=%2712%27 y1=%279%27 x2=%2712%27 y2=%2713%27/%3E%3Cline x1=%2712%27 y1=%2717%27 x2=%2712.01%27 y2=%2717%27/%3E%3C/svg%3E");
+    }
+    select.custom-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="max-w-[960px] mx-auto space-y-6">
+    <!-- 頂部品牌標題（呼應 Dog Profile Pro） -->
+    <header class="text-center pt-2 pb-1">
+      <h1 class="font-display text-4xl sm:text-[46px] font-semibold text-[#5c4033] tracking-tight leading-tight">
+        Dog Fresh Food Calculator
+      </h1>
+      <span class="block text-[#a89088] text-[13px] mt-1.5 tracking-wide">Made by Poppy H.</span>
+    </header>
+
+    <!-- 狗狗檔案 -->
+    <section class="dp-card p-6 sm:p-10">
+      <h2 class="font-display text-3xl sm:text-[36px] font-semibold text-[#5c4033] text-center leading-tight mb-7">
+        狗狗檔案
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+        <!-- 左側毛孩名片卡 -->
+        <div class="md:col-span-4 dp-subcard p-6 flex flex-col items-center justify-center text-center">
+          <label for="dogAvatarInput" class="relative shrink-0 cursor-pointer group">
+            <div id="dogAvatarPreview" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-[#fffaf7] ring-4 ring-[#feded3] shadow-[0_8px_24px_rgba(92,64,51,0.12)] flex items-center justify-center overflow-hidden transition group-hover:ring-[#5c4033]/30">
+              <svg class="w-16 h-16 text-[#5c4033]/80" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <!-- 左耳 -->
+                <path d="M18 22 C11 22, 9 32, 13 38 C15 41, 18 39, 19 35" fill="#feded3"/>
+                <!-- 右耳 -->
+                <path d="M46 22 C53 22, 55 32, 51 38 C49 41, 46 39, 45 35" fill="#feded3"/>
+                <!-- 頭型 -->
+                <path d="M18 24 C18 15, 46 15, 46 24 L46 36 C46 46, 39 51, 32 51 C25 51, 18 46, 18 36 Z" fill="#fffaf7"/>
+                <!-- 眼睛 -->
+                <circle cx="26" cy="30" r="2.1" fill="currentColor" stroke="none"/>
+                <circle cx="38" cy="30" r="2.1" fill="currentColor" stroke="none"/>
+                <!-- 鼻子 -->
+                <path d="M29.5 36.5 C29.5 35, 34.5 35, 34.5 36.5 C34.5 38.2, 32 39.5, 32 39.5 C32 39.5, 29.5 38.2, 29.5 36.5 Z" fill="currentColor" stroke="none"/>
+                <!-- 嘴巴 -->
+                <path d="M32 39.5 L32 42.5"/>
+                <path d="M27.5 42.5 C29 44.5, 31 44, 32 42.5 C33 44, 35 44.5, 36.5 42.5"/>
+              </svg>
+            </div>
+            <!-- 右下角相機 icon -->
+            <span class="absolute bottom-0.5 right-0.5 w-9 h-9 rounded-full bg-[#5c4033] group-hover:bg-[#473026] text-[#fffaf7] border-[3px] border-[#fffaf7] shadow-md flex items-center justify-center transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </span>
+            <input id="dogAvatarInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <div id="profileCardName" class="mt-4 font-display text-xl font-semibold text-[#5c4033] truncate max-w-full">毛孩檔案</div>
+          <div id="profileCardMeta" class="mt-1 text-xs font-medium text-[#8a736b]">點擊相機上傳頭貼</div>
+        </div>
+
+        <!-- 右側表單面板 -->
+        <div class="md:col-span-8 dp-subcard p-6 sm:p-7">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
+            <div>
+              <label for="dogName" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="6.5" cy="9" rx="1.6" ry="2.3" transform="rotate(-18 6.5 9)"/>
+                  <ellipse cx="10.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(-6 10.2 6.2)"/>
+                  <ellipse cx="14.2" cy="6.2" rx="1.6" ry="2.4" transform="rotate(6 14.2 6.2)"/>
+                  <ellipse cx="17.8" cy="9" rx="1.6" ry="2.3" transform="rotate(18 17.8 9)"/>
+                  <path d="M12 11.2c2.5 0 5 2.4 5 5.2 0 1.8-1.4 2.8-3 2.5-.9-.2-1.4-.7-2-.7s-1.1.5-2 .7c-1.6.3-3-.7-3-2.5 0-2.8 2.5-5.2 5-5.2z"/>
+                </svg>
+                <span>名字</span>
+              </label>
+              <input id="dogName" type="text" placeholder="狗狗的名字"
+                class="dp-input w-full h-[46px] px-3.5 text-[14.5px]" />
+            </div>
+            <div>
+              <label for="dogWeight" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 28 22" fill="none" stroke="#5c4033" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+                  <g transform="rotate(-14 14 11)">
+                    <path d="M7.5 10.5C5.8 10.5 4.5 9.2 4.5 7.8C4.5 6.2 5.9 5 7.5 5C8.8 5 9.9 5.9 10.3 7.1H17.7C18.1 5.9 19.2 5 20.5 5C22.1 5 23.5 6.2 23.5 7.8C23.5 9.2 22.2 10.5 20.5 10.5C22.2 10.5 23.5 11.8 23.5 13.2C23.5 14.8 22.1 16 20.5 16C19.2 16 18.1 15.1 17.7 13.9H10.3C9.9 15.1 8.8 16 7.5 16C5.9 16 4.5 14.8 4.5 13.2C4.5 11.8 5.8 10.5 7.5 10.5Z"/>
+                  </g>
+                </svg>
+                <span>體重 (kg)</span>
+              </label>
+              <input id="dogWeight" type="number" step="0.5" min="0.5" placeholder="例如：8.5"
+                class="dp-input w-full h-[46px] px-3.5 text-[14.5px] tabular-nums" />
+            </div>
+            <div>
+              <label for="lifeStage" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="10.5" width="16" height="9.5" rx="2.5"/>
+                  <path d="M4 14.5c1.5 1.2 2.5 1.2 4 0s2.5-1.2 4 0 2.5 1.2 4 0 2.5-1.2 4 0"/>
+                  <path d="M12 10.5V7"/>
+                  <path d="M12 3.2c1.2 1.2 1.2 2.6 0 3.2-1.2-.6-1.2-2 0-3.2z"/>
+                </svg>
+                <span>年紀（歲）</span>
+              </label>
+              <input id="lifeStage" type="number" min="0" step="0.5" placeholder="請輸入歲數（例如：3）"
+                class="dp-input w-full h-[46px] px-3.5 text-[14.5px] tabular-nums" />
+            </div>
+            <div>
+              <label for="activity" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2.5L4.5 13.5h6.5l-1 8 9.5-11.5h-6.5l0-7.5z"/>
+                </svg>
+                <span>活動量</span>
+              </label>
+              <div class="relative">
+                <select id="activity"
+                  class="custom-select dp-input w-full h-[46px] pl-3.5 pr-10 text-[14.5px] cursor-pointer">
+                  <option value="" disabled>請選擇活動量</option>
+                  <option value="very_low">幾乎不外出</option>
+                  <option value="low">30 分鐘 / 天</option>
+                  <option value="normal">30～90 分鐘 / 天</option>
+                  <option value="moderate_high">1.5 小時以上 / 天</option>
+                  <option value="high">高強度訓練</option>
+                </select>
+                <svg class="w-4 h-4 text-[#5c4033]/70 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+            <div>
+              <label for="dogSize" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="8" rx="2"/>
+                  <path d="M7 8v3M11 8v2M15 8v3M19 8v2"/>
+                </svg>
+                <span>體型</span>
+              </label>
+              <div class="relative">
+                <select id="dogSize"
+                  class="custom-select dp-input w-full h-[46px] pl-3.5 pr-10 text-[14.5px] cursor-pointer">
+                  <option value="" disabled selected>請選擇體型</option>
+                  <option value="toy">超小型（2 公斤以下）</option>
+                  <option value="mini">迷你型（2～4 公斤）</option>
+                  <option value="small">小型（4～7 公斤）</option>
+                  <option value="small_medium">偏大小型（7～11 公斤）</option>
+                  <option value="medium">中型（11～18 公斤）</option>
+                  <option value="medium_large">偏大中型（18～25 公斤）</option>
+                  <option value="large">大型（25～40 公斤）</option>
+                  <option value="giant">超大型（40 公斤以上）</option>
+                </select>
+                <svg class="w-4 h-4 text-[#5c4033]/70 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+            <div class="relative">
+              <label for="dogNotes" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 4H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9l-5-5z"/>
+                  <path d="M14 4v5h5"/>
+                  <path d="M8.5 13h7M8.5 16.5h4.5"/>
+                </svg>
+                <span>備註</span>
+              </label>
+              <div class="relative">
+                <input id="dogNotes" type="text" placeholder="請輸入或選擇備註"
+                  class="dp-input w-full h-[46px] pl-3.5 pr-10 text-[14.5px]" />
+                <button id="noteDropdownBtn" type="button" aria-label="展開備註選單" aria-expanded="false"
+                  class="absolute right-0 top-0 bottom-0 w-10 flex items-center justify-center text-[#5c4033]/70 hover:text-[#5c4033] transition cursor-pointer">
+                  <svg id="noteDropdownChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="noteDropdownMenu" class="hidden absolute z-20 left-0 right-0 mt-1.5 bg-[#fffaf7] border border-[#5c4033]/20 rounded-[15px] shadow-[0_12px_28px_rgba(92,64,51,0.14)] py-1.5 max-h-56 overflow-y-auto">
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>急性胰臟炎</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>慢性胰臟炎</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>慢性腎臟病</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>心臟病</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>急性腸胃炎</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>泌尿道結石</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>糖尿病</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+                <button type="button" class="note-tag w-full flex items-center justify-between px-3.5 py-2 text-sm text-[#4a342a] hover:bg-[#feded3]/55 transition cursor-pointer"><span>肝臟疾病</span><span class="note-check hidden text-[#5c4033] text-xs font-semibold">✓</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 熱量計算 -->
+    <section class="dp-card p-6 sm:p-10">
+      <h2 class="font-display text-3xl sm:text-[36px] font-semibold text-[#5c4033] text-center leading-tight mb-7">
+        熱量計算
+      </h2>
+
+      <!-- 控制面板 -->
+      <div class="dp-subcard p-6 sm:p-7">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- 左側：混餵比例滑桿 + 快速切換 -->
+          <div class="md:col-span-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <label for="freshRatio" class="flex items-center gap-1.5 text-[14px] font-semibold text-[#6e554b]">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 12h16"/>
+                  <path d="M5 12c0 4.5 3.1 7 7 7s7-2.5 7-7"/>
+                  <path d="M8.5 8.5c.8-1 2.1-1.5 3.5-1.5s2.7.5 3.5 1.5"/>
+                </svg>
+                <span>飼料和鮮食比例</span>
+              </label>
+              <span id="freshRatioLabel" class="text-xs font-semibold px-3.5 py-1 rounded-full bg-[#feded3] border border-[#5c4033]/20 text-[#5c4033] tabular-nums">
+                100% 鮮食 / 0% 飼料
+              </span>
+            </div>
+            <div class="px-1 py-2">
+              <input id="freshRatio" type="range" min="0" max="100" step="10" class="w-full cursor-pointer" style="--ratio-pct: 100%;" />
+            </div>
+            <!-- 快速比例按鈕（呼應 dog-profile pet-pill） -->
+            <div class="flex items-center justify-between gap-2 mt-3">
+              <button type="button" data-ratio="0" class="ratio-preset text-[12px] font-semibold px-3.5 py-1.5 rounded-full border border-[#5c4033]/20 bg-[#fffaf7] text-[#6e554b] hover:bg-[#feded3] hover:text-[#5c4033] transition cursor-pointer">全飼料 0%</button>
+              <button type="button" data-ratio="50" class="ratio-preset text-[12px] font-semibold px-3.5 py-1.5 rounded-full border border-[#5c4033]/20 bg-[#fffaf7] text-[#6e554b] hover:bg-[#feded3] hover:text-[#5c4033] transition cursor-pointer">各半 50%</button>
+              <button type="button" data-ratio="100" class="ratio-preset text-[12px] font-semibold px-3.5 py-1.5 rounded-full bg-[#5c4033] border border-[#5c4033] text-[#fffaf7] transition cursor-pointer">全鮮食 100%</button>
+            </div>
+          </div>
+
+          <!-- 右側：飼料熱量輸入 -->
+          <div class="md:col-span-4 md:border-l md:border-[#5c4033]/12 md:pl-6">
+            <label for="kibbleKcal" class="flex items-center gap-1.5 text-[13.5px] font-semibold text-[#6e554b] mb-2">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="#5c4033" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3c2 2.5 5 5.3 5 9a5 5 0 0 1-10 0c0-2 1-4 2.3-5.6.3 1.4 1.1 2.2 1.9 2.4-.2-2 .2-3.9.8-5.8z"/>
+              </svg>
+              <span>飼料熱量標示</span>
+            </label>
+            <div class="dp-input-wrap relative flex items-center bg-[#feded3]/[0.28] border border-[#5c4033]/[0.18] rounded-[15px] transition overflow-hidden">
+              <input id="kibbleKcal" type="number" min="100" placeholder="360"
+                class="w-full h-[46px] pl-3.5 pr-2 text-base font-semibold bg-transparent text-[#4a342a] placeholder-[#a89088] focus:outline-none tabular-nums" />
+              <span class="shrink-0 pr-3.5 text-xs font-semibold text-[#8a736b]">kcal / 100g</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 熱量結果 KPI 卡片（呼應 dog-profile care-stat-card） -->
+      <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="bg-[#feded3]/[0.42] rounded-[18px] p-5 border border-[#5c4033]/[0.16] flex flex-col justify-between items-center text-center">
+          <div class="min-h-[2.25rem] flex items-center justify-center text-xs text-[#6e554b] font-semibold leading-snug">基礎代謝<br>（RER）</div>
+          <div id="rerValue" class="font-display font-semibold text-[#5c4033] text-[22px] sm:text-2xl mt-2 tabular-nums">—</div>
+        </div>
+        <div class="bg-[#feded3]/[0.42] rounded-[18px] p-5 border border-[#5c4033]/[0.16] flex flex-col justify-between items-center text-center">
+          <div class="min-h-[2.25rem] flex items-center justify-center text-xs text-[#6e554b] font-semibold leading-snug">每日需求<br>（DER）</div>
+          <div id="derValue" class="font-display font-semibold text-[#5c4033] text-[22px] sm:text-2xl mt-2 tabular-nums">—</div>
+        </div>
+        <div class="bg-[#feded3]/[0.78] rounded-[18px] p-5 border-[1.5px] border-[#5c4033] flex flex-col justify-between items-center text-center shadow-[0_6px_16px_rgba(92,64,51,0.1)]">
+          <div class="min-h-[2.25rem] flex items-center justify-center text-xs text-[#5c4033] font-semibold">鮮食建議</div>
+          <div id="freshTargetKcal" class="font-display font-semibold text-[#5c4033] text-[22px] sm:text-2xl mt-2 tabular-nums">—</div>
+        </div>
+        <div class="bg-[#feded3]/[0.42] rounded-[18px] p-5 border border-[#5c4033]/[0.16] flex flex-col justify-between items-center text-center">
+          <div class="min-h-[2.25rem] flex items-center justify-center text-xs text-[#6e554b] font-semibold">搭配飼料建議</div>
+          <div id="kibbleTargetGrams" class="font-display font-semibold text-[#5c4033] text-[22px] sm:text-2xl mt-2 tabular-nums">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 狗狗鮮食食材 -->
+    <section class="dp-card p-6 sm:p-10">
+      <h2 class="font-display text-3xl sm:text-[36px] font-semibold text-[#5c4033] text-center leading-tight mb-6">
+        狗狗鮮食食材
+      </h2>
+
+      <!-- 搜尋與分類控制列（呼應 dog-profile tab-nav） -->
+      <div class="space-y-4 mb-6">
+        <!-- 搜尋列 -->
+        <div class="max-w-lg mx-auto">
+          <div class="dp-input-wrap relative flex items-center bg-[#feded3]/[0.28] rounded-full border border-[#5c4033]/[0.18] transition">
+            <svg class="w-4 h-4 text-[#5c4033]/75 ml-4 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input id="foodGuideSearch" type="text" placeholder="搜尋食材或關鍵字（例如：鮭魚、洋蔥、鋅）"
+              class="w-full h-[46px] pl-3 pr-2 text-sm bg-transparent rounded-full text-[#4a342a] placeholder-[#a89088] focus:outline-none" />
+            <span id="searchMatchBadge" class="hidden shrink-0 text-[11px] font-semibold px-2.5 py-0.5 mr-1 rounded-full bg-[#feded3] border border-[#5c4033]/20 text-[#5c4033] whitespace-nowrap"></span>
+            <button id="foodSearchClear" type="button" aria-label="清除搜尋"
+              class="hidden shrink-0 w-7 h-7 mr-2 rounded-full flex items-center justify-center text-[#8a736b] hover:bg-[#feded3] hover:text-[#5c4033] transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 整合式分段分類列 -->
+        <div class="flex justify-center">
+          <div id="foodCategoryTabs" class="inline-flex flex-wrap justify-center gap-1.5 bg-[#feded3]/[0.52] p-1.5 rounded-[18px] border border-[#5c4033]/[0.14]">
+            <button data-cat="cat1" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-[#5c4033] text-[#fffaf7] shadow-[0_4px_12px_rgba(92,64,51,0.16)] transition cursor-pointer">肉類、海鮮與蛋</button>
+            <button data-cat="cat2" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-transparent text-[#6e554b] hover:bg-[#feded3]/70 hover:text-[#5c4033] transition cursor-pointer">內臟</button>
+            <button data-cat="cat3" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-transparent text-[#6e554b] hover:bg-[#feded3]/70 hover:text-[#5c4033] transition cursor-pointer">蔬菜 / 菇 / 藻</button>
+            <button data-cat="cat4" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-transparent text-[#6e554b] hover:bg-[#feded3]/70 hover:text-[#5c4033] transition cursor-pointer">澱粉</button>
+            <button data-cat="cat5" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-transparent text-[#6e554b] hover:bg-[#feded3]/70 hover:text-[#5c4033] transition cursor-pointer">油脂</button>
+            <button data-cat="cat6" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-transparent text-[#6e554b] hover:bg-[#feded3]/70 hover:text-[#5c4033] transition cursor-pointer">水果與堅果</button>
+            <button data-cat="cat7" class="food-tab px-3.5 py-2 rounded-[13px] text-xs sm:text-[13.5px] font-semibold bg-transparent text-[#6e554b] hover:bg-[#feded3]/70 hover:text-[#5c4033] transition cursor-pointer">必備營養</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 搜尋無結果提示 -->
+      <div id="foodSearchEmpty" class="hidden dp-subcard py-10 px-6 text-center">
+        <p class="text-sm font-semibold text-[#5c4033]">找不到符合關鍵字的食材</p>
+        <p class="text-xs text-[#8a736b] mt-1">試試其他名稱，例如：鮭魚、雞胸、南瓜、洋蔥</p>
+      </div>
+
+      <div id="foodGuidePanels" class="space-y-8">
+      <!-- 肉類、海鮮與蛋 -->
+      <div data-panel="cat1" class="food-panel">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">肉類、海鮮與蛋</h3>
+          </div>
+          <ul class="bone-list space-y-1 text-xs text-[#6e554b] sm:border-l sm:border-[#5c4033]/15 sm:pl-5"><li>佔總重約 50%～60%</li><li>生食 80/10/10 模型則含肌肉型內臟佔 80%</li><li>3 種以上蛋白質，分散單一胺基酸與補充微量元素</li></ul>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">豬肉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">腰內肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">大里肌</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">後腿瘦肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">腱子肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">低脂豬絞肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">梅花肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>五花肉、松阪肉、豬皮、豬蹄、豬油渣</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>維生素 B1 含量高</li><li>務必完全煮熟避免寄生蟲與細菌</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">雞肉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞胸肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞里肌</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">去皮雞腿肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞絞肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>雞皮、雞屁股、帶骨雞翅、雞爪、雞脖</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>雞胸低脂好消化</li><li>雞腿鐵與脂肪略高、適口性佳</li><li>但為常見過敏原之一</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">鴨肉與鵝肉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴨胸</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴨腿瘦肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鵝胸肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>鴨皮、鵝皮</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>皆需要去皮</li><li>常作為雞肉過敏的替代蛋白質</li><li>鐵含量較雞肉高</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">火雞與鳥類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">火雞胸肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">火雞腿</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鵪鶉肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">乳鴿肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>皮、骨頭</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>皆需要去皮、去骨</li><li>優質低敏白肉，脂肪極低</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">牛肉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛腱</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛後腿肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">菲力</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">沙朗</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">板腱</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛絞肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>牛五花、牛腩、牛肋條、霜降肉</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>皆需要去除油質、筋</li><li>富含鐵、鋅、維生素 B12</li><li>熱量高於白肉</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">羊肉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊腿肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊肩瘦肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊里肌</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊絞肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>羊排、羊腩</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>富含左旋肉鹼、鐵與鋅</li><li>脂肪與熱量較高</li><li>肥胖或胰臟炎犬需控制份量</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">特殊紅肉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鹿肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">袋鼠肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">兔肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">馬肉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">駝鳥肉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>帶骨部位、過度加工肉乾</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>屬於新奇蛋白質</li><li>用於嚴重食物過敏犬的排除飲食</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">脂肪魚類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鮭魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鯖魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">秋刀魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">沙丁魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">柳葉魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">竹筴魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">香魚</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>生魚片、煙燻／鹽漬魚</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>富含 Omega-3（EPA／DHA）與維生素 D</li><li>務必全熟並徹底挑刺</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">白肉魚類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鯛魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鱈魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">比目魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">巴沙魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鱸魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">虱目魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鬼頭刀</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">旗魚</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>加工魚丸、甜不辣、蟹味棒</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>低脂、高消化率</li><li>適合腸胃弱或需控制體重／血脂的狗狗</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">甲殼與軟體海鮮</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蝦仁</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">干貝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蛤蜊</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牡蠣</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">淡菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">花枝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">透抽</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">魷魚</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>生食海鮮、蝦殼蟹殼、重金屬含量高的貝類</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>海鮮必須全熟並切碎</li><li>牡蠣少量補充可補足鋅缺口</li><li>過敏犬首次嘗試需小量測試</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">蛋類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞蛋</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴨蛋</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鵪鶉蛋</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>生蛋白含抗生物素蛋白 Avidin，會阻礙維生素 B7 吸收</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>完整蛋白質來源</li><li>蛋黃富含膽鹼與維生素 D</li><li>必須完全煮熟</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">肌肉型內臟</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞心</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴨心</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬心</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛心</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊心</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞胗</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴨胗</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛肚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬肚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛舌</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬舌</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬肺</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛肺</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>未洗淨的腸子、連帶脂肪的邊角</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>屬於平滑肌／橫紋肌</li><li>肺類營養密度低，多作零食或減重</li><li>心臟類是牛磺酸與輔酶 Q10 的天然來源</li><li>建議佔總肉量約 5%～10%</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">植物性蛋白</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">板豆腐</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">嫩豆腐</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">無糖豆漿</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">毛豆仁</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>油豆腐、豆皮、臭豆腐、豆腐乳、生黃豆</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>可偶爾替代少量肉類，但不能取代動物性蛋白</li><li>容易脹氣，腸胃敏感犬需少量</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 二、內臟 -->
+      <div data-panel="cat2" class="food-panel hidden">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">內臟</h3>
+          </div>
+          <ul class="bone-list space-y-1 text-xs text-[#6e554b] sm:border-l sm:border-[#5c4033]/15 sm:pl-5"><li>佔總重約 5%～10%</li><li>不可與心臟、胗、肚混淆</li></ul>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">肝臟類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞肝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴨肝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬肝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛肝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊肝</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">火雞肝</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>最多約 5%（勿長期超量）</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>維生素 A、B12、鐵、銅含量極高</li><li>維生素 A 為脂溶性，過量會中毒</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">腎臟類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬腎</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛腎</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊腎</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雞腎</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>與以下內臟合計約 5%</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>富含硒、維生素 B 群與微量元素</li><li>需白色筋膜</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">脾臟類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豬脾</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛脾</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羊脾</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>與上述其他內臟輪替</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>鐵質密度極高</li><li>有助補血</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">其他腺體與腦</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">胰臟</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">胸腺</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">腦</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">睾丸</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>偶爾少量輪替</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>腦部富含 DHA 但膽固醇與脂肪極高，胰臟炎與肥胖犬避開</li><li>胰臟提供天然消化酵素與特定微量元素</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 三、蔬菜纖維與菇藻類 -->
+      <div data-panel="cat3" class="food-panel hidden">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">蔬菜 / 菇 / 藻</h3>
+          </div>
+          <ul class="bone-list space-y-1 text-xs text-[#6e554b] sm:border-l sm:border-[#5c4033]/15 sm:pl-5"><li>佔約 20%～30%</li><li>狗狗缺乏分解纖維素細胞壁的酵素，蔬菜需洗淨、煮熟並切碎或打泥</li></ul>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">深綠色葉菜</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">青江菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">小白菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">A菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">油菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">地瓜葉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">空心菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芥藍菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">皇宮菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">小松菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芝麻葉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羅蔓生菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">美生菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">萵苣</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>菠菜、甜菜葉、瑞士甜菜結石體質犬少吃</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>提供葉酸、維生素 K、葉黃素與纖維</li><li>梗較粗的部分需切極碎</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">淺色葉菜與花菜</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">高麗菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">大白菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">娃娃菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">綠花椰菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">白花椰菜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">羽衣甘藍</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">抱子甘藍</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紫甘藍</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>吃太多容易脹氣</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>護腸胃、抗氧化物質豐富</li><li>花椰菜外皮需削掉</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">瓜果類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">櫛瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">小黃瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">大黃瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">冬瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">絲瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蒲瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">苦瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">佛手瓜</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>瓜類硬皮與粗籽</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>含水量高、熱量低、極好消化</li><li>減重期狗狗的最佳蔬菜選擇</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">茄科與豆莢類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">甜椒</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">番茄</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">四季豆</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">荷蘭豆</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">碗豆莢</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">秋葵</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">長豇豆</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>未熟綠番茄、番茄莖葉含茄鹼、辣椒</li><li>四季豆需煮熟</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>甜椒富含維生素 C</li><li>秋葵含黏液蛋白可保護胃壁</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">根莖與莖菜類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紅蘿蔔</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">白蘿蔔</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">西芹</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">牛蒡</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蓮藕（煮軟）</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">竹筍、蘆筍</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">甜菜根</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>洋蔥、青蔥、大蒜、韭菜、紅蔥頭</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>紅蘿蔔的 β-胡蘿蔔素需與少許油脂同吃</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">菇菌類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">香菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鴻喜菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">雪白菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">杏鮑菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">秀珍菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">黑木耳</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">白木耳</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">金針菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">舞菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">猴頭菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">草菇</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蘑菇</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>所有野生不明菇類</li><li>生菇類</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>必須全熟且切極短碎</li><li>富含多醣體與膳食纖維。</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">海藻類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">海帶</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">海帶芽</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紫菜、海苔</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">昆布</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>食用調味海苔</li><li>攝取切忌過量</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>主要用來補充天然碘（Iodine）</li><li>一次只需放一點點</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 四、澱粉 -->
+      <div data-panel="cat4" class="food-panel hidden">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">澱粉</h3>
+          </div>
+          <ul class="bone-list space-y-1 text-xs text-[#6e554b] sm:border-l sm:border-[#5c4033]/15 sm:pl-5"><li>佔總重約 10%～25%</li><li>非必須大量澱粉，減重犬可減比例改增加瓜果類</li></ul>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">根莖薯類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">黃地瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紅皮地瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紫心甘薯</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">南瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">馬鈴薯</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">山藥</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芋頭</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">樹薯</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>馬鈴薯發芽處與綠皮含龍葵鹼有毒</li><li>生芋頭會刺激口腔黏膜</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>南瓜富含果膠，對軟便與便秘都有效果</li><li>薯類升糖較緩、飽足感佳</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">全穀雜糧類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">糙米</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紫米</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紅米</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">燕麥片</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">藜麥</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">薏仁</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">小米</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蕎麥</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">高粱</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">玉米</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">栗子</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>生玉米芯、加糖即溶燕麥片</li><li>玉米需打成泥</li><li>藜麥需洗淨去皂素</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>保留較多 B 群與膳食纖維</li><li>務必煮到軟爛</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">精緻澱粉類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">白米飯</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">白粥</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">白吐司</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">義大利麵／通心粉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>含鹽／含鹼麵條、麵包糕點</li><li>白吐司只能極少量應急</li><li>義大利麵／通心粉需原味無鹽無醬</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>低纖維、極高消化率</li><li>適合拉肚子恢復期、術後或腸胃極度敏感的狗狗。</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">豆類澱粉</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">綠豆</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紅豆</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鷹嘴豆</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">扁豆</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">豌豆仁</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>未煮透的豆類</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>纖維極高易脹氣，偶爾少量</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 五、好油脂 -->
+      <div data-panel="cat5" class="food-panel hidden">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">油脂</h3>
+          </div>
+          <ul class="bone-list space-y-1 text-xs text-[#6e554b] sm:border-l sm:border-[#5c4033]/15 sm:pl-5"><li>佔總重約 3%～5%</li><li>佔總熱量約 20%～30%</li><li>全部在放涼後再拌入，勿高溫爆香</li></ul>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">海洋動物 Omega-3</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鮭魚油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鯖魚油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">沙丁魚油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鯷魚油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">鱈魚肝油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">磷蝦油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">綠唇貝油</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>EPA、DHA</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>最核心的油脂類，吸收率高於植物性 Omega-3</li><li>抗發炎、護膚毛與關節</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">微藻類 Omega-3</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">裂壺藻油（微藻油）</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>DHA（部分含 EPA）</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>素食與魚肉過敏犬的最佳替代選擇</li><li>重金屬風險極低</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">植物性 Omega-3</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">亞麻籽油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紫蘇籽油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">奇亞籽油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">大麻籽油</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>ALA</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>狗狗將 ALA 轉化為 EPA／DHA 的效率極低</li><li>不能完全取代魚油，僅作輔助輪替。</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">Omega-9 單元不飽和</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">特級初榨橄欖油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">苦茶油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">冷壓酪梨油</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>油酸（Omega-9）</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>穩定性較高</li><li>適合補充熱量與協助脂溶性維生素吸收</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">Omega-6 植物油</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">葵花籽油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">紅花籽油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">玉米油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">大豆油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">葡萄籽油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芝麻油</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>亞麻油酸（LA）</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>不需刻意大量補充</li><li>僅在吃極低脂白肉或特殊減重餐需時少量補足亞麻油酸</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">中鏈脂肪酸<br>（MCT）</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">初榨冷壓椰子油</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">純 MCT 油</span></div></td><td class="text-center align-middle py-3 px-4"><ul class="warn-list space-y-1.5 text-left inline-block"><li>月桂酸／辛酸／癸酸</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>熱量轉換快</li><li>偶爾少量輪替即可</li><li>胰臟炎、高血脂犬應避開</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 水果與堅果 -->
+      <div data-panel="cat6" class="food-panel hidden">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">水果與堅果</h3>
+          </div>
+          <ul class="bone-list space-y-1 text-xs text-[#6e554b] sm:border-l sm:border-[#5c4033]/15 sm:pl-5"><li>不超過每日總熱量 5%～10%</li><li>水果類糖分高，僅作零食</li><li>一律去皮、去籽、去核</li><li>堅果脂肪極高，必須打成極細粉或泥並微量給予</li></ul>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">水果類</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">藍莓</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蔓越莓</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">覆盆子</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">草莓</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">黑莓</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蘋果</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">水梨</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">木瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">香蕉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芭樂</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">奇異果</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">西瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">哈密瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">香瓜</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">火龍果</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">水蜜桃</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芒果</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">橘子</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">柳丁</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">柚子</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>葡萄、葡萄乾、楊桃、酪梨、櫻桃核與莖葉、梅、李、杏仁果核</li><li>去皮、去籽、去核</li><li>柑橘類去白膜</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>糖分較高，僅作點綴或零食</li><li>不超過每日總熱量 5%～10%</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">堅果與種子</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">奇亞籽</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">亞麻仁粉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">南瓜子</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">葵花籽仁</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">芝麻粉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">杏仁</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">腰果</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>夏威夷豆、黑胡桃、肉豆蔻</li><li>無調味無糖，製作成細粉或泥</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>脂肪極高，僅極微量給予</li><li>奇亞籽需先泡水膨脹</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- 必備營養 -->
+      <div data-panel="cat7" class="food-panel hidden">
+        <div class="dp-subcard px-5 py-4 mb-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <div class="flex items-center gap-2.5 shrink-0 sm:min-w-[148px]">
+            <span class="w-1.5 h-5 rounded-full bg-[#5c4033]"></span>
+            <h3 class="text-base sm:text-lg font-semibold text-[#5c4033]">必備營養</h3>
+          </div>
+          <p class="text-xs text-[#5c4033]/70 leading-relaxed sm:border-l sm:border-[#5c4033]/15 sm:pl-5">
+            儘管食材豐富但很難達標所有國際營養標準（AAFCO／NRC）
+          </p>
+        </div>
+        <div class="overflow-x-auto bg-white rounded-[22px] border border-[#5c4033]/[0.14] shadow-[0_6px_20px_rgba(92,64,51,0.05)]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#5c4033] text-[#fffaf7]">
+                <th class="py-3 px-4 font-medium w-[14%] text-center">類別</th>
+                <th class="py-3 px-4 font-medium w-[32%] text-center">食材</th>
+                <th class="py-3 px-4 font-medium w-[26%] text-center">注意事項</th>
+                <th class="py-3 px-4 font-medium w-[28%] text-left">特點</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#5c4033]/[0.12] text-[#4a342a]">
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">鈣質</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">碳酸鈣粉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">海藻鈣粉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">檸檬酸鈣粉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">烘乾磨細雞蛋殼粉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>須依肉類磷含量精算，調整鈣磷比至 1:1～2:1</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>每 1,000g 熟肉約需補充約 4～5g 蛋殼粉</li></ul></td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">維生素 D</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">維生素 D 補充劑</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">脂肪魚</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蛋黃</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>若很少吃脂肪魚或蛋黃，需額外補充</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">維生素 E</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">維生素 E 補充劑</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]">若有額外餵食魚油，體內維生素 E 消耗會加快，建議同步補充</td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">鋅<br>（Zinc）</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">熟牡蠣</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">犬用預混粉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>紅肉以外的鮮食幾乎都缺鋅</li><li>少量熟牡蠣可補足</li></ul></td>
+              </tr>
+              <tr>
+                <td class="text-center align-middle py-3 px-4 font-medium">碘<br>（Iodine）</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">海帶芽</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">海帶粉</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">犬用預混粉</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"><ul class="warn-list space-y-1.5 text-left inline-block"><li>切忌過量</li></ul></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]">僅需極少量即可補足天然碘</td>
+              </tr>
+              <tr class="bg-[#feded3]/[0.2]">
+                <td class="text-center align-middle py-3 px-4 font-medium">膽鹼與錳</td><td class="text-center align-middle py-3 px-4"><div class="flex flex-wrap justify-center gap-2"><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">蛋黃</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">肝臟（膽鹼）</span><span class="inline-block px-3.5 py-1.5 rounded-full bg-[#feded3]/[0.48] border border-[#5c4033]/[0.18] text-[#5c4033] text-sm font-semibold">綜合預混粉（錳）</span></div></td><td class="text-center align-middle py-3 px-4 text-[#4a342a]"></td><td class="text-left align-middle py-3 px-4 text-[#4a342a]"><ul class="bone-list space-y-1.5"><li>錳在一般肉菜中極低</li><li>使用預混粉一次補齊最安全</li></ul></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // ===== 狗狗鮮食食材：分段分類切換與即時搜尋 =====
+      const tabs = document.querySelectorAll(".food-tab");
+      const panels = document.querySelectorAll(".food-panel");
+      const searchInput = document.getElementById("foodGuideSearch");
+      const searchClear = document.getElementById("foodSearchClear");
+      const searchBadge = document.getElementById("searchMatchBadge");
+      const searchEmpty = document.getElementById("foodSearchEmpty");
+      let currentCat = "cat1";
+
+      function activateTab(cat) {
+        currentCat = cat;
+        tabs.forEach((btn) => {
+          const isActive = btn.dataset.cat === cat;
+          btn.classList.toggle("bg-[#5c4033]", isActive);
+          btn.classList.toggle("text-[#fffaf7]", isActive);
+          btn.classList.toggle("shadow-[0_4px_12px_rgba(92,64,51,0.16)]", isActive);
+          btn.classList.toggle("bg-transparent", !isActive);
+          btn.classList.toggle("text-[#6e554b]", !isActive);
+          btn.classList.toggle("hover:bg-[#feded3]/70", !isActive);
+          btn.classList.toggle("hover:text-[#5c4033]", !isActive);
+        });
+        panels.forEach((p) => {
+          p.classList.toggle("hidden", p.dataset.panel !== cat);
+        });
+        if (searchEmpty) searchEmpty.classList.add("hidden");
+      }
+
+      function applySearch() {
+        if (!searchInput) return;
+        const q = searchInput.value.trim().toLowerCase();
+        if (searchClear) searchClear.classList.toggle("hidden", !q);
+        if (!q) {
+          if (searchBadge) searchBadge.classList.add("hidden");
+          if (searchEmpty) searchEmpty.classList.add("hidden");
+          panels.forEach((p) => p.querySelectorAll("tbody tr").forEach((tr) => (tr.style.display = "")));
+          activateTab(currentCat);
+          return;
+        }
+        let totalMatches = 0;
+        panels.forEach((p) => {
+          const rows = p.querySelectorAll("tbody tr");
+          let hasMatch = false;
+          rows.forEach((tr) => {
+            const match = tr.textContent.toLowerCase().includes(q);
+            tr.style.display = match ? "" : "none";
+            if (match) {
+              hasMatch = true;
+              totalMatches += 1;
+            }
+          });
+          p.classList.toggle("hidden", !hasMatch);
+        });
+        if (searchBadge) {
+          searchBadge.textContent = `${totalMatches} 筆`;
+          searchBadge.classList.toggle("hidden", totalMatches === 0);
+        }
+        if (searchEmpty) {
+          searchEmpty.classList.toggle("hidden", totalMatches > 0);
+        }
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (searchInput) searchInput.value = "";
+          if (searchClear) searchClear.classList.add("hidden");
+          if (searchBadge) searchBadge.classList.add("hidden");
+          if (searchEmpty) searchEmpty.classList.add("hidden");
+          panels.forEach((p) => p.querySelectorAll("tbody tr").forEach((tr) => (tr.style.display = "")));
+          activateTab(btn.dataset.cat);
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applySearch);
+      }
+      if (searchClear && searchInput) {
+        searchClear.addEventListener("click", () => {
+          searchInput.value = "";
+          applySearch();
+          searchInput.focus();
+        });
+      }
+
+      // ===== 狗狗檔案、頭像上傳與熱量計算（支援 http:// 與 file:// 直接開啟） =====
+      const STORAGE_KEY = "dog_fresh_food_profile";
+      const ACTIVITY_MULTIPLIER = {
+        very_low: 0.8,
+        low: 0.9,
+        normal: 1.0,
+        moderate_high: 1.15,
+        high: 1.25,
+      };
+      const DEFAULT_PROFILE = {
+        name: "",
+        weight: "",
+        lifeStage: "",
+        activity: "normal",
+        size: "",
+        notes: "",
+        freshRatio: 100,
+        kibbleKcalPer100g: 360,
+      };
+
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_PROFILE };
+          const parsed = JSON.parse(raw);
+          // 清理舊版非數字的年齡代碼（如 puppy_older）
+          if (parsed.lifeStage && isNaN(Number(parsed.lifeStage))) {
+            parsed.lifeStage = "";
+          }
+          return { ...DEFAULT_PROFILE, ...parsed };
+        } catch (e) {
+          return { ...DEFAULT_PROFILE };
+        }
+      }
+
+      const profile = loadProfile();
+
+      function saveProfile() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        } catch (e) {}
+      }
+
+      const dogNameEl = document.getElementById("dogName");
+      const dogWeightEl = document.getElementById("dogWeight");
+      const lifeStageEl = document.getElementById("lifeStage");
+      const activityEl = document.getElementById("activity");
+      const dogSizeEl = document.getElementById("dogSize");
+      const ratioSlider = document.getElementById("freshRatio");
+      const kibbleKcalEl = document.getElementById("kibbleKcal");
+
+      const cardNameEl = document.getElementById("profileCardName");
+      const cardMetaEl = document.getElementById("profileCardMeta");
+      const presetBtns = document.querySelectorAll(".ratio-preset");
+
+      const rerEl = document.getElementById("rerValue");
+      const derEl = document.getElementById("derValue");
+      const ratioLabelEl = document.getElementById("freshRatioLabel");
+      const freshTargetEl = document.getElementById("freshTargetKcal");
+      const kibbleTargetEl = document.getElementById("kibbleTargetGrams");
+
+      // 初始化欄位值
+      if (dogNameEl) dogNameEl.value = profile.name ?? "";
+      if (dogWeightEl) dogWeightEl.value = profile.weight ?? "";
+      if (lifeStageEl) lifeStageEl.value = profile.lifeStage ?? "";
+      if (activityEl) activityEl.value = profile.activity || "normal";
+      if (dogSizeEl) dogSizeEl.value = profile.size ?? "";
+      if (ratioSlider) ratioSlider.value = profile.freshRatio ?? 100;
+      if (kibbleKcalEl) kibbleKcalEl.value = profile.kibbleKcalPer100g ?? 360;
+
+      function syncProfileCard() {
+        if (cardNameEl && dogNameEl) {
+          cardNameEl.textContent = dogNameEl.value.trim() || "毛孩檔案";
+        }
+        if (cardMetaEl) {
+          const bits = [];
+          const w = dogWeightEl ? dogWeightEl.value.trim() : "";
+          const age = lifeStageEl ? lifeStageEl.value.trim() : "";
+          if (w) bits.push(`${w} kg`);
+          if (age) bits.push(`${age} 歲`);
+          cardMetaEl.textContent = bits.length > 0 ? bits.join(" · ") : "點擊相機上傳頭貼";
+        }
+      }
+
+      function syncRatioUI() {
+        if (!ratioSlider) return;
+        const val = Math.min(100, Math.max(0, Number(ratioSlider.value) || 0));
+        ratioSlider.style.setProperty("--ratio-pct", `${val}%`);
+        presetBtns.forEach((btn) => {
+          const active = Number(btn.dataset.ratio) === val;
+          btn.classList.toggle("bg-[#5c4033]", active);
+          btn.classList.toggle("border-[#5c4033]", active);
+          btn.classList.toggle("text-[#fffaf7]", active);
+          btn.classList.toggle("bg-[#fffaf7]", !active);
+          btn.classList.toggle("border-[#5c4033]/20", !active);
+          btn.classList.toggle("text-[#6e554b]", !active);
+          btn.classList.toggle("hover:bg-[#feded3]", !active);
+          btn.classList.toggle("hover:text-[#5c4033]", !active);
+        });
+      }
+
+      function getAgeFactor(ageRaw) {
+        if (ageRaw === "" || ageRaw === null || ageRaw === undefined) return 1.6;
+        const age = Number(ageRaw);
+        if (isNaN(age)) return 1.6;
+        if (age >= 0 && age < 0.35) return 3.0;   // 4 個月以下幼犬
+        if (age >= 0.35 && age < 1) return 2.0;   // 4～12 個月幼犬
+        if (age >= 13) return 1.2;                // 超高齡犬（13 歲以上）
+        if (age >= 10) return 1.4;                // 高齡犬（10 歲以上）
+        return 1.6;                               // 成犬（1 歲以上）
+      }
+
+      function renderCalories() {
+        const freshPct = Math.min(100, Math.max(0, Number(profile.freshRatio) || 0));
+        if (ratioLabelEl) {
+          ratioLabelEl.textContent = `${freshPct}% 鮮食 / ${100 - freshPct}% 飼料`;
+        }
+        syncRatioUI();
+
+        const weightNum = Number(profile.weight);
+        if (!profile.weight || isNaN(weightNum) || weightNum <= 0) {
+          if (rerEl) rerEl.textContent = "—";
+          if (derEl) derEl.textContent = "—";
+          if (freshTargetEl) freshTargetEl.textContent = "—";
+          if (kibbleTargetEl) kibbleTargetEl.textContent = "—";
+          return;
+        }
+
+        const rer = 70 * Math.pow(weightNum, 0.75);
+        const baseFactor = getAgeFactor(profile.lifeStage);
+        const actFactor = ACTIVITY_MULTIPLIER[profile.activity] || 1.0;
+        const der = rer * baseFactor * actFactor;
+
+        const freshTargetKcal = der * (freshPct / 100);
+        const kibbleTargetKcal = der - freshTargetKcal;
+        const kibbleKcalPer100g = Math.max(100, Number(profile.kibbleKcalPer100g) || 360);
+        const kibbleGrams = (kibbleTargetKcal / kibbleKcalPer100g) * 100;
+
+        if (rerEl) rerEl.textContent = `${Math.round(rer)} kcal`;
+        if (derEl) derEl.textContent = `${Math.round(der)} kcal`;
+        if (freshTargetEl) freshTargetEl.textContent = `${Math.round(freshTargetKcal)} kcal`;
+        if (kibbleTargetEl) kibbleTargetEl.textContent = `${Math.round(kibbleGrams)} g`;
+      }
+
+      const fieldBindings = [
+        [dogNameEl, "name"],
+        [dogWeightEl, "weight"],
+        [lifeStageEl, "lifeStage"],
+        [activityEl, "activity"],
+        [dogSizeEl, "size"],
+        [ratioSlider, "freshRatio"],
+        [kibbleKcalEl, "kibbleKcalPer100g"],
+      ];
+
+      fieldBindings.forEach(([el, key]) => {
+        if (!el) return;
+        const onUpdate = () => {
+          profile[key] = el.value;
+          saveProfile();
+          syncProfileCard();
+          renderCalories();
+        };
+        el.addEventListener("input", onUpdate);
+        el.addEventListener("change", onUpdate);
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!ratioSlider) return;
+          ratioSlider.value = btn.dataset.ratio;
+          profile.freshRatio = btn.dataset.ratio;
+          saveProfile();
+          renderCalories();
+        });
+      });
+
+      // 毛孩頭像上傳預覽
+      const avatarInput = document.getElementById("dogAvatarInput");
+      const avatarPreview = document.getElementById("dogAvatarPreview");
+      if (avatarInput && avatarPreview) {
+        avatarInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            avatarPreview.innerHTML = `<img src="${ev.target.result}" alt="毛孩照片" class="w-full h-full object-cover" />`;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 初次載入立即更新名片與熱量計算結果
+      syncProfileCard();
+      renderCalories();
+
+      // ===== 備註下拉式選單（同時支援 http:// 與 file:// 開啟） =====
+      const notesInput = document.getElementById("dogNotes");
+      const dropdownBtn = document.getElementById("noteDropdownBtn");
+      const dropdownChevron = document.getElementById("noteDropdownChevron");
+      const dropdownMenu = document.getElementById("noteDropdownMenu");
+      const noteTags = document.querySelectorAll(".note-tag");
+
+      if (notesInput && dropdownBtn && dropdownMenu) {
+        try {
+          const savedProfile = JSON.parse(localStorage.getItem("dog_fresh_food_profile") || "{}");
+          if (typeof savedProfile.notes === "string" && !notesInput.value) {
+            notesInput.value = savedProfile.notes;
+          }
+        } catch (e) {}
+
+        function setMenuOpen(open) {
+          dropdownMenu.classList.toggle("hidden", !open);
+          dropdownBtn.setAttribute("aria-expanded", String(open));
+          if (dropdownChevron) {
+            dropdownChevron.classList.toggle("rotate-180", open);
+          }
+        }
+
+        function syncNoteTagStyles() {
+          const parts = notesInput.value.split(/[、,，]+/).map((s) => s.trim()).filter(Boolean);
+          noteTags.forEach((btn) => {
+            const labelEl = btn.querySelector("span");
+            const checkEl = btn.querySelector(".note-check");
+            const labelText = (labelEl ? labelEl.textContent : btn.textContent).trim();
+            const active = parts.includes(labelText);
+            btn.classList.toggle("bg-[#feded3]/65", active);
+            btn.classList.toggle("font-semibold", active);
+            if (checkEl) checkEl.classList.toggle("hidden", !active);
+          });
+        }
+
+        function persistNotes() {
+          profile.notes = notesInput.value;
+          saveProfile();
+        }
+
+        dropdownBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setMenuOpen(dropdownMenu.classList.contains("hidden"));
+        });
+
+        document.addEventListener("click", (e) => {
+          if (!dropdownMenu.contains(e.target) && !dropdownBtn.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+
+        noteTags.forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const labelEl = btn.querySelector("span");
+            const tag = (labelEl ? labelEl.textContent : btn.textContent).trim();
+            const parts = notesInput.value.split(/[、,，]+/).map((s) => s.trim()).filter(Boolean);
+            const idx = parts.indexOf(tag);
+            if (idx >= 0) {
+              parts.splice(idx, 1);
+            } else {
+              parts.push(tag);
+            }
+            notesInput.value = parts.join("、");
+            persistNotes();
+            syncNoteTagStyles();
+          });
+        });
+
+        notesInput.addEventListener("input", () => {
+          persistNotes();
+          syncNoteTagStyles();
+        });
+        syncNoteTagStyles();
+      }
+    });
+  </script>
+</body>
+</html>
