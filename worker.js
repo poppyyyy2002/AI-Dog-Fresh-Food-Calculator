@@ -38,9 +38,10 @@ function extractJson(rawText) {
 }
 
 async function callGemini(env, prompt, { useSearch = false, temperature = 0.25 } = {}) {
+  const apiKey = String(env.GEMINI_API_KEY || "").trim();
   const url =
-    "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
-    env.GEMINI_API_KEY;
+    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
+    encodeURIComponent(apiKey);
 
   const payload = {
     contents: [{ parts: [{ text: prompt }] }],
@@ -56,7 +57,10 @@ async function callGemini(env, prompt, { useSearch = false, temperature = 0.25 }
 
   const res = await fetch(url, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey,
+    },
     body: JSON.stringify(payload),
   });
 
