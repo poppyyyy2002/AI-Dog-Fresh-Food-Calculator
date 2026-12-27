@@ -802,6 +802,9 @@
     body.dark #aiAdviceGrid ul {
       color: #D4D4DC !important;
     }
+    body.dark #aiAdviceGrid ul strong {
+      color: #FFFFFF !important;
+    }
     body.dark #aiAdviceGrid .ai-advice-divider {
       border-color: rgba(255, 255, 255, 0.08) !important;
     }
@@ -3926,12 +3929,23 @@
       const aiAdviceAvoidList = document.getElementById("aiAdviceAvoidList");
       const aiAdviceTipList = document.getElementById("aiAdviceTipList");
 
+      function formatAdviceLine(raw) {
+        const escaped = String(raw || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        // 將 **重點** 轉成粗體；若沒有 ** 標記但有「：」，自動加粗冒號前主題
+        if (/\*\*(.+?)\*\*/.test(escaped)) {
+          return escaped.replace(/\*\*(.+?)\*\*/g, `<strong class="font-extrabold text-[#111111]">$1</strong>`);
+        }
+        return escaped.replace(/^([^：:]{2,14})([：:])/, `<strong class="font-extrabold text-[#111111]">$1$2</strong>`);
+      }
       function showAdviceResult(data, modeText) {
         if (aiAdviceModeBadge) aiAdviceModeBadge.textContent = modeText;
         if (aiAdviceHeadline) aiAdviceHeadline.textContent = data.headline || "已完成飲食建議整理";
-        if (aiAdviceRecList) aiAdviceRecList.innerHTML = (data.recommended || []).map((t) => `<li>${t}</li>`).join("");
-        if (aiAdviceAvoidList) aiAdviceAvoidList.innerHTML = (data.avoid || []).map((t) => `<li>${t}</li>`).join("");
-        if (aiAdviceTipList) aiAdviceTipList.innerHTML = (data.tips || []).map((t) => `<li>${t}</li>`).join("");
+        if (aiAdviceRecList) aiAdviceRecList.innerHTML = (data.recommended || []).map((t) => `<li>${formatAdviceLine(t)}</li>`).join("");
+        if (aiAdviceAvoidList) aiAdviceAvoidList.innerHTML = (data.avoid || []).map((t) => `<li>${formatAdviceLine(t)}</li>`).join("");
+        if (aiAdviceTipList) aiAdviceTipList.innerHTML = (data.tips || []).map((t) => `<li>${formatAdviceLine(t)}</li>`).join("");
         if (aiAdviceGrid) aiAdviceGrid.classList.remove("hidden");
       }
 
