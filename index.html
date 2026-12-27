@@ -793,6 +793,18 @@
       background-color: #2C2C32 !important;
       color: #E8E8EE !important;
     }
+    body.dark #aiAdviceGrid {
+      background-color: #2C2C32 !important;
+    }
+    body.dark #aiAdviceGrid .text-\[\#111111\] {
+      color: #F5F5F7 !important;
+    }
+    body.dark #aiAdviceGrid ul {
+      color: #D4D4DC !important;
+    }
+    body.dark #aiAdviceGrid .ai-advice-divider {
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
   </style>
 </head>
 <body>
@@ -1143,18 +1155,27 @@
           </button>
         </div>
 
-        <div id="aiAdviceGrid" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3.5">
-          <div class="pastel-card bg-[#B8F2B6] rounded-[22px] p-4 space-y-1.5">
-            <div class="text-xs font-extrabold text-[#111111]">優先推薦</div>
-            <ul id="aiAdviceRecList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+        <div id="aiAdviceGrid" class="hidden bg-[#F4F4F9] rounded-[24px] p-5 space-y-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-[#111111]">
+              <svg class="w-4 h-4 text-[#16A34A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>優先推薦</span>
+            </div>
+            <ul id="aiAdviceRecList" class="text-[13px] text-[#3F3F46] space-y-1 pl-6 leading-relaxed list-disc"></ul>
           </div>
-          <div class="ai-avoid-card bg-[#18181B] text-white rounded-[22px] p-4 space-y-1.5">
-            <div class="text-xs font-extrabold text-white">建議避開</div>
-            <ul id="aiAdviceAvoidList" class="text-xs text-white/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          <div class="ai-advice-divider border-t border-black/[0.06] pt-3.5 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-[#111111]">
+              <svg class="w-4 h-4 text-[#E11D48] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+              <span>建議避開</span>
+            </div>
+            <ul id="aiAdviceAvoidList" class="text-[13px] text-[#3F3F46] space-y-1 pl-6 leading-relaxed list-disc"></ul>
           </div>
-          <div class="pastel-card bg-[#DEC4FF] rounded-[22px] p-4 space-y-1.5">
-            <div class="text-xs font-extrabold text-[#111111]">餵食小叮嚀</div>
-            <ul id="aiAdviceTipList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          <div class="ai-advice-divider border-t border-black/[0.06] pt-3.5 space-y-1.5">
+            <div class="flex items-center gap-2 text-xs font-extrabold text-[#111111]">
+              <svg class="w-4 h-4 text-[#7C3AED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+              <span>餵食小叮嚀</span>
+            </div>
+            <ul id="aiAdviceTipList" class="text-[13px] text-[#3F3F46] space-y-1 pl-6 leading-relaxed list-disc"></ul>
           </div>
         </div>
       </section>
