@@ -1172,7 +1172,7 @@
           </div>
           <div class="ai-advice-divider border-t border-black/[0.06] pt-3.5 space-y-1.5">
             <div class="flex items-center gap-2 text-xs font-extrabold text-[#111111]">
-              <svg class="w-4 h-4 text-[#7C3AED] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+              <svg class="w-4 h-4 text-[#EAB308] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
               <span>餵食小叮嚀</span>
             </div>
             <ul id="aiAdviceTipList" class="text-[13px] text-[#3F3F46] space-y-1 pl-6 leading-relaxed list-disc"></ul>
@@ -4018,6 +4018,8 @@
                     activity: profile.activity,
                     size: profile.size,
                     notes: profile.notes,
+                    allergens: Array.isArray(profile.allergens) ? profile.allergens : [],
+                    mealsPerDay: Number(profile.mealsPerDay) || 2,
                     freshRatio: Number(profile.freshRatio) || 0,
                   },
                 }),
