@@ -151,7 +151,7 @@ export default {
       // ===== 模式 2：依狗狗檔案＋備註疾病給出專屬飲食建議 =====
       if (action === "diet_advice") {
         const p = body.profile || {};
-        const name = String(p.name || "毛孩").slice(0, 16);
+        const name = String(p.name || "狗狗").slice(0, 16);
         const weight = String(p.weight || "未填").slice(0, 10);
         const age = String(p.age || "未填").slice(0, 10);
         const activity = String(p.activity || "一般").slice(0, 20);
@@ -183,6 +183,31 @@ export default {
 }`;
 
         const { parsed } = await callGemini(env, prompt, { useSearch: false, temperature: 0.35 });
+        return new Response(JSON.stringify({ action, ...parsed }), {
+          status: 200,
+          headers: cors,
+        });
+      }
+
+      // ===== 模式 3：飼料 vs 鮮食 一鍵 PK =====
+      if (action === "compare_kibble_fresh") {
+        const p = body.profile || {};
+        const brand = String(body.brand || "一般商業飼料").slice(0, 40);
+        const items = Array.isArray(body.items) ? body.items.slice(0, 12).join("、") : "尚未選擇鮮食食材";
+        const freshRatio = Number(p.freshRatio ?? 50);
+
+        const prompt = `你是一位客觀、友善的犬隻營養助手。請比較這隻狗狗「${brand}（飼料 ${100 - freshRatio}%）」與「目前鮮食配方（${items}，鮮食 ${freshRatio}%）」的優缺點：
+- 年紀：${p.age || "未填"} 歲｜體重：${p.weight || "未填"} kg｜備註：${p.notes || "無"}
+
+請用繁體中文、每點 18 字內，只回傳以下純 JSON：
+{
+  "verdict": "一句話結論與建議混餵比例",
+  "kibblePros": ["飼料優點 1", "優點 2"],
+  "freshPros": ["鮮食優點 1", "優點 2"],
+  "watchout": "搭配時最需要注意的一件事"
+}`;
+
+        const { parsed } = await callGemini(env, prompt, { useSearch: false, temperature: 0.3 });
         return new Response(JSON.stringify({ action, ...parsed }), {
           status: 200,
           headers: cors,

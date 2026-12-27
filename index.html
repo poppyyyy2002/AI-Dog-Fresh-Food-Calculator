@@ -38,7 +38,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 28px);
-      max-width: 440px;
+      max-width: 490px;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -46,7 +46,7 @@
       border-radius: 34px;
       padding: 6px 8px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       box-shadow: 0 14px 36px rgba(20, 20, 45, 0.11);
       z-index: 900;
@@ -628,6 +628,43 @@
       background-color: #0A0A0C !important;
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
+    body.dark #kibbleGuidePanels .overflow-x-auto {
+      background-color: #1D1D21 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark #kibbleGuidePanels thead tr { background-color: #111113 !important; }
+    body.dark #kibbleGuidePanels tbody { color: #E8E8EE !important; }
+    body.dark #kibbleGuidePanels tbody tr { border-color: rgba(255, 255, 255, 0.07) !important; }
+    body.dark #kibbleGuidePanels tbody tr.bg-\[\#F8F8FB\] { background-color: #242429 !important; }
+    body.dark #kibbleGuidePanels tbody td:nth-child(1) { color: #FFFFFF !important; }
+    body.dark .kibble-brand-pill {
+      color: #111111 !important;
+    }
+    body.dark .kibble-brand-pill.pill-match {
+      background-color: #111111 !important;
+      color: #FFF0A6 !important;
+      box-shadow: 0 0 0 2px #FFF0A6;
+    }
+    body.dark .kibble-tab:not(.kibble-tab-active) { color: #111111 !important; opacity: 0.9; }
+    body.dark .kibble-tab-active { background-color: #FFFFFF !important; color: #111111 !important; }
+    .kibble-brand-pill {
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .kibble-brand-pill:hover {
+      transform: translateY(-1px) scale(1.04);
+      opacity: 0.9;
+    }
+    .kibble-row-match {
+      background-color: rgba(255, 240, 166, 0.42) !important;
+    }
+    body.dark .kibble-row-match {
+      background-color: rgba(255, 240, 166, 0.14) !important;
+    }
+    body.dark #kibblePkSection {
+      background-color: #222226 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
     body.dark .meal-quick-btn {
       background-color: #2C2C32 !important;
       color: #F5F5F7 !important;
@@ -689,6 +726,73 @@
       color: #F5F5F7 !important;
       border-color: rgba(255, 255, 255, 0.15) !important;
     }
+    /* 新功能樣式：過敏原標記 / 營養燈號 / 分餐切換 / 新手引導 */
+    .pill-allergen {
+      outline: 2px dashed #E11D48 !important;
+      outline-offset: 1px;
+      text-decoration: line-through;
+      opacity: 0.72;
+    }
+    .allergen-chip-active {
+      background-color: #111111 !important;
+      color: #FFC2DC !important;
+      border-color: #111111 !important;
+    }
+    body.dark .allergen-chip-active {
+      background-color: #E11D48 !important;
+      color: #FFFFFF !important;
+      border-color: #E11D48 !important;
+    }
+    body.dark .allergen-chip:not(.allergen-chip-active) {
+      background-color: #2C2C32 !important;
+      color: #E8E8EE !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    body.dark .meals-split-btn:not(.meals-split-active) {
+      color: #D4D4DC !important;
+    }
+    body.dark .meals-split-active {
+      background-color: #FFFFFF !important;
+      color: #111111 !important;
+    }
+    body.dark #mealNutritionBar,
+    body.dark #allergenSection,
+    body.dark #weightTrackerSection,
+    body.dark #onboardingBanner {
+      background-color: #1D1D21 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark .weight-pill {
+      background-color: #2C2C32 !important;
+      color: #F5F5F7 !important;
+    }
+    body.dark .nutrient-light-pill {
+      background-color: #2C2C32 !important;
+      color: #F5F5F7 !important;
+    }
+    body.dark #weightMiniCalWrap {
+      background-color: #2C2C32 !important;
+    }
+    body.dark #weightMiniCalTitle,
+    body.dark .weight-cal-day:not(.is-selected):not(.has-record) {
+      color: #E8E8EE !important;
+    }
+    body.dark .weight-cal-nav {
+      background-color: #3A3A42 !important;
+      color: #F5F5F7 !important;
+    }
+    body.dark .weight-cal-day.is-selected {
+      background-color: #FFFFFF !important;
+      color: #111111 !important;
+    }
+    body.dark .weight-cal-day.has-record:not(.is-selected) {
+      background-color: #B8F2B6 !important;
+      color: #111111 !important;
+    }
+    body.dark #onboardingBanner .onboarding-step:not(.done) {
+      background-color: #2C2C32 !important;
+      color: #E8E8EE !important;
+    }
   </style>
 </head>
 <body>
@@ -713,7 +817,7 @@
         </div>
         <div class="min-w-0">
           <div class="text-[10px] font-semibold text-[#8E8E9B] leading-tight">Welcome back</div>
-          <div id="topPetName" class="text-sm font-extrabold text-[#111111] truncate leading-tight">毛孩檔案</div>
+          <div id="topPetName" class="text-sm font-extrabold text-[#111111] truncate leading-tight">狗狗檔案</div>
         </div>
       </button>
 
@@ -744,14 +848,39 @@
 
     <!-- ==================== 分頁 ①：首頁 / 狗狗檔案 ==================== -->
     <div id="appTabHome" class="app-tab-panel active space-y-5">
-      <!-- 多毛孩切換器（支援最多 6 隻毛孩，各自獨立保存資料） -->
+      <!-- 首次使用 1→2→3 引導條 -->
+      <section id="onboardingBanner" class="hidden bg-white rounded-[26px] px-5 py-4 border border-black/[0.04]">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">新手引導</span>
+            <span class="text-xs font-bold text-[#555560]">3 步驟快速開始幫狗狗配鮮食</span>
+          </div>
+          <button id="onboardingDismissBtn" type="button" class="text-[11px] font-bold text-[#7A7A86] hover:text-[#111111] transition cursor-pointer">不再顯示 ×</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button type="button" onclick="document.getElementById('dogWeight')?.focus()" id="obStep1" class="onboarding-step flex items-center gap-2.5 px-3.5 py-2.5 rounded-[18px] bg-[#F4F4F9] text-left transition cursor-pointer hover:opacity-90">
+            <span class="ob-dot w-6 h-6 rounded-full bg-[#111111] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">1</span>
+            <span class="min-w-0"><span class="block text-xs font-extrabold text-[#111111] truncate">填寫狗狗體重</span><span class="block text-[10px] text-[#7A7A86] truncate">自動算出每日熱量</span></span>
+          </button>
+          <button type="button" onclick="switchAppTab('calories')" id="obStep2" class="onboarding-step flex items-center gap-2.5 px-3.5 py-2.5 rounded-[18px] bg-[#F4F4F9] text-left transition cursor-pointer hover:opacity-90">
+            <span class="ob-dot w-6 h-6 rounded-full bg-[#111111] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">2</span>
+            <span class="min-w-0"><span class="block text-xs font-extrabold text-[#111111] truncate">調整鮮食比例</span><span class="block text-[10px] text-[#7A7A86] truncate">換算早晚每餐份量</span></span>
+          </button>
+          <button type="button" onclick="switchAppTab('planner')" id="obStep3" class="onboarding-step flex items-center gap-2.5 px-3.5 py-2.5 rounded-[18px] bg-[#F4F4F9] text-left transition cursor-pointer hover:opacity-90">
+            <span class="ob-dot w-6 h-6 rounded-full bg-[#111111] text-white text-[11px] font-extrabold flex items-center justify-center shrink-0">3</span>
+            <span class="min-w-0"><span class="block text-xs font-extrabold text-[#111111] truncate">挑選今天食材</span><span class="block text-[10px] text-[#7A7A86] truncate">查看營養燈號與採買單</span></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 多狗狗切換器（支援最多 6 隻狗狗，各自獨立保存資料） -->
       <div class="flex flex-wrap items-center gap-2 px-1">
         <div id="petSwitcherList" class="flex flex-wrap items-center gap-1.5"></div>
         <button id="petAddToggleBtn" type="button" class="pet-add-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-black/[0.06] text-xs font-bold text-[#555560] hover:bg-[#111111] hover:text-white transition cursor-pointer">
-          <span>＋ 新增毛孩</span>
+          <span>＋ 新增狗狗</span>
         </button>
         <div id="petAddInline" class="hidden flex items-center gap-1.5">
-          <input id="petNewNameInput" type="text" maxlength="12" placeholder="輸入新毛孩名字"
+          <input id="petNewNameInput" type="text" maxlength="12" placeholder="輸入新狗狗名字"
             class="wellny-input h-[34px] px-3 text-xs font-medium w-36" />
           <button id="petAddConfirmBtn" type="button" class="h-[34px] px-3 rounded-full bg-[#111111] text-white text-xs font-bold cursor-pointer">新增</button>
           <button id="petAddCancelBtn" type="button" class="h-[34px] px-2.5 rounded-full bg-[#ECECF2] text-[#555560] text-xs font-bold cursor-pointer">取消</button>
@@ -764,7 +893,7 @@
         <div class="space-y-2 mb-6">
           <div id="todayDateStamp" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#7A7A86] bg-[#F4F4F9] px-3 py-1 rounded-full"></div>
           <h1 id="heroGreeting" class="text-2xl sm:text-[34px] font-extrabold text-[#111111] tracking-tight leading-[1.18]">
-            今天想幫毛孩煮什麼鮮食？
+            今天想幫狗狗煮什麼鮮食？
           </h1>
         </div>
 
@@ -774,7 +903,7 @@
           <div class="lg:col-span-8 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3">
-                <label for="dogAvatarInput" class="relative cursor-pointer group shrink-0" title="上傳毛孩照片">
+                <label for="dogAvatarInput" class="relative cursor-pointer group shrink-0" title="上傳狗狗照片">
                   <div id="dogAvatarPreview" class="w-[52px] h-[52px] rounded-full bg-[#F6F5FA] border border-[#EAEAEF] flex items-center justify-center overflow-hidden transition group-hover:scale-105">
                     <!-- 與 Dog ID Card 相同的狗狗預設插畫 -->
                     <svg class="w-11 h-11" viewBox="-58 -50 116 104" fill="none" aria-hidden="true">
@@ -800,7 +929,7 @@
                 <div>
                   <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight leading-tight">狗狗檔案</h2>
                   <div class="flex items-center gap-1.5 text-[11px] font-medium text-[#7A7A86] mt-0.5">
-                    <span id="profileCardName" class="font-bold text-[#555560]">毛孩檔案</span>
+                    <span id="profileCardName" class="font-bold text-[#555560]">狗狗檔案</span>
                     <span>·</span>
                     <span id="profileCardMeta">點擊相機上傳照片</span>
                   </div>
@@ -884,7 +1013,7 @@
           <div class="lg:col-span-4 flex flex-col items-center justify-center lg:-mt-8">
             <div id="dogMascotWrap" class="mascot-wrap" title="點我摸摸頭！">
               <div id="dogBubble" class="mascot-bubble">摸摸我的頭嘛～🐶</div>
-              <img id="dogMascotImg" src="./dog-mascot-head.png?v=3" alt="封面毛孩" class="mascot-cutout-img w-40 sm:w-48 lg:w-52 h-auto select-none pointer-events-none" />
+              <img id="dogMascotImg" src="./dog-mascot-head.png?v=3" alt="封面狗狗" class="mascot-cutout-img w-40 sm:w-48 lg:w-52 h-auto select-none pointer-events-none" />
             </div>
           </div>
         </div>
@@ -1004,9 +1133,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">專屬飲食建議</h2>
-              <span id="aiAdviceModeBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF]/75 text-[#111111]">依檔案與備註分析</span>
+              <span id="aiAdviceModeBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">依檔案與備註分析</span>
             </div>
-            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下右側按鈕，依據毛孩體重、年紀與健康備註整理飲食重點</p>
+            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下右側按鈕，依據狗狗體重、年紀與健康備註整理飲食重點</p>
           </div>
           <button id="aiAdviceBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
@@ -1026,6 +1155,71 @@
           <div class="pastel-card bg-[#DEC4FF] rounded-[22px] p-4 space-y-1.5">
             <div class="text-xs font-extrabold text-[#111111]">餵食小叮嚀</div>
             <ul id="aiAdviceTipList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 狗狗專屬過敏原 / 忌口清單 -->
+      <section id="allergenSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">過敏原 / 忌口清單</h2>
+              <span id="allergenCountBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFC2DC]/75 text-[#111111]">0 項</span>
+            </div>
+            <p class="text-xs text-[#6E6E7A] mt-0.5">勾選後會在「配餐」與「食材表」自動標示提醒（每隻狗狗獨立保存）</p>
+          </div>
+          <div class="flex items-center gap-2 w-full md:w-auto md:min-w-[280px] lg:min-w-[320px] shrink-0">
+            <input id="allergenCustomInput" type="text" maxlength="14" placeholder="新增忌口關鍵字（如：芋頭）"
+              class="wellny-input flex-1 h-[40px] px-4 text-xs sm:text-sm font-medium" />
+            <button id="allergenAddBtn" type="button" class="shrink-0 h-[40px] px-4 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">新增</button>
+          </div>
+        </div>
+        <div id="allergenQuickChips" class="flex flex-wrap gap-2"></div>
+        <div id="allergenCustomList" class="hidden flex flex-wrap gap-1.5 pt-0.5"></div>
+      </section>
+
+      <!-- 體重追蹤小紀錄（左：小月曆｜右：輸入與折線圖） -->
+      <section id="weightTrackerSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04]">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+          <!-- 左側：互動小月曆 -->
+          <div id="weightMiniCalWrap" class="md:col-span-5 lg:col-span-4 bg-[#F4F4F9] rounded-[24px] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <button id="weightCalPrevBtn" type="button" aria-label="上個月" class="weight-cal-nav w-7 h-7 rounded-full bg-white text-[#111111] flex items-center justify-center text-sm font-bold hover:opacity-80 transition cursor-pointer">‹</button>
+              <div id="weightMiniCalTitle" class="text-sm font-extrabold text-[#111111] tabular-nums"></div>
+              <button id="weightCalNextBtn" type="button" aria-label="下個月" class="weight-cal-nav w-7 h-7 rounded-full bg-white text-[#111111] flex items-center justify-center text-sm font-bold hover:opacity-80 transition cursor-pointer">›</button>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-[#8E8E9B]">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            <div id="weightMiniCalGrid" class="grid grid-cols-7 gap-1 text-center"></div>
+            <div class="flex items-center justify-center gap-3 text-[10px] font-bold text-[#7A7A86] pt-0.5">
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#B8F2B6]"></span>已紀錄</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>已選擇</span>
+            </div>
+          </div>
+
+          <!-- 右側：標題、輸入框、折線圖與紀錄 -->
+          <div class="md:col-span-7 lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">體重追蹤</h2>
+                  <span id="weightDeltaBadge" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">—</span>
+                </div>
+                <p class="text-xs text-[#6E6E7A] mt-0.5">點左側月曆選日期，快速記錄減重、增重或熟齡犬變化</p>
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="weightLogDate" type="date" class="wellny-input h-[42px] px-3.5 text-xs sm:text-sm font-medium sm:w-44" />
+              <input id="weightLogVal" type="number" step="0.1" min="0.5" max="120" placeholder="體重 (kg)"
+                class="wellny-input h-[42px] px-4 text-xs sm:text-sm font-medium flex-1" />
+              <button id="weightLogAddBtn" type="button" class="shrink-0 h-[42px] px-5 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">記錄</button>
+            </div>
+            <div id="weightChartWrap" class="hidden bg-[#F4F4F9] rounded-[22px] p-4">
+              <svg id="weightChartSvg" viewBox="0 0 400 120" class="w-full h-32 overflow-visible" aria-label="體重變化折線圖"></svg>
+            </div>
+            <div id="weightHistoryList" class="flex flex-wrap gap-2"></div>
           </div>
         </div>
       </section>
@@ -1150,6 +1344,28 @@
             <span class="w-2.5 h-2.5 rounded-full bg-[#3A8DDE]/20"></span>
           </div>
           <div id="kibbleTargetGrams" class="text-2xl sm:text-[26px] font-extrabold text-[#111111] tabular-nums">—</div>
+        </div>
+      </div>
+
+      <!-- 每餐份量拆分（1 / 2 / 3 餐） -->
+      <div class="bg-white rounded-[28px] p-5 border border-black/[0.04] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-sm font-extrabold text-[#111111]">每天分幾餐餵？</span>
+          <div id="mealsSplitToggleWrap" class="inline-flex items-center bg-[#F4F4F9] rounded-full p-1 gap-0.5">
+            <button type="button" data-meals="1" class="meals-split-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">1 餐</button>
+            <button type="button" data-meals="2" class="meals-split-btn meals-split-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">2 餐</button>
+            <button type="button" data-meals="3" class="meals-split-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3 餐</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold tabular-nums">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B8F2B6] text-[#111111]">
+            <span class="w-2 h-2 rounded-full bg-[#111111]"></span>
+            <span>每餐鮮食 <strong id="perMealFreshKcal">—</strong></span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B8E0FF] text-[#111111]">
+            <span class="w-2 h-2 rounded-full bg-[#111111]"></span>
+            <span>每餐飼料 <strong id="perMealKibbleGrams">—</strong></span>
+          </span>
         </div>
       </div>
     </section>
@@ -1333,6 +1549,22 @@
           </div>
         </section>
 
+        <!-- 簡單「營養完整度燈號」儀表板 -->
+        <section id="mealNutritionBar" class="bg-white rounded-[26px] p-4 sm:p-5 border border-black/[0.04] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-extrabold text-[#111111]">營養完整度燈號</span>
+              <span id="nutritionScoreBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F4F4F9] text-[#111111] tabular-nums">—</span>
+            </div>
+            <div class="flex items-center gap-3 text-[10px] font-bold text-[#7A7A86]">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>有涵蓋</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#F59E0B]"></span>飼料可補</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#EF4444]"></span>缺乏</span>
+            </div>
+          </div>
+          <div id="nutritionLightsGrid" class="flex flex-wrap gap-2"></div>
+        </section>
+
         <!-- 3 張招牌 Pastel Bento 摘要卡 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
@@ -1351,6 +1583,9 @@
             </div>
             <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
             <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
+            <button type="button" onclick="jumpToRecommendedKibble()" class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
+              <span>查看適合飼料 →</span>
+            </button>
           </div>
 
           <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
@@ -1917,6 +2152,146 @@
     </section>
     </div>
 
+    <!-- ==================== 分頁 ⑤：Dog Kibble Guide（來自 VetCare-AI） ==================== -->
+    <div id="appTabKibble" class="app-tab-panel space-y-5">
+      <section id="kibbleGuideSection" class="bg-white rounded-[32px] p-6 sm:p-8 border border-black/[0.04]">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">Dog Kibble Guide</h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF]/75 text-[#111111]">飼料指南</span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#6E6E7A] mt-1">依照狗狗類型、產地與飼料型態快速挑選合適品牌</p>
+          </div>
+          <div class="w-full sm:w-72">
+            <div class="wellny-input-wrap flex items-center bg-[#F4F4F9] border-[1.5px] border-transparent rounded-full overflow-hidden transition">
+              <svg class="w-4 h-4 text-[#111111]/60 ml-4 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="kibbleSearchInput" type="text" placeholder="搜尋品牌或關鍵字（如：皇家、凍乾）"
+                class="w-full h-[42px] pl-2.5 pr-3 text-sm font-medium bg-transparent text-[#111111] placeholder-[#8E8E9A] focus:outline-none" />
+              <button id="kibbleSearchClear" type="button" aria-label="清除搜尋" class="hidden shrink-0 w-7 h-7 mr-1.5 rounded-full flex items-center justify-center text-[#111111]/60 hover:bg-black/10 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 個 Pastel 子分類 -->
+        <div class="flex flex-wrap gap-2 mb-5">
+          <button type="button" data-kibble-tab="byType" data-tint="bg-[#FFBE98]/65" class="kibble-tab kibble-tab-active px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-[#111111] text-white transition cursor-pointer">依狗狗類型</button>
+          <button type="button" data-kibble-tab="byOrigin" data-tint="bg-[#FFF0A6]/80" class="kibble-tab px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-[#FFF0A6]/80 text-[#111111] hover:opacity-85 transition cursor-pointer">依產地與品牌</button>
+          <button type="button" data-kibble-tab="byProcess" data-tint="bg-[#FFC2DC]/70" class="kibble-tab px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-[#FFC2DC]/70 text-[#111111] hover:opacity-85 transition cursor-pointer">依飼料型態</button>
+        </div>
+
+        <div id="kibbleMatchBanner" class="hidden pastel-card bg-[#FFF0A6] rounded-[18px] px-4 py-2.5 mb-4 text-xs text-[#111111] font-bold flex flex-wrap items-center justify-between gap-2">
+          <span id="kibbleMatchBannerText"></span>
+          <span class="text-[11px] font-medium text-[#111111]/70">點任一品牌可帶入參考熱量（kcal/100g）</span>
+        </div>
+
+        <div id="kibbleSearchEmpty" class="hidden bg-[#F4F4F9] rounded-[24px] py-10 px-6 text-center">
+          <p class="text-sm font-bold text-[#111111]">找不到符合關鍵字的飼料或品牌</p>
+          <p class="text-xs text-[#7A7A86] mt-1">試試其他詞，例如：ACANA、處方、低脂、紐西蘭</p>
+        </div>
+
+        <div id="kibbleGuidePanels" class="space-y-6">
+          <div data-kibble-panel="byType" class="kibble-panel">
+            <div class="overflow-x-auto bg-white rounded-[24px] border border-black/[0.06] overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#111111] text-white">
+                    <th class="py-3 px-4 font-medium w-[18%] text-center">狗狗類型</th>
+                    <th class="py-3 px-4 font-medium w-[30%] text-left">特點</th>
+                    <th class="py-3 px-4 font-medium w-[52%] text-left">飼料品牌</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/[0.06] text-[#222228]">
+                  <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">幼犬（離乳～1歲）</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">高蛋白、高熱量、DHA、均衡鈣磷比、小顆粒</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin 法國皇家</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 希爾思</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ORIJEN 歐睿健</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA 愛肯拿</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Farmina 法米納</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Wellness</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood 柏萊富</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">TOMA-PRO 優格</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">成犬（1～7歲）</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">維持肌肉量與代謝，依活動量選蛋白與脂肪比</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">FirstMate 第一饗宴</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutram 紐頓</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutrience 紐崔斯</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Farmina 法米納</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Wellness</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Halo 嘿囉</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood 柏萊富</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Taste of the Wild</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Wealtz 維爾滋</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">高齡犬（7歲+）</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">低磷護腎、適度低卡、好消化蛋白、關節保養</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutram 紐頓 S10</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">now Fresh</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 希爾思 7+/11+</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">GO! Solutions</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">FirstMate</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">TOMA-PRO 優格</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Wealtz 維爾滋</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">小型／品種專用</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">小顆粒好咬、能量密度高、護齒、皮毛保養</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin 品種專用</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 小型及迷你</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutrience</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">FirstMate</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Oven-Baked 烘焙客</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Taste of the Wild</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">TOMA-PRO 優格</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">大型／巨型犬</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">控制成長速度與鈣磷比、大顆粒、關節保健</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 希爾思</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin 法國皇家</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA 愛肯拿</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Farmina 潔牙顆粒</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood 柏萊富</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">TOMA-PRO 優格</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">過敏／皮膚敏感</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">單一動物蛋白（鹿、羊、鴨、海魚）、無穀低敏</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Natural Balance 自然平衡</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Addiction 自然癮食</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">FirstMate 第一饗宴</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA 美膚</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Farmina 海洋系列</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">AvoDerm 愛酪麗</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Instinct 原點</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">腸胃敏感／軟便</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">溫和好消化蛋白、益生菌／益菌生、膳食纖維</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 完美消化</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood 鮭魚糙米</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Wellness</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Instinct 腸胃保健</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Halo 嘿囉</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Annamaet 安娜美廚</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">挑嘴犬</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">高含肉量、原肉香氣、凍乾或濕食混搭</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ZIWI 巔峰</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">K9 Natural</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">NZ Natural 鮮開凍</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Instinct 凍乾混糧</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Stella &amp; Chewy's</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">ORIJEN 歐睿健</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">The Honest Kitchen</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">體重管理／結紮</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">低脂、高纖維增加飽足感、維持肌肉不流失</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 完美體重</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin 結紮/體控</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Instinct 低脂雞肉</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Wellness CORE 低卡</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">GO! Solutions</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood 低卡</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">特殊疾病（處方）</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">須獸醫評估，精準控制蛋白、磷、鈉或脂肪比例</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin 處方系列</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFBE98] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 處方系列 (w/d, i/d, k/d, c/d, z/d)</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div data-kibble-panel="byOrigin" class="kibble-panel hidden">
+            <div class="overflow-x-auto bg-white rounded-[24px] border border-black/[0.06] overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#111111] text-white">
+                    <th class="py-3 px-4 font-medium w-[16%] text-center">區域／產地</th>
+                    <th class="py-3 px-4 font-medium w-[32%] text-left">特點</th>
+                    <th class="py-3 px-4 font-medium w-[52%] text-left">飼料品牌</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/[0.06] text-[#222228]">
+                  <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">加拿大</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">全球無穀天然糧主力產區，涵蓋高肉量、親民天然糧與低溫烘焙糧。</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">ORIJEN 歐睿健</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA 愛肯拿</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">FirstMate 第一饗宴</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutram 紐頓</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutrience 紐崔斯</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">BOREAL 波瑞歐</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Oven-Baked 烘焙客</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Carna4 卡娜芙</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">now Fresh</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">GO! Solutions</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Open Farm</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">美國</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">品牌數最多，涵蓋科學處方、凍乾與高蛋白、脫水糧及 WDJ 推薦日常糧。</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's 希爾思</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Instinct 原點</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Wellness</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Halo 嘿囉</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood 柏萊富</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">TOMA-PRO 優格</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Natural Balance</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Taste of the Wild</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Stella &amp; Chewy's</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">The Honest Kitchen</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">RAWZ</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Fromm 楓格</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Nulo</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">紐西蘭</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">放牧肉源與稀有肉類（鹿肉、袋鼠、草飼羊），主打風乾、凍乾與高含肉量主食。</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">ZIWI 巔峰</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">K9 Natural</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">NZ Natural 鮮開凍</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Addiction 自然癮食</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">歐洲</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">皇家專攻品種與臨床處方糧；法米納 N&amp;D 與海洋系列在高階乾糧市佔率極高。</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin 法國皇家（法）</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Farmina 法米納（義）</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">韓國</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">主打高肉類蛋白、無穀低敏與獨立小包裝防潮設計。</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] font-semibold text-xs sm:text-[13px]">Wealtz 維爾滋</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div data-kibble-panel="byProcess" class="kibble-panel hidden">
+            <div class="overflow-x-auto bg-white rounded-[24px] border border-black/[0.06] overflow-hidden">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#111111] text-white">
+                    <th class="py-3 px-4 font-medium w-[18%] text-center">飼料型態</th>
+                    <th class="py-3 px-4 font-medium w-[32%] text-left">特點</th>
+                    <th class="py-3 px-4 font-medium w-[50%] text-left">飼料品牌</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-black/[0.06] text-[#222228]">
+                  <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">傳統乾糧</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">最普遍、性價比高、好保存；高溫高壓製程部分營養需額外噴塗</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Royal Canin</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Hill's</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">ORIJEN</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">ACANA</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Farmina</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">FirstMate</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Nutram</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Blackwood</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">低溫烘焙糧</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">低溫慢烘保留較多原食材營養與香氣、表面不油膩；單價較高</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Oven-Baked 烘焙客</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Carna4 卡娜芙</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">RAWZ</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">風乾／微蒸熟成</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">肉含量極高（達 90%+）、口感似肉乾、適口性極佳；單價高</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">ZIWI 巔峰</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Addiction 自然癮食</span></div></td></tr>
+              <tr class="bg-[#F8F8FB]"><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">冷凍乾燥</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">生食急凍脫水保留完整酵素與營養；可加水還原或混乾糧</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">K9 Natural</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">NZ Natural 鮮開凍</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Stella &amp; Chewy's</span><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">Instinct 原點</span></div></td></tr>
+              <tr><td class="py-3.5 px-4 font-bold text-center align-middle whitespace-nowrap">脫水糧</td><td class="py-3.5 px-4 text-left align-middle text-[#555560] leading-relaxed">溫和脫水製程，加水還原成濕食糊狀，好消化且補水佳</td><td class="py-3.5 px-4 align-middle"><div class="flex flex-wrap gap-1.5"><span class="kibble-brand-pill inline-block px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111] font-semibold text-xs sm:text-[13px]">The Honest Kitchen</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- #4 飼料 vs 鮮食 一鍵 PK 卡 -->
+      <section id="kibblePkSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">飼料 vs 鮮食 PK</h3>
+              <span id="kibblePkBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFC2DC]/80 text-[#111111]">智慧比較</span>
+            </div>
+            <p id="kibblePkVerdict" class="text-xs text-[#6E6E7A] mt-1">點上方任一飼料品牌後，按下比較看看搭配你目前鮮食配方的優缺點</p>
+          </div>
+          <button id="kibblePkBtn" type="button" class="px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+            一鍵比較
+          </button>
+        </div>
+
+        <div id="kibblePkGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="pastel-card bg-[#FFF0A6] rounded-[22px] p-4 space-y-1.5">
+            <div id="kibblePkLeftTitle" class="text-xs font-extrabold text-[#111111]">飼料優勢</div>
+            <ul id="kibblePkLeftList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          </div>
+          <div class="pastel-card bg-[#B8F2B6] rounded-[22px] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-[#111111]">鮮食優勢</div>
+            <ul id="kibblePkRightList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          </div>
+          <div id="kibblePkWatchout" class="md:col-span-2 pastel-card bg-[#DEC4FF] rounded-[18px] px-4 py-2.5 text-xs text-[#111111] font-medium"></div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <!-- 加入配餐浮動提示條（位於底部 Dock 上方） -->
@@ -1956,6 +2331,14 @@
         <line x1="20" y1="20" x2="16.2" y2="16.2"/>
       </svg>
       <span>食材</span>
+    </button>
+    <button type="button" class="dock-btn" data-app-tab="kibble" onclick="switchAppTab('kibble')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 2h12l2 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8l2-6z"/>
+        <path d="M4 8h16"/>
+        <circle cx="12" cy="14" r="2.2"/>
+      </svg>
+      <span>飼料</span>
     </button>
   </nav>
 
@@ -2125,6 +2508,7 @@
       const DEFAULT_PROFILE = {
         name: "", weight: "", lifeStage: "", activity: "normal",
         size: "", notes: "", freshRatio: 100, kibbleKcalPer100g: 360,
+        mealsPerDay: 2, allergens: [], weightHistory: [],
       };
 
       function loadProfile() {
@@ -2173,10 +2557,10 @@
       const topMiniAvatarEl = document.getElementById("topMiniAvatar");
       function syncProfileCard() {
         const n = dogNameEl ? dogNameEl.value.trim() : "";
-        if (cardNameEl) cardNameEl.textContent = n || "毛孩檔案";
-        if (topPetNameEl) topPetNameEl.textContent = n || "毛孩檔案";
+        if (cardNameEl) cardNameEl.textContent = n || "狗狗檔案";
+        if (topPetNameEl) topPetNameEl.textContent = n || "狗狗檔案";
         if (heroGreeting) {
-          heroGreeting.textContent = n ? `哈囉 ${n}！今天想吃什麼鮮食？` : "今天想幫毛孩煮什麼鮮食？";
+          heroGreeting.textContent = n ? `哈囉 ${n}！今天想吃什麼鮮食？` : "今天想幫狗狗煮什麼鮮食？";
         }
         if (cardMetaEl) {
           const bits = [];
@@ -2206,8 +2590,19 @@
         if (freshPctEl) freshPctEl.textContent = `${freshPct}%`;
 
         const weightNum = Number(profile.weight);
+        const perMealFreshEl = document.getElementById("perMealFreshKcal");
+        const perMealKibbleEl = document.getElementById("perMealKibbleGrams");
+        const mealsCount = Math.min(3, Math.max(1, Number(profile.mealsPerDay) || 2));
+        document.querySelectorAll(".meals-split-btn").forEach((btn) => {
+          const active = Number(btn.dataset.meals) === mealsCount;
+          btn.classList.toggle("meals-split-active", active);
+          btn.classList.toggle("bg-[#111111]", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("text-[#555560]", !active);
+        });
         if (!profile.weight || isNaN(weightNum) || weightNum <= 0) {
-          [rerEl, derEl, freshTargetEl, kibbleTargetEl, document.getElementById("homeRerValue"), document.getElementById("homeDerValue")].forEach((el) => { if (el) el.textContent = "—"; });
+          [rerEl, derEl, freshTargetEl, kibbleTargetEl, perMealFreshEl, perMealKibbleEl, document.getElementById("homeRerValue"), document.getElementById("homeDerValue")].forEach((el) => { if (el) el.textContent = "—"; });
+          if (typeof renderOnboardingBanner === "function") renderOnboardingBanner();
           return;
         }
         const rer = 70 * Math.pow(weightNum, 0.75);
@@ -2225,7 +2620,10 @@
         if (hDer) hDer.textContent = `${Math.round(der)} kcal`;
         if (freshTargetEl) freshTargetEl.textContent = `${Math.round(freshTargetKcal)} kcal`;
         if (kibbleTargetEl) kibbleTargetEl.textContent = `${Math.round(kibbleGrams)} g`;
+        if (perMealFreshEl) perMealFreshEl.textContent = `${Math.round(freshTargetKcal / mealsCount)} kcal`;
+        if (perMealKibbleEl) perMealKibbleEl.textContent = `${Math.round(kibbleGrams / mealsCount)} g`;
         if (typeof renderMealPlanner === "function") renderMealPlanner();
+        if (typeof renderOnboardingBanner === "function") renderOnboardingBanner();
       }
 
       [
@@ -2252,7 +2650,7 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
-            const imgTag = `<img src="${ev.target.result}" alt="毛孩照片" class="w-full h-full object-cover" />`;
+            const imgTag = `<img src="${ev.target.result}" alt="狗狗照片" class="w-full h-full object-cover" />`;
             avatarPreview.innerHTML = imgTag;
             if (topMiniAvatarEl) topMiniAvatarEl.innerHTML = imgTag;
           };
@@ -3075,7 +3473,9 @@
           } else if (snap.freshPct <= 0) {
             mealSummaryMeta.textContent = `${roleCounts}｜拉高比例即可算克數`;
           } else {
-            mealSummaryMeta.textContent = `${roleCounts}｜總重約 ${Math.round(totalFreshGrams)} g${dayTag}`;
+            const mealsN = Math.min(3, Math.max(1, Number(profile.mealsPerDay) || 2));
+            const perMealTxt = prepDays === 1 && mealsN > 1 ? `｜每餐約 ${Math.round(totalFreshGrams / mealsN)} g` : "";
+            mealSummaryMeta.textContent = `${roleCounts}｜總重約 ${Math.round(totalFreshGrams)} g${dayTag}${perMealTxt}`;
           }
         }
 
@@ -3120,6 +3520,33 @@
         const hasVitE = knownInfos.some((i) => i.sub === "維生素 E");
         const hasZinc = knownInfos.some((i) => i.sub === "牛肉" || i.sub === "羊肉" || i.sub === "甲殼與軟體海鮮" || i.sub === "鋅" || /牡蠣/.test(i.name));
         const hasIodine = knownInfos.some((i) => i.sub === "海藻類" || i.sub === "碘");
+
+        // 簡單「營養完整度燈號」儀表板（6 大關鍵項）
+        const lightsGrid = document.getElementById("nutritionLightsGrid");
+        const scoreBadge = document.getElementById("nutritionScoreBadge");
+        if (lightsGrid && scoreBadge) {
+          const checks = [
+            { label: "蛋白質", ok: hasProtein },
+            { label: "鈣質", ok: hasCalcium },
+            { label: "Omega-3", ok: hasOmega3 },
+            { label: "內臟", ok: hasOrgan },
+            { label: "碘", ok: hasIodine },
+            { label: "維生素E", ok: hasVitE },
+          ];
+          const kibbleCovers = snap.freshPct <= 50;
+          const okCount = checks.filter((c) => c.ok).length;
+          scoreBadge.textContent = `${okCount} / 6 項完整`;
+          lightsGrid.innerHTML = checks.map((c) => {
+            const dotClass = c.ok ? "bg-[#22C55E]" : (kibbleCovers ? "bg-[#F59E0B]" : "bg-[#EF4444]");
+            const statusTxt = c.ok ? "OK" : (kibbleCovers ? "飼料補" : "缺");
+            return `<span class="nutrient-light-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111]">
+              <span class="w-2.5 h-2.5 rounded-full ${dotClass}"></span>
+              <span>${c.label}</span>
+              <span class="text-[10px] opacity-60">${statusTxt}</span>
+            </span>`;
+          }).join("");
+        }
+        if (typeof renderOnboardingBanner === "function") renderOnboardingBanner();
 
         const gaps = [];
         if (!hasProtein) gaps.push({ name: "蛋白", fix: "肉／魚／蛋" });
@@ -3167,17 +3594,23 @@
             const roleMeta = ROLE_META[info.role] || ROLE_META.protein;
             const portion = formatPortion(info, kcalByName[info.name] || 0, snap.hasWeight, snap.freshPct, totalMeatGrams, prepDays);
             const srcBadge = info.source === "ai"
-              ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]" title="由 Gemini AI 查詢整理，請留意毛孩反應">AI 建議</span>`
+              ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]" title="由 Gemini AI 查詢整理，請留意狗狗反應">AI 建議</span>`
               : info.source === "estimated"
                 ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]" title="使用所屬類別預設值估算">類別估算</span>`
                 : "";
+            const allergyHit = typeof isAllergenMatch === "function" ? isAllergenMatch(info.name) : "";
+            const allergyBadge = allergyHit
+              ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFE4E6] text-[#BE123C]" title="符合狗狗忌口關鍵字：${allergyHit}">忌口：${allergyHit}</span>`
+              : "";
+            const cardBorder = allergyHit ? "border-2 border-dashed border-[#E11D48]" : "";
             return `
-              <div class="meal-item-card bg-[#F4F4F9] rounded-[22px] p-4 flex flex-col gap-2.5">
+              <div class="meal-item-card bg-[#F4F4F9] ${cardBorder} rounded-[22px] p-4 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5 min-w-0">
+                  <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
                     <span class="shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full ${roleMeta.bg} text-[#111111]">${roleMeta.label}</span>
                     <span class="text-sm font-extrabold text-[#111111] truncate">${info.name}</span>
                     ${srcBadge}
+                    ${allergyBadge}
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <span class="meal-meta-pill text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#111111] tabular-nums">${portion}</span>
@@ -3206,19 +3639,20 @@
         }
 
         // 產生一鍵複製食譜／採買單文字（LINE 記事本友善格式）
-        const dogTitle = (profile.name || "").trim() || "毛孩";
-        const metaBits = [];
-        if (profile.weight) metaBits.push(`${profile.weight}kg`);
-        if (profile.lifeStage) metaBits.push(`${profile.lifeStage}歲`);
+        const dogTitle = (profile.name || "").trim() || "狗狗";
+        const dayUnit = prepDays === 1 ? "Day" : "Days";
+        const ratioLine = snap.hasWeight
+          ? `鮮食 ${snap.freshPct}%（${Math.round(snap.freshKcal * prepDays)} kcal） / 飼料 ${snap.kibblePct}%（${Math.round(snap.kibbleGrams * prepDays)} g）`
+          : `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%`;
         const lines = [
-          `【${dogTitle}的鮮食採買單｜${prepDays} 天份】${metaBits.length ? "（" + metaBits.join(" · ") + "）" : ""}`,
-          `比例：鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%` + (snap.hasWeight ? `（鮮食 ${Math.round(snap.freshKcal * prepDays)} kcal · 飼料 ${Math.round(snap.kibbleGrams * prepDays)} g）` : ""),
+          `〖 ${dogTitle}的鮮食採買單 ${prepDays} ${dayUnit} 〗`,
+          ratioLine,
           "",
           "▸ 食材清單：",
         ];
         knownInfos.forEach((info) => {
           const portion = formatPortion(info, kcalByName[info.name] || 0, snap.hasWeight, snap.freshPct, totalMeatGrams, prepDays);
-          lines.push(`• ${info.name}：${portion}｜${shortText(info.cook, 24)}`);
+          lines.push(`• ${info.name}（${portion}）${shortText(info.cook, 24)}`);
         });
         if (unknownInfos.length > 0) {
           lines.push(`• 待確認安全：${unknownInfos.map((u) => u.name).join("、")}`);
@@ -3226,7 +3660,7 @@
         if (gaps.length > 0) {
           lines.push("", `▸ 建議補強：${gaps.slice(0, 4).map((g) => `${g.name}（${g.fix}）`).join("、")}`);
         }
-        lines.push("", "※ 鮮食皆不加鹽與調味，油脂放涼後拌入；生食／熟骨／蔥蒜葡萄請務必避開。");
+        lines.push("", "※ 鮮食皆不加鹽與調味，油脂放涼後拌入；生食／熟骨／蔥蒜葡萄請務必避開！");
         lastRecipeText = lines.join("\n");
       }
 
@@ -3237,6 +3671,7 @@
         calories: document.getElementById("appTabCalories"),
         planner: document.getElementById("appTabPlanner"),
         guide: document.getElementById("appTabGuide"),
+        kibble: document.getElementById("appTabKibble"),
       };
       const dockBtns = document.querySelectorAll(".dock-btn[data-app-tab]");
       window.switchAppTab = function (tabName) {
@@ -3321,7 +3756,7 @@
         });
       });
 
-      // ===== 多毛孩切換器（支援最多 6 隻毛孩，自動相容舊版單隻資料） =====
+      // ===== 多狗狗切換器（支援最多 6 隻狗狗，自動相容舊版單隻資料） =====
       const PETS_KEY = "dog_fresh_food_pets_v1";
       const ACTIVE_PET_KEY = "dog_fresh_food_active_pet_v1";
       const MAX_PETS = 6;
@@ -3372,6 +3807,11 @@
         renderCalories();
         renderMealPlanner();
         renderLocalDietAdvice();
+        if (typeof highlightMatchingKibbleRows === "function") highlightMatchingKibbleRows();
+        if (typeof renderAllergens === "function") renderAllergens();
+        if (typeof highlightFoodGuideAllergens === "function") highlightFoodGuideAllergens();
+        if (typeof renderWeightTracker === "function") renderWeightTracker();
+        if (typeof renderOnboardingBanner === "function") renderOnboardingBanner();
       }
       function renderPetSwitcher() {
         const listEl = document.getElementById("petSwitcherList");
@@ -3379,7 +3819,7 @@
         if (!listEl) return;
         listEl.innerHTML = petsList.map((p, i) => {
           const isActive = p.id === activePetId;
-          const label = (p.name || "").trim() || `毛孩 ${i + 1}`;
+          const label = (p.name || "").trim() || `狗狗 ${i + 1}`;
           const delBtn = petsList.length > 1
             ? `<button type="button" data-del-pet="${p.id}" aria-label="刪除 ${label}" class="ml-1 opacity-60 hover:opacity-100 cursor-pointer leading-none">×</button>`
             : "";
@@ -3436,7 +3876,7 @@
           if (petsList.length >= MAX_PETS) return;
           persistCurrentDogToList();
           const newId = "pet_" + Date.now();
-          const newPet = { id: newId, ...DEFAULT_PROFILE, name: petNewNameInput.value.trim() || `毛孩 ${petsList.length + 1}` };
+          const newPet = { id: newId, ...DEFAULT_PROFILE, name: petNewNameInput.value.trim() || `狗狗 ${petsList.length + 1}` };
           petsList.push(newPet);
           activePetId = newId;
           applyPetToForm(newPet);
@@ -3447,7 +3887,7 @@
         if (petAddConfirmBtn) petAddConfirmBtn.addEventListener("click", confirmAddPet);
         petNewNameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); confirmAddPet(); } });
       }
-      // 只要任何狗狗欄位有改動，同步更新目前毛孩存檔與切換列名字
+      // 只要任何狗狗欄位有改動，同步更新目前狗狗存檔與切換列名字
       [dogNameEl, dogWeightEl, lifeStageEl, activityEl, dogSizeEl, notesInput, ratioSlider, kibbleKcalEl].forEach((el) => {
         if (!el) return;
         const syncPet = () => { persistCurrentDogToList(); renderPetSwitcher(); };
@@ -3478,7 +3918,7 @@
         const notes = (profile.notes || "").trim();
         const ageNum = profile.lifeStage !== "" && !isNaN(Number(profile.lifeStage)) ? Number(profile.lifeStage) : null;
         const freshPct = Math.min(100, Math.max(0, Number(profile.freshRatio) || 0));
-        const name = (profile.name || "").trim() || "毛孩";
+        const name = (profile.name || "").trim() || "狗狗";
         const rec = [];
         const avoid = ["蔥蒜洋蔥、葡萄、巧克力", "熟骨頭、高鹽加工肉品"];
         const tips = [];
@@ -3578,6 +4018,595 @@
           if (aiAdviceBtnLabel) aiAdviceBtnLabel.textContent = "更新飲食建議";
         });
       }
+
+      // ===== Dog Kibble Guide 子分頁切換與搜尋 =====
+      const kibbleTabs = document.querySelectorAll(".kibble-tab");
+      const kibblePanels = document.querySelectorAll(".kibble-panel");
+      const kibbleSearch = document.getElementById("kibbleSearchInput");
+      const kibbleClear = document.getElementById("kibbleSearchClear");
+      const kibbleEmpty = document.getElementById("kibbleSearchEmpty");
+      let currentKibbleTab = "byType";
+
+      function activateKibbleTab(name) {
+        currentKibbleTab = name;
+        kibbleTabs.forEach((btn) => {
+          const active = btn.dataset.kibbleTab === name;
+          btn.classList.toggle("kibble-tab-active", active);
+          btn.classList.toggle("bg-[#111111]", active);
+          btn.classList.toggle("text-white", active);
+          if (active) {
+            btn.classList.remove(btn.dataset.tint);
+          } else {
+            btn.classList.add(btn.dataset.tint, "text-[#111111]");
+          }
+        });
+        kibblePanels.forEach((p) => p.classList.toggle("hidden", p.dataset.kibblePanel !== name));
+        if (kibbleEmpty) kibbleEmpty.classList.add("hidden");
+      }
+
+      function applyKibbleSearch() {
+        if (!kibbleSearch) return;
+        const q = kibbleSearch.value.trim().toLowerCase();
+        if (kibbleClear) kibbleClear.classList.toggle("hidden", !q);
+        document.querySelectorAll(".kibble-brand-pill").forEach((el) => el.classList.remove("pill-match"));
+        if (!q) {
+          kibblePanels.forEach((p) => p.querySelectorAll("tbody tr").forEach((tr) => (tr.style.display = "")));
+          activateKibbleTab(currentKibbleTab);
+          return;
+        }
+        let matches = 0;
+        kibblePanels.forEach((p) => {
+          let hasMatch = false;
+          p.querySelectorAll("tbody tr").forEach((tr) => {
+            const hit = tr.textContent.toLowerCase().includes(q);
+            tr.style.display = hit ? "" : "none";
+            if (hit) {
+              hasMatch = true;
+              matches += 1;
+              tr.querySelectorAll(".kibble-brand-pill").forEach((pill) => {
+                if (pill.textContent.toLowerCase().includes(q)) pill.classList.add("pill-match");
+              });
+            }
+          });
+          p.classList.toggle("hidden", !hasMatch);
+        });
+        if (kibbleEmpty) kibbleEmpty.classList.toggle("hidden", matches > 0);
+      }
+
+      kibbleTabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (kibbleSearch) kibbleSearch.value = "";
+          if (kibbleClear) kibbleClear.classList.add("hidden");
+          document.querySelectorAll(".kibble-brand-pill").forEach((el) => el.classList.remove("pill-match"));
+          kibblePanels.forEach((p) => p.querySelectorAll("tbody tr").forEach((tr) => (tr.style.display = "")));
+          activateKibbleTab(btn.dataset.kibbleTab);
+        });
+      });
+      if (kibbleSearch) kibbleSearch.addEventListener("input", applyKibbleSearch);
+      if (kibbleClear && kibbleSearch) {
+        kibbleClear.addEventListener("click", () => {
+          kibbleSearch.value = "";
+          applyKibbleSearch();
+          kibbleSearch.focus();
+        });
+      }
+
+      // ===== #1 自動標記「符合狗狗」飼料列 + #2 點品牌帶入熱量 + #3 配餐跳轉 + #4 PK =====
+      const KIBBLE_KCAL_MAP = [
+        { kw: "ORIJEN", kcal: 394 },
+        { kw: "ZIWI", kcal: 470 },
+        { kw: "K9 Natural", kcal: 495 },
+        { kw: "NZ Natural", kcal: 480 },
+        { kw: "Stella", kcal: 430 },
+        { kw: "Instinct 凍乾", kcal: 410 },
+        { kw: "Instinct 低脂", kcal: 325 },
+        { kw: "Instinct", kcal: 380 },
+        { kw: "ACANA", kcal: 349 },
+        { kw: "Royal Canin 結紮", kcal: 335 },
+        { kw: "Royal Canin 處方", kcal: 345 },
+        { kw: "Royal Canin", kcal: 382 },
+        { kw: "Hill's 完美體重", kcal: 318 },
+        { kw: "Hill's 處方", kcal: 340 },
+        { kw: "Hill's 希爾思 7+", kcal: 350 },
+        { kw: "Hill's", kcal: 368 },
+        { kw: "Farmina", kcal: 385 },
+        { kw: "FirstMate", kcal: 352 },
+        { kw: "Nutram", kcal: 360 },
+        { kw: "Nutrience", kcal: 370 },
+        { kw: "Wellness CORE 低卡", kcal: 330 },
+        { kw: "Wellness", kcal: 362 },
+        { kw: "Halo", kcal: 355 },
+        { kw: "Blackwood 低卡", kcal: 325 },
+        { kw: "Blackwood", kcal: 365 },
+        { kw: "TOMA-PRO", kcal: 358 },
+        { kw: "Taste of the Wild", kcal: 365 },
+        { kw: "Wealtz", kcal: 380 },
+        { kw: "Oven-Baked", kcal: 360 },
+        { kw: "Carna4", kcal: 415 },
+        { kw: "now Fresh", kcal: 355 },
+        { kw: "GO!", kcal: 375 },
+        { kw: "Addiction", kcal: 375 },
+        { kw: "Natural Balance", kcal: 350 },
+        { kw: "AvoDerm", kcal: 362 },
+        { kw: "RAWZ", kcal: 390 },
+        { kw: "The Honest Kitchen", kcal: 388 },
+        { kw: "Fromm", kcal: 372 },
+        { kw: "Nulo", kcal: 395 },
+      ];
+      let selectedKibbleBrand = "";
+
+      function lookupKibbleKcal(brandText) {
+        const hit = KIBBLE_KCAL_MAP.find((item) => brandText.toLowerCase().includes(item.kw.toLowerCase()));
+        return hit ? hit.kcal : 360;
+      }
+
+      function highlightMatchingKibbleRows() {
+        const ageNum = profile.lifeStage !== "" && !isNaN(Number(profile.lifeStage)) ? Number(profile.lifeStage) : null;
+        const sizeVal = profile.size || "";
+        const notes = (profile.notes || "").trim();
+        const targets = [];
+        if (ageNum !== null && ageNum < 1) targets.push("幼犬");
+        else if (ageNum !== null && ageNum >= 7) targets.push("高齡犬");
+        else if (ageNum !== null) targets.push("成犬");
+        if (["toy", "mini", "small"].includes(sizeVal)) targets.push("小型／品種專用");
+        if (["large", "giant"].includes(sizeVal)) targets.push("大型／巨型犬");
+        if (/胰臟炎|腎臟|糖尿病|結石|心臟|肝臟/.test(notes)) targets.push("特殊疾病（處方）");
+        if (/腸胃炎/.test(notes)) targets.push("腸胃敏感／軟便");
+
+        const byTypePanel = document.querySelector('[data-kibble-panel="byType"]');
+        if (byTypePanel) {
+          byTypePanel.querySelectorAll("tbody tr").forEach((tr) => {
+            const firstTd = tr.querySelector("td:nth-child(1)");
+            if (!firstTd) return;
+            const oldBadge = firstTd.querySelector(".kibble-fit-badge");
+            if (oldBadge) oldBadge.remove();
+            const label = firstTd.textContent.trim();
+            const isMatch = targets.some((t) => label.includes(t));
+            tr.classList.toggle("kibble-row-match", isMatch);
+            if (isMatch) {
+              const badge = document.createElement("span");
+              badge.className = "kibble-fit-badge block w-fit mx-auto mt-1 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#111111] text-white";
+              badge.textContent = "符合狗狗";
+              firstTd.appendChild(badge);
+            }
+          });
+        }
+        const banner = document.getElementById("kibbleMatchBanner");
+        const bannerTx = document.getElementById("kibbleMatchBannerText");
+        if (banner && bannerTx) {
+          if (targets.length > 0) {
+            bannerTx.textContent = `已依狗狗檔案標記推薦類型：${targets.join("、")}`;
+            banner.classList.remove("hidden");
+          } else {
+            banner.classList.add("hidden");
+          }
+        }
+      }
+
+      // 點品牌膠囊 → 自動帶入參考熱量至「熱量」分頁！
+      document.querySelectorAll(".kibble-brand-pill").forEach((pill) => {
+        const brandName = pill.textContent.trim();
+        pill.setAttribute("title", `點擊帶入參考熱量：${lookupKibbleKcal(brandName)} kcal/100g`);
+        pill.addEventListener("click", () => {
+          const estKcal = lookupKibbleKcal(brandName);
+          selectedKibbleBrand = brandName;
+          profile.kibbleKcalPer100g = estKcal;
+          if (kibbleKcalEl) kibbleKcalEl.value = estKcal;
+          saveProfile();
+          if (typeof persistCurrentDogToList === "function") persistCurrentDogToList();
+          renderCalories();
+          const toast = document.getElementById("quickAddedToast");
+          const txt = document.getElementById("quickAddedText");
+          const goBtn = toast ? toast.querySelector("button") : null;
+          if (toast && txt) {
+            txt.textContent = `已帶入「${brandName}」約 ${estKcal} kcal/100g（請以包裝為準）`;
+            if (goBtn) {
+              goBtn.textContent = "去熱量 →";
+              goBtn.onclick = () => window.switchAppTab("calories");
+            }
+            toast.classList.add("show");
+            clearTimeout(quickToastTimer);
+            quickToastTimer = setTimeout(() => {
+              toast.classList.remove("show");
+              if (goBtn) {
+                goBtn.textContent = "去配餐 →";
+                goBtn.onclick = () => window.switchAppTab("planner");
+              }
+            }, 3400);
+          }
+        });
+      });
+
+      window.jumpToRecommendedKibble = function () {
+        if (typeof window.switchAppTab === "function") window.switchAppTab("kibble");
+        activateKibbleTab("byType");
+        highlightMatchingKibbleRows();
+      };
+
+      // #4 飼料 vs 鮮食 一鍵 PK
+      const pkBtn = document.getElementById("kibblePkBtn");
+      const pkBadge = document.getElementById("kibblePkBadge");
+      const pkVerdict = document.getElementById("kibblePkVerdict");
+      const pkGrid = document.getElementById("kibblePkGrid");
+      const pkLeftTitle = document.getElementById("kibblePkLeftTitle");
+      const pkLeftList = document.getElementById("kibblePkLeftList");
+      const pkRightList = document.getElementById("kibblePkRightList");
+      const pkWatchout = document.getElementById("kibblePkWatchout");
+
+      function showPkResult(data, brandLabel, badgeText) {
+        if (pkBadge) pkBadge.textContent = badgeText;
+        if (pkVerdict) pkVerdict.textContent = data.verdict || "";
+        if (pkLeftTitle) pkLeftTitle.textContent = `${brandLabel} 優勢`;
+        if (pkLeftList) pkLeftList.innerHTML = (data.kibblePros || []).map((t) => `<li>${t}</li>`).join("");
+        if (pkRightList) pkRightList.innerHTML = (data.freshPros || []).map((t) => `<li>${t}</li>`).join("");
+        if (pkWatchout) pkWatchout.textContent = `搭配重點：${data.watchout || "記得依比例同步減少飼料克數，避免熱量超標。"}`;
+        if (pkGrid) pkGrid.classList.remove("hidden");
+      }
+
+      if (pkBtn) {
+        pkBtn.addEventListener("click", async () => {
+          const brandLabel = selectedKibbleBrand || "商業飼料";
+          const freshPct = Math.min(100, Math.max(0, Number(profile.freshRatio) || 0));
+          const notes = (profile.notes || "").trim();
+          const localPk = {
+            verdict: `目前設定鮮食 ${freshPct}% / 飼料 ${100 - freshPct}%，${freshPct >= 30 && freshPct <= 60 ? "屬於超省心又兼顧適口性的黃金混餵區間！" : freshPct >= 70 ? "鮮食比例偏高，記得把鈣與微量元素補齊。" : "以飼料為主最省事，鮮食當無調味加菜很加分。"}`,
+            kibblePros: ["營養標示完整、已涵蓋鈣與微量礦物質", "保存方便、份量好抓，上班族超省時"],
+            freshPros: ["原型食材含水量高、適口性極佳", notes ? `可針對「${notes}」彈性避開地雷食材` : "可依狗狗喜好靈活輪替多種肉菜"],
+            watchout: freshPct >= 50
+              ? "鮮食佔一半以上時，建議補鈣（如蛋殼粉）與 Omega-3，並按包裝熱量扣掉飼料克數。"
+              : "混餵時記得依熱量同步減少飼料，才不會不小心變胖喔！",
+          };
+          if (AI_WORKER_URL) {
+            pkBtn.textContent = "比較中…";
+            try {
+              const res = await fetch(AI_WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "compare_kibble_fresh",
+                  brand: brandLabel,
+                  items: mealItems,
+                  profile: {
+                    age: profile.lifeStage,
+                    weight: profile.weight,
+                    notes: profile.notes,
+                    freshRatio: freshPct,
+                  },
+                }),
+              });
+              const data = await res.json();
+              if (res.ok && !data.error) {
+                showPkResult(data, brandLabel, "Gemini AI 比較");
+              } else {
+                showPkResult(localPk, brandLabel, "本地快析");
+              }
+            } catch (err) {
+              showPkResult(localPk, brandLabel, "本地快析");
+            } finally {
+              pkBtn.textContent = "重新比較";
+            }
+            return;
+          }
+          showPkResult(localPk, brandLabel, "本地快析（填 AI 網址啟用 Gemini）");
+        });
+      }
+
+      // 狗狗檔案任何改動都同步更新飼料推薦標記
+      [lifeStageEl, dogSizeEl, notesInput].forEach((el) => {
+        if (!el) return;
+        el.addEventListener("input", highlightMatchingKibbleRows);
+        el.addEventListener("change", highlightMatchingKibbleRows);
+      });
+      highlightMatchingKibbleRows();
+
+      // ===== 新功能：每餐拆分 / 過敏原清單 / 體重追蹤 / 首次使用引導 =====
+      document.querySelectorAll(".meals-split-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          profile.mealsPerDay = Number(btn.dataset.meals) || 2;
+          saveProfile();
+          renderCalories();
+        });
+      });
+
+      const ONBOARDING_KEY = "dog_fresh_food_onboarding_dismissed";
+      const onboardingBanner = document.getElementById("onboardingBanner");
+      const onboardingDismissBtn = document.getElementById("onboardingDismissBtn");
+      function renderOnboardingBanner() {
+        if (!onboardingBanner) return;
+        let dismissed = false;
+        try { dismissed = localStorage.getItem(ONBOARDING_KEY) === "1"; } catch (e) {}
+        const step1 = !!(profile.weight && Number(profile.weight) > 0);
+        const step2 = Number(profile.freshRatio) !== 100 || (Array.isArray(profile.weightHistory) && profile.weightHistory.length > 0);
+        const step3 = Array.isArray(mealItems) && mealItems.length > 0;
+        const allDone = step1 && step2 && step3;
+        onboardingBanner.classList.toggle("hidden", dismissed || allDone);
+        [["obStep1", step1, "1"], ["obStep2", step2, "2"], ["obStep3", step3, "3"]].forEach(([id, done, num]) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.classList.toggle("done", done);
+          el.classList.toggle("bg-[#B8F2B6]", done);
+          el.classList.toggle("bg-[#F4F4F9]", !done);
+          const dot = el.querySelector(".ob-dot");
+          if (dot) dot.textContent = done ? "✓" : num;
+        });
+      }
+      if (onboardingDismissBtn) {
+        onboardingDismissBtn.addEventListener("click", () => {
+          try { localStorage.setItem(ONBOARDING_KEY, "1"); } catch (e) {}
+          renderOnboardingBanner();
+        });
+      }
+
+      // 過敏原 / 忌口清單
+      const COMMON_ALLERGENS = ["雞肉", "牛肉", "豬肉", "鴨肉", "魚類", "海鮮", "蛋", "乳製品", "大豆", "小麥", "玉米", "羊肉"];
+      const ALLERGEN_REGEX = {
+        "雞肉": /雞/,
+        "牛肉": /牛/,
+        "豬肉": /豬/,
+        "鴨肉": /鴨/,
+        "魚類": /魚|鮭|鮪|鯛|鯖|鱈|秋刀|沙丁|鱸|巴沙/,
+        "海鮮": /蝦|蟹|貝|蛤|蚵|牡蠣|魷|透抽|小卷|干貝|海/,
+        "蛋": /蛋(?!殼)/,
+        "乳製品": /奶|乳|起司|優格/,
+        "大豆": /豆(?!芽|季|苗)/,
+        "小麥": /麥|麵|吐司/,
+        "玉米": /玉米/,
+        "羊肉": /羊/,
+      };
+      function getPetAllergens() {
+        if (!Array.isArray(profile.allergens)) profile.allergens = [];
+        return profile.allergens;
+      }
+      function isAllergenMatch(foodName) {
+        const list = getPetAllergens();
+        for (const a of list) {
+          if (ALLERGEN_REGEX[a]) {
+            if (ALLERGEN_REGEX[a].test(foodName)) return a;
+          } else if (a && foodName.includes(a)) {
+            return a;
+          }
+        }
+        return "";
+      }
+      function highlightFoodGuideAllergens() {
+        document.querySelectorAll("#foodGuidePanels tbody td:nth-child(2) span").forEach((sp) => {
+          if (sp.classList.contains("pill-toxic") || sp.classList.contains("pill-avoid")) return;
+          const hit = isAllergenMatch(sp.textContent.trim());
+          sp.classList.toggle("pill-allergen", !!hit);
+          if (hit) sp.title = `狗狗忌口／過敏原：${hit}`;
+        });
+      }
+      function renderAllergens() {
+        const list = getPetAllergens();
+        const badge = document.getElementById("allergenCountBadge");
+        const quick = document.getElementById("allergenQuickChips");
+        const customWrap = document.getElementById("allergenCustomList");
+        if (badge) badge.textContent = `${list.length} 項`;
+        if (quick) {
+          quick.innerHTML = COMMON_ALLERGENS.map((a) => {
+            const active = list.includes(a);
+            return `<button type="button" data-allergen="${a}" class="allergen-chip ${active ? "allergen-chip-active" : ""} px-3 py-1.5 rounded-full text-xs font-bold border border-black/10 bg-white text-[#111111] transition cursor-pointer hover:opacity-85">${active ? "⚠ " : ""}${a}</button>`;
+          }).join("");
+          quick.querySelectorAll("[data-allergen]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const key = btn.dataset.allergen;
+              const arr = getPetAllergens();
+              const idx = arr.indexOf(key);
+              if (idx >= 0) arr.splice(idx, 1);
+              else arr.push(key);
+              saveProfile();
+              renderAllergens();
+              highlightFoodGuideAllergens();
+              renderMealPlanner();
+            });
+          });
+        }
+        const customItems = list.filter((a) => !COMMON_ALLERGENS.includes(a));
+        if (customWrap) {
+          customWrap.classList.toggle("hidden", customItems.length === 0);
+          customWrap.innerHTML = customItems.map((a) =>
+            `<span class="allergen-chip-active inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold">
+              <span>⚠ ${a}</span>
+              <button type="button" data-del-allergen="${a}" class="opacity-80 hover:opacity-100 cursor-pointer leading-none">×</button>
+            </span>`
+          ).join("");
+          customWrap.querySelectorAll("[data-del-allergen]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              profile.allergens = getPetAllergens().filter((x) => x !== btn.dataset.delAllergen);
+              saveProfile();
+              renderAllergens();
+              highlightFoodGuideAllergens();
+              renderMealPlanner();
+            });
+          });
+        }
+      }
+      const allergenCustomInput = document.getElementById("allergenCustomInput");
+      const allergenAddBtn = document.getElementById("allergenAddBtn");
+      function addCustomAllergen() {
+        const val = (allergenCustomInput ? allergenCustomInput.value : "").trim();
+        if (!val) return;
+        const arr = getPetAllergens();
+        if (!arr.includes(val)) arr.push(val);
+        if (allergenCustomInput) allergenCustomInput.value = "";
+        saveProfile();
+        renderAllergens();
+        highlightFoodGuideAllergens();
+        renderMealPlanner();
+      }
+      if (allergenAddBtn) allergenAddBtn.addEventListener("click", addCustomAllergen);
+      if (allergenCustomInput) allergenCustomInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addCustomAllergen(); });
+
+      // 體重追蹤小紀錄（含簡易 SVG 折線圖）
+      const weightLogDateEl = document.getElementById("weightLogDate");
+      const weightLogValEl = document.getElementById("weightLogVal");
+      const weightLogAddBtn = document.getElementById("weightLogAddBtn");
+      if (weightLogDateEl && !weightLogDateEl.value) {
+        weightLogDateEl.value = new Date().toISOString().slice(0, 10);
+      }
+      const weightCalInit = weightLogDateEl && weightLogDateEl.value ? new Date(weightLogDateEl.value + "T00:00:00") : new Date();
+      let weightCalYear = weightCalInit.getFullYear();
+      let weightCalMonth = weightCalInit.getMonth();
+      function renderWeightMiniCalendar(hist) {
+        const titleEl = document.getElementById("weightMiniCalTitle");
+        const gridEl = document.getElementById("weightMiniCalGrid");
+        if (!titleEl || !gridEl) return;
+        titleEl.textContent = `${weightCalYear} 年 ${weightCalMonth + 1} 月`;
+        const firstDay = new Date(weightCalYear, weightCalMonth, 1).getDay();
+        const daysInMonth = new Date(weightCalYear, weightCalMonth + 1, 0).getDate();
+        const recMap = {};
+        (hist || []).forEach((p) => { recMap[p.date] = Number(p.weight); });
+        const selectedDate = (weightLogDateEl && weightLogDateEl.value) || "";
+        const todayStr = new Date().toISOString().slice(0, 10);
+        const cells = [];
+        for (let i = 0; i < firstDay; i++) cells.push(`<span></span>`);
+        for (let d = 1; d <= daysInMonth; d++) {
+          const mm = String(weightCalMonth + 1).padStart(2, "0");
+          const dd = String(d).padStart(2, "0");
+          const ds = `${weightCalYear}-${mm}-${dd}`;
+          const hasRec = Object.prototype.hasOwnProperty.call(recMap, ds);
+          const isSel = ds === selectedDate;
+          const isToday = ds === todayStr;
+          const cls = isSel
+            ? "is-selected bg-[#111111] text-white font-extrabold"
+            : hasRec
+              ? "has-record bg-[#B8F2B6] text-[#111111] font-extrabold"
+              : "text-[#555560] hover:bg-black/5 font-bold";
+          const ring = isToday && !isSel ? "ring-1 ring-[#111111]/40" : "";
+          const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg"` : "";
+          cells.push(`<button type="button" data-cal-date="${ds}"${tip} class="weight-cal-day h-7 w-full rounded-full text-[11px] tabular-nums transition cursor-pointer ${cls} ${ring}">${d}</button>`);
+        }
+        gridEl.innerHTML = cells.join("");
+        gridEl.querySelectorAll("[data-cal-date]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const ds = btn.dataset.calDate;
+            if (weightLogDateEl) weightLogDateEl.value = ds;
+            if (weightLogValEl && Object.prototype.hasOwnProperty.call(recMap, ds)) {
+              weightLogValEl.value = String(recMap[ds]);
+            }
+            renderWeightMiniCalendar(hist);
+            if (weightLogValEl) weightLogValEl.focus();
+          });
+        });
+      }
+      const weightCalPrevBtn = document.getElementById("weightCalPrevBtn");
+      const weightCalNextBtn = document.getElementById("weightCalNextBtn");
+      if (weightCalPrevBtn) {
+        weightCalPrevBtn.addEventListener("click", () => {
+          weightCalMonth -= 1;
+          if (weightCalMonth < 0) { weightCalMonth = 11; weightCalYear -= 1; }
+          renderWeightMiniCalendar(profile.weightHistory || []);
+        });
+      }
+      if (weightCalNextBtn) {
+        weightCalNextBtn.addEventListener("click", () => {
+          weightCalMonth += 1;
+          if (weightCalMonth > 11) { weightCalMonth = 0; weightCalYear += 1; }
+          renderWeightMiniCalendar(profile.weightHistory || []);
+        });
+      }
+      if (weightLogDateEl) {
+        weightLogDateEl.addEventListener("change", () => {
+          if (weightLogDateEl.value) {
+            const dt = new Date(weightLogDateEl.value + "T00:00:00");
+            if (!isNaN(dt.getTime())) {
+              weightCalYear = dt.getFullYear();
+              weightCalMonth = dt.getMonth();
+            }
+          }
+          renderWeightMiniCalendar(profile.weightHistory || []);
+        });
+      }
+      function renderWeightTracker() {
+        if (!Array.isArray(profile.weightHistory)) profile.weightHistory = [];
+        const hist = [...profile.weightHistory].sort((a, b) => a.date.localeCompare(b.date));
+        renderWeightMiniCalendar(hist);
+        const chartWrap = document.getElementById("weightChartWrap");
+        const svg = document.getElementById("weightChartSvg");
+        const listEl = document.getElementById("weightHistoryList");
+        const deltaBadge = document.getElementById("weightDeltaBadge");
+
+        if (deltaBadge) {
+          if (hist.length >= 2) {
+            const diff = hist[hist.length - 1].weight - hist[0].weight;
+            const sign = diff > 0 ? "+" : "";
+            deltaBadge.textContent = Math.abs(diff) < 0.05 ? "維持平穩" : `${sign}${diff.toFixed(1)} kg`;
+            deltaBadge.classList.remove("hidden");
+          } else {
+            deltaBadge.classList.add("hidden");
+          }
+        }
+        if (chartWrap && svg) {
+          chartWrap.classList.toggle("hidden", hist.length === 0);
+          if (hist.length > 0) {
+            const vals = hist.map((p) => Number(p.weight));
+            const minV = Math.min(...vals);
+            const maxV = Math.max(...vals);
+            const pad = Math.max(0.5, (maxV - minV) * 0.25);
+            const lo = minV - pad;
+            const hi = maxV + pad;
+            const W = 400, H = 120, px = 28, py = 20;
+            const pts = hist.map((p, i) => {
+              const x = hist.length === 1 ? W / 2 : px + (i / (hist.length - 1)) * (W - px * 2);
+              const y = H - py - ((Number(p.weight) - lo) / (hi - lo)) * (H - py * 2);
+              return { x, y, date: p.date.slice(5), weight: Number(p.weight) };
+            });
+            const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+            const isDark = document.body.classList.contains("dark");
+            const stroke = isDark ? "#B8F2B6" : "#111111";
+            const labelColor = isDark ? "#D4D4DC" : "#555560";
+            svg.innerHTML = [
+              `<line x1="${px}" y1="${H - py}" x2="${W - px}" y2="${H - py}" stroke="${labelColor}" stroke-opacity="0.2" stroke-width="1"/>`,
+              pts.length > 1 ? `<polyline fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : "",
+              ...pts.map((p) => `
+                <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${stroke}"/>
+                <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${stroke}">${p.weight.toFixed(1)}</text>
+                <text x="${p.x.toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="10" fill="${labelColor}">${p.date}</text>
+              `),
+            ].join("");
+          }
+        }
+        if (listEl) {
+          listEl.innerHTML = hist.slice(-8).reverse().map((p) =>
+            `<span class="weight-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] tabular-nums">
+              <span>${p.date.slice(5)}</span>
+              <span>${Number(p.weight).toFixed(1)} kg</span>
+              <button type="button" data-del-weight="${p.date}" class="opacity-60 hover:opacity-100 cursor-pointer leading-none">×</button>
+            </span>`
+          ).join("");
+          listEl.querySelectorAll("[data-del-weight]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              profile.weightHistory = (profile.weightHistory || []).filter((x) => x.date !== btn.dataset.delWeight);
+              saveProfile();
+              renderWeightTracker();
+            });
+          });
+        }
+      }
+      if (weightLogAddBtn) {
+        weightLogAddBtn.addEventListener("click", () => {
+          const d = (weightLogDateEl && weightLogDateEl.value) || new Date().toISOString().slice(0, 10);
+          const v = Number(weightLogValEl ? weightLogValEl.value : "");
+          if (!v || isNaN(v) || v < 0.5) return;
+          if (!Array.isArray(profile.weightHistory)) profile.weightHistory = [];
+          const existing = profile.weightHistory.find((x) => x.date === d);
+          if (existing) existing.weight = v;
+          else profile.weightHistory.push({ date: d, weight: v });
+          profile.weight = String(v);
+          if (dogWeightEl) dogWeightEl.value = String(v);
+          if (weightLogValEl) weightLogValEl.value = "";
+          saveProfile();
+          syncProfileCard();
+          renderCalories();
+          renderWeightTracker();
+          renderOnboardingBanner();
+        });
+      }
+
+      renderAllergens();
+      highlightFoodGuideAllergens();
+      renderWeightTracker();
+      renderOnboardingBanner();
 
       renderPetSwitcher();
       syncProfileCard();
