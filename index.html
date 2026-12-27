@@ -13,12 +13,228 @@
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
     }
     body {
-      background-color: #F4F4F9;
+      background-color: #F1F0F6;
       color: #111111;
       margin: 0;
-      padding: 28px 16px 64px;
+      padding: 20px 14px 116px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+    /* ===== 參考 AI-Powered-Dog-Care-Assistant：App 分頁、漂浮底部導覽列、互動氣泡 ===== */
+    .app-tab-panel {
+      display: none;
+      animation: tabFadeIn 0.22s ease;
+    }
+    .app-tab-panel.active {
+      display: block;
+    }
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bottom-dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(17, 17, 17, 0.06);
+      border-radius: 34px;
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: 0 14px 36px rgba(20, 20, 45, 0.11);
+      z-index: 900;
+    }
+    .dock-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: #8E8E9B;
+      padding: 8px 6px;
+      border-radius: 24px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+    }
+    .dock-btn:active { transform: scale(0.95); }
+    .dock-btn.active {
+      background: #F1F0F6;
+      color: #111111;
+    }
+    .dock-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 22px);
+      min-width: 17px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 9999px;
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    body.dark .bottom-dock {
+      background: rgba(30, 30, 34, 0.92);
+      border-color: rgba(255, 255, 255, 0.10);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+    body.dark .dock-btn { color: #8E8E9A; }
+    body.dark .dock-btn.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    body.dark .dock-badge {
+      background: #FFF0A6;
+      color: #111111;
+    }
+    /* 互動氣泡（呼應截圖「Pat my head please!」） */
+    .mascot-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .mascot-bubble {
+      background: #111111;
+      color: #FFFFFF;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(17, 17, 17, 0.16);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .mascot-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      background: #111111;
+      transform: translateX(-50%) rotate(45deg);
+      border-radius: 2px;
+    }
+    body.dark .mascot-bubble {
+      background: #FFFFFF;
+      color: #111111;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    body.dark .mascot-bubble::after { background: #FFFFFF; }
+    .mascot-wrap:hover .mascot-bubble { transform: translateY(-2px) scale(1.03); }
+    .mascot-cutout-img {
+      filter: drop-shadow(0 14px 22px rgba(17, 17, 17, 0.14));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-origin: bottom center;
+    }
+    .mascot-wrap:hover .mascot-cutout-img {
+      transform: scale(1.05) rotate(-2deg);
+    }
+    @keyframes patBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.02, 0.98) translateY(1px) rotate(-1.2deg); }
+      70% { transform: scale(1.01) translateY(-2px) rotate(1deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .mascot-bounce {
+      animation: patBounce 0.36s ease-out;
+    }
+    body.dark .mascot-cutout-img {
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.45));
+    }
+    @keyframes popHeart {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -48px) scale(1.25); }
+    }
+    .floating-heart {
+      position: absolute;
+      font-size: 18px;
+      pointer-events: none;
+      animation: popHeart 0.85s ease-out forwards;
+      z-index: 20;
+    }
+    /* Mood strip active ring */
+    .mood-char-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 4px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+    .mood-char-btn:hover { transform: translateY(-2px); }
+    .mood-char-btn.active { background: #F1F0F6; }
+    body.dark .mood-char-btn.active { background: rgba(255, 255, 255, 0.10); }
+    body.dark .mood-char-label { color: #D4D4DC !important; }
+    /* 食材加入配餐浮動提示（底部 Dock 上方） */
+    #quickAddedToast {
+      position: fixed;
+      bottom: 92px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 920;
+      background: #111111;
+      color: #FFFFFF;
+      padding: 10px 14px 10px 18px;
+      border-radius: 9999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100% - 28px);
+      white-space: nowrap;
+    }
+    #quickAddedToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    body.dark #quickAddedToast {
+      background: #FFFFFF;
+      color: #111111;
+    }
+    body.dark #quickAddedToast button {
+      background: #111111 !important;
+      color: #FFFFFF !important;
+    }
+    body.dark .top-pill-bar {
+      background-color: #222226 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark #dogAvatarPreview,
+    body.dark #topMiniAvatar {
+      background-color: #2E2E35 !important;
+      border-color: rgba(255, 255, 255, 0.10) !important;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -383,9 +599,34 @@
       opacity: 0.9;
     }
     body.dark .meal-item-card,
-    body.dark .meal-empty-card {
+    body.dark .meal-empty-card,
+    body.dark .meal-legend-pill {
       background-color: #2C2C32 !important;
       border-color: rgba(255, 255, 255, 0.08) !important;
+      color: #D4D4DC !important;
+    }
+    body.dark .meal-card-divider {
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark .pet-pill:not(.active) {
+      background-color: #2C2C32 !important;
+      color: #D4D4DC !important;
+    }
+    body.dark .pet-pill.active {
+      background-color: #FFFFFF !important;
+      color: #111111 !important;
+    }
+    body.dark .pet-add-btn {
+      background-color: #2C2C32 !important;
+      color: #F5F5F7 !important;
+    }
+    body.dark #aiAdviceSection {
+      background-color: #222226 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark .ai-avoid-card {
+      background-color: #0A0A0C !important;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
     body.dark .meal-quick-btn {
       background-color: #2C2C32 !important;
@@ -453,151 +694,122 @@
 <body>
   <main class="max-w-[980px] mx-auto space-y-6">
 
-    <!-- Wellny Style Hero & Greeting Bar -->
-    <header class="bg-white rounded-[32px] p-6 sm:p-8 border border-black/[0.04]">
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <label for="dogAvatarInput" class="flex items-center gap-3.5 cursor-pointer group">
-          <div class="relative">
-            <div id="dogAvatarPreview" class="w-14 h-14 rounded-full bg-[#B8F2B6] flex items-center justify-center overflow-hidden transition group-hover:scale-105 wellny-char">
-              <!-- 極簡黑白 Wellny 表情 -->
-              <svg class="w-12 h-12" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                <ellipse cx="18.5" cy="21" rx="5.2" ry="6.8" fill="#FFFFFF"/>
-                <circle cx="20.2" cy="21.5" r="3" fill="#111111"/>
-                <ellipse cx="29.5" cy="21" rx="5.2" ry="6.8" fill="#FFFFFF"/>
-                <circle cx="31.2" cy="21.5" r="3" fill="#111111"/>
-                <path d="M18.5 33c3 2.8 8 2.8 11 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 rounded-full bg-[#111111] text-white border-2 border-white flex items-center justify-center">
-              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-            </span>
-            <input id="dogAvatarInput" type="file" accept="image/*" class="hidden" />
-          </div>
-          <div>
-            <div class="text-xs font-medium text-[#7A7A86]">Welcome back</div>
-            <div id="profileCardName" class="text-base font-bold text-[#111111]">毛孩檔案</div>
-            <div id="profileCardMeta" class="text-[11px] font-medium text-[#7A7A86]">點擊頭像上傳照片</div>
-          </div>
-        </label>
+    <!-- 精簡頂部列（所有分頁共用，點左側回到檔案編輯） -->
+    <div class="top-pill-bar bg-white rounded-full pl-2.5 pr-2 py-2 border border-black/[0.04] flex items-center justify-between gap-3">
+      <button type="button" onclick="switchAppTab('home')" class="flex items-center gap-2.5 min-w-0 cursor-pointer text-left group">
+        <div id="topMiniAvatar" class="w-9 h-9 rounded-full bg-[#F6F5FA] border border-[#EAEAEF] flex items-center justify-center overflow-hidden shrink-0 transition group-hover:scale-105">
+          <!-- 與 Dog ID Card 相同的狗狗預設插畫 -->
+          <svg class="w-8 h-8" viewBox="-58 -50 116 104" fill="none" aria-hidden="true">
+            <ellipse cx="0" cy="0" rx="15" ry="27" fill="#ADADB9" transform="translate(-34 -8) rotate(18.3)"/>
+            <ellipse cx="0" cy="0" rx="15" ry="27" fill="#ADADB9" transform="translate(34 -8) rotate(-18.3)"/>
+            <rect x="-35" y="-36" width="70" height="68" rx="30" fill="#C8C8D2"/>
+            <ellipse cx="-13" cy="-6" rx="7.6" ry="9.2" fill="#FFFFFF"/>
+            <circle cx="-12.2" cy="-4.8" r="3.8" fill="#111111"/>
+            <ellipse cx="13" cy="-6" rx="7.6" ry="9.2" fill="#FFFFFF"/>
+            <circle cx="12.2" cy="-4.8" r="3.8" fill="#111111"/>
+            <ellipse cx="0" cy="8" rx="6.2" ry="4.4" fill="#111111"/>
+            <path d="M-10 16Q-5 22 0 17Q5 22 10 16" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-[10px] font-semibold text-[#8E8E9B] leading-tight">Welcome back</div>
+          <div id="topPetName" class="text-sm font-extrabold text-[#111111] truncate leading-tight">毛孩檔案</div>
+        </div>
+      </button>
 
-        <div class="flex items-center gap-2.5">
-          <!-- 深色 / 淺色模式切換按鈕 -->
-          <button id="themeToggleBtn" type="button" aria-label="切換深色或淺色模式"
-            class="inline-flex items-center gap-2 bg-[#F4F4F9] hover:bg-[#ECECF3] pl-3.5 pr-1.5 py-1.5 rounded-full transition cursor-pointer">
-            <span id="themeToggleLabel" class="text-xs font-bold text-[#111111]">深色模式</span>
-            <span class="toggle-orb w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center transition">
-              <!-- 月亮（淺色模式時顯示） -->
-              <svg id="themeIconMoon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-              <!-- 太陽（深色模式時顯示） -->
-              <svg id="themeIconSun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/>
-                <line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-              </svg>
-            </span>
-          </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 深色 / 淺色模式切換按鈕 -->
+        <button id="themeToggleBtn" type="button" aria-label="切換深色或淺色模式"
+          class="inline-flex items-center gap-1.5 bg-[#F4F4F9] hover:bg-[#ECECF3] pl-3 pr-1 py-1 rounded-full transition cursor-pointer">
+          <span id="themeToggleLabel" class="text-[11px] font-bold text-[#111111] hidden sm:inline">深色模式</span>
+          <span class="toggle-orb w-7 h-7 rounded-full bg-[#111111] text-white flex items-center justify-center transition">
+            <svg id="themeIconMoon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg id="themeIconSun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
 
-          <a href="#foodGuideSection" class="inline-flex items-center gap-2.5 bg-[#F4F4F9] hover:bg-[#ECECF3] pl-4 pr-1.5 py-1.5 rounded-full transition">
-            <span class="text-xs font-bold text-[#111111]">瀏覽鮮食食材</span>
-            <span class="jump-btn-orb w-8 h-8 rounded-full bg-[#111111] text-white flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </span>
-          </a>
+    <!-- ==================== 分頁 ①：首頁 / 狗狗檔案 ==================== -->
+    <div id="appTabHome" class="app-tab-panel active space-y-5">
+      <!-- 多毛孩切換器（支援最多 6 隻毛孩，各自獨立保存資料） -->
+      <div class="flex flex-wrap items-center gap-2 px-1">
+        <div id="petSwitcherList" class="flex flex-wrap items-center gap-1.5"></div>
+        <button id="petAddToggleBtn" type="button" class="pet-add-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-black/[0.06] text-xs font-bold text-[#555560] hover:bg-[#111111] hover:text-white transition cursor-pointer">
+          <span>＋ 新增毛孩</span>
+        </button>
+        <div id="petAddInline" class="hidden flex items-center gap-1.5">
+          <input id="petNewNameInput" type="text" maxlength="12" placeholder="輸入新毛孩名字"
+            class="wellny-input h-[34px] px-3 text-xs font-medium w-36" />
+          <button id="petAddConfirmBtn" type="button" class="h-[34px] px-3 rounded-full bg-[#111111] text-white text-xs font-bold cursor-pointer">新增</button>
+          <button id="petAddCancelBtn" type="button" class="h-[34px] px-2.5 rounded-full bg-[#ECECF2] text-[#555560] text-xs font-bold cursor-pointer">取消</button>
         </div>
       </div>
 
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-        <div>
-          <h1 id="heroGreeting" class="text-3xl sm:text-[40px] font-extrabold text-[#111111] tracking-tight leading-[1.15]">
+      <!-- 整合型 Hero + 狗狗檔案 + 右側去背互動狗狗 + 底部 6 心情角色 -->
+      <header class="bg-white rounded-[34px] p-6 sm:p-8 border border-black/[0.04]">
+        <!-- 1. 標題區（乾淨俐落：日期＋問候語） -->
+        <div class="space-y-2 mb-6">
+          <div id="todayDateStamp" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#7A7A86] bg-[#F4F4F9] px-3 py-1 rounded-full"></div>
+          <h1 id="heroGreeting" class="text-2xl sm:text-[34px] font-extrabold text-[#111111] tracking-tight leading-[1.18]">
             今天想幫毛孩煮什麼鮮食？
           </h1>
-          <p class="text-sm text-[#6E6E7A] mt-2">填寫狗狗檔案，立即算出專屬熱量與混餵比例</p>
         </div>
 
-        <!-- 極簡黑白表情幾何角色（呼應 Wellny 範例圖） -->
-        <div class="flex items-center gap-2 shrink-0 self-start md:self-end flex-wrap">
-          <!-- 1. 薄荷綠：滿足微笑臉 -->
-          <div class="wellny-char w-11 h-11 rounded-full bg-[#B8F2B6] flex items-center justify-center float-slow" title="元氣滿滿">
-            <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
-              <path d="M11 16.5c1.5-2.6 5-2.6 6.5 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M22.5 16.5c1.5-2.6 5-2.6 6.5 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
-              <path d="M11.5 24.5c3.5 4.2 13.5 4.2 17 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <!-- 2. 柔橘方塊：傲嬌挑眉臉 -->
-          <div class="wellny-char w-11 h-11 rounded-[14px] bg-[#FFBE98] flex items-center justify-center rotate-6" title="快點放飯">
-            <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
-              <path d="M10.5 11.5l6.5 2.8M29.5 11.5l-6.5 2.8" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
-              <ellipse cx="15" cy="19.5" rx="4.4" ry="5" fill="#FFFFFF"/>
-              <circle cx="16.2" cy="20" r="2.5" fill="#111111"/>
-              <ellipse cx="25" cy="19.5" rx="4.4" ry="5" fill="#FFFFFF"/>
-              <circle cx="23.8" cy="20" r="2.5" fill="#111111"/>
-              <path d="M15 29.5c2.4-2.2 7.6-2.2 10 0" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <!-- 3. 薰衣草紫：驚訝 O 嘴臉 -->
-          <div class="wellny-char w-11 h-11 rounded-full bg-[#DEC4FF] flex items-center justify-center -rotate-6" title="有肉肉？！">
-            <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
-              <ellipse cx="15.2" cy="16.5" rx="4.5" ry="5.6" fill="#FFFFFF"/>
-              <circle cx="15.2" cy="17.2" r="2.2" fill="#111111"/>
-              <ellipse cx="24.8" cy="16.5" rx="4.5" ry="5.6" fill="#FFFFFF"/>
-              <circle cx="24.8" cy="17.2" r="2.2" fill="#111111"/>
-              <circle cx="20" cy="28" r="3" fill="#111111"/>
-            </svg>
-          </div>
-          <!-- 4. 奶油黃方塊：開心瞇眼笑 -->
-          <div class="wellny-char w-11 h-11 rounded-[12px] bg-[#FFF0A6] flex items-center justify-center rotate-3" title="超開心">
-            <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
-              <path d="M11 17.5l3.5-4 3.5 4M22 17.5l3.5-4 3.5 4" stroke="#111111" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M12.5 24c3 3.8 12 3.8 15 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <!-- 5. 天空藍：呆萌側看臉 -->
-          <div class="wellny-char w-11 h-11 rounded-full bg-[#B8E0FF] flex items-center justify-center -rotate-3" title="吃飽想睡">
-            <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
-              <ellipse cx="15.2" cy="17.5" rx="4.6" ry="5.4" fill="#FFFFFF"/>
-              <circle cx="13.5" cy="19.2" r="2.5" fill="#111111"/>
-              <ellipse cx="24.8" cy="17.5" rx="4.6" ry="5.4" fill="#FFFFFF"/>
-              <circle cx="23.1" cy="19.2" r="2.5" fill="#111111"/>
-              <line x1="15.5" y1="28" x2="24.5" y2="28" stroke="#111111" stroke-width="2.7" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <!-- 6. 粉紅方圓：向上偷瞄微笑 -->
-          <div class="wellny-char w-11 h-11 rounded-[15px] bg-[#FFC2DC] flex items-center justify-center rotate-6" title="最愛鮮食">
-            <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
-              <ellipse cx="15.4" cy="18.2" rx="4.6" ry="6" fill="#FFFFFF"/>
-              <circle cx="16.5" cy="16.8" r="2.7" fill="#111111"/>
-              <ellipse cx="24.6" cy="18.2" rx="4.6" ry="6" fill="#FFFFFF"/>
-              <circle cx="25.7" cy="16.8" r="2.7" fill="#111111"/>
-              <path d="M16 28.5c2 2 6 2 8 0" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-    </header>
+        <!-- 2. 左側狗狗檔案 ＋ 右側上移的去背互動貴賓狗 -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 左側：狗狗檔案表單 -->
+          <div class="lg:col-span-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <label for="dogAvatarInput" class="relative cursor-pointer group shrink-0" title="上傳毛孩照片">
+                  <div id="dogAvatarPreview" class="w-[52px] h-[52px] rounded-full bg-[#F6F5FA] border border-[#EAEAEF] flex items-center justify-center overflow-hidden transition group-hover:scale-105">
+                    <!-- 與 Dog ID Card 相同的狗狗預設插畫 -->
+                    <svg class="w-11 h-11" viewBox="-58 -50 116 104" fill="none" aria-hidden="true">
+                      <ellipse cx="0" cy="0" rx="15" ry="27" fill="#ADADB9" transform="translate(-34 -8) rotate(18.3)"/>
+                      <ellipse cx="0" cy="0" rx="15" ry="27" fill="#ADADB9" transform="translate(34 -8) rotate(-18.3)"/>
+                      <rect x="-35" y="-36" width="70" height="68" rx="30" fill="#C8C8D2"/>
+                      <ellipse cx="-13" cy="-6" rx="7.6" ry="9.2" fill="#FFFFFF"/>
+                      <circle cx="-12.2" cy="-4.8" r="3.8" fill="#111111"/>
+                      <ellipse cx="13" cy="-6" rx="7.6" ry="9.2" fill="#FFFFFF"/>
+                      <circle cx="12.2" cy="-4.8" r="3.8" fill="#111111"/>
+                      <ellipse cx="0" cy="8" rx="6.2" ry="4.4" fill="#111111"/>
+                      <path d="M-10 16Q-5 22 0 17Q5 22 10 16" stroke="#111111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#111111] text-white border-2 border-white flex items-center justify-center">
+                    <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </span>
+                  <input id="dogAvatarInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight leading-tight">狗狗檔案</h2>
+                  <div class="flex items-center gap-1.5 text-[11px] font-medium text-[#7A7A86] mt-0.5">
+                    <span id="profileCardName" class="font-bold text-[#555560]">毛孩檔案</span>
+                    <span>·</span>
+                    <span id="profileCardMeta">點擊相機上傳照片</span>
+                  </div>
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFC2DC]/60 text-[#111111]">基本資料</span>
+            </div>
 
-    <!-- 狗狗檔案（乾淨白底 Bento 卡） -->
-    <section class="bg-white rounded-[32px] p-6 sm:p-8 border border-black/[0.04]">
-      <div class="flex items-center justify-between mb-6">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">狗狗檔案</h2>
-        <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFC2DC]/60 text-[#111111]">基本資料</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         <div>
           <label for="dogName" class="block text-xs font-bold text-[#555560] mb-1.5">名字</label>
           <input id="dogName" type="text" placeholder="狗狗的名字"
@@ -666,9 +878,172 @@
           </div>
         </div>
       </div>
-    </section>
+          </div>
 
-    <!-- 熱量計算（Wellny 招牌多彩 Pastel Bento Grid） -->
+          <!-- 右側：歪頭貴賓大頭貼圖＋黑底對話氣泡 -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center lg:-mt-8">
+            <div id="dogMascotWrap" class="mascot-wrap" title="點我摸摸頭！">
+              <div id="dogBubble" class="mascot-bubble">摸摸我的頭嘛～🐶</div>
+              <img id="dogMascotImg" src="./dog-mascot-head.png?v=3" alt="封面毛孩" class="mascot-cutout-img w-40 sm:w-48 lg:w-52 h-auto select-none pointer-events-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. 底部：6 隻招牌 Pastel 互動情緒角色 -->
+        <!-- 6 隻招牌 Pastel 互動情緒角色（點選切換氣泡台詞） -->
+        <div class="grid grid-cols-6 gap-1 sm:gap-2 mt-6 pt-5 border-t border-black/[0.05]" id="quickMoodStrip">
+          <button type="button" class="mood-char-btn active" data-mood="happy" data-quote="今天吃飽飽最開心！✨">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#B8F2B6] flex items-center justify-center">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                <path d="M11 16.5c1.5-2.6 5-2.6 6.5 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M22.5 16.5c1.5-2.6 5-2.6 6.5 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M11.5 24.5c3.5 4.2 13.5 4.2 17 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mood-char-label text-[10px] font-bold text-[#555560]">開心</span>
+          </button>
+          <button type="button" class="mood-char-btn" data-mood="hungry" data-quote="快點放飯好不好！🍖">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-[14px] bg-[#FFBE98] flex items-center justify-center rotate-3">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                <path d="M10.5 11.5l6.5 2.8M29.5 11.5l-6.5 2.8" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+                <ellipse cx="15" cy="19.5" rx="4.4" ry="5" fill="#FFFFFF"/>
+                <circle cx="16.2" cy="20" r="2.5" fill="#111111"/>
+                <ellipse cx="25" cy="19.5" rx="4.4" ry="5" fill="#FFFFFF"/>
+                <circle cx="23.8" cy="20" r="2.5" fill="#111111"/>
+                <path d="M15 29.5c2.4-2.2 7.6-2.2 10 0" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mood-char-label text-[10px] font-bold text-[#555560]">餓餓</span>
+          </button>
+          <button type="button" class="mood-char-btn" data-mood="wow" data-quote="咦？！今天有加鮭魚？">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#DEC4FF] flex items-center justify-center -rotate-3">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                <ellipse cx="15.2" cy="16.5" rx="4.5" ry="5.6" fill="#FFFFFF"/>
+                <circle cx="15.2" cy="17.2" r="2.2" fill="#111111"/>
+                <ellipse cx="24.8" cy="16.5" rx="4.5" ry="5.6" fill="#FFFFFF"/>
+                <circle cx="24.8" cy="17.2" r="2.2" fill="#111111"/>
+                <circle cx="20" cy="28" r="3" fill="#111111"/>
+              </svg>
+            </div>
+            <span class="mood-char-label text-[10px] font-bold text-[#555560]">驚喜</span>
+          </button>
+          <button type="button" class="mood-char-btn" data-mood="play" data-quote="吃飽要去散步囉～🐾">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-[12px] bg-[#FFF0A6] flex items-center justify-center rotate-3">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                <path d="M11 17.5l3.5-4 3.5 4M22 17.5l3.5-4 3.5 4" stroke="#111111" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M12.5 24c3 3.8 12 3.8 15 0" stroke="#111111" stroke-width="2.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mood-char-label text-[10px] font-bold text-[#555560]">愛玩</span>
+          </button>
+          <button type="button" class="mood-char-btn" data-mood="sleepy" data-quote="吃太飽想睡覺了…💤">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#B8E0FF] flex items-center justify-center -rotate-3">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                <ellipse cx="15.2" cy="17.5" rx="4.6" ry="5.4" fill="#FFFFFF"/>
+                <circle cx="13.5" cy="19.2" r="2.5" fill="#111111"/>
+                <ellipse cx="24.8" cy="17.5" rx="4.6" ry="5.4" fill="#FFFFFF"/>
+                <circle cx="23.1" cy="19.2" r="2.5" fill="#111111"/>
+                <line x1="15.5" y1="28" x2="24.5" y2="28" stroke="#111111" stroke-width="2.7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mood-char-label text-[10px] font-bold text-[#555560]">想睡</span>
+          </button>
+          <button type="button" class="mood-char-btn" data-mood="love" data-quote="你是我最喜歡的主人！❤️">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-[15px] bg-[#FFC2DC] flex items-center justify-center rotate-3">
+              <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
+                <ellipse cx="15.4" cy="18.2" rx="4.6" ry="6" fill="#FFFFFF"/>
+                <circle cx="16.5" cy="16.8" r="2.7" fill="#111111"/>
+                <ellipse cx="24.6" cy="18.2" rx="4.6" ry="6" fill="#FFFFFF"/>
+                <circle cx="25.7" cy="16.8" r="2.7" fill="#111111"/>
+                <path d="M16 28.5c2 2 6 2 8 0" stroke="#111111" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="mood-char-label text-[10px] font-bold text-[#555560]">撒嬌</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 快速熱量預覽 Bento 2 卡（參考截圖 Peach + Lavender 雙卡，點擊前往熱量頁） -->
+      <div class="grid grid-cols-2 gap-4">
+        <button type="button" onclick="switchAppTab('calories')" class="pastel-card bg-[#FFBE98] rounded-[26px] p-5 flex flex-col justify-between min-h-[148px] text-left cursor-pointer hover:-translate-y-0.5 transition">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
+            <span>基礎代謝 RER</span>
+          </div>
+          <div class="flex items-end gap-1.5 h-9 my-2" aria-hidden="true">
+            <span class="w-2 rounded-full bg-[#DE8654]/60 h-4"></span>
+            <span class="w-2 rounded-full bg-[#DE8654] h-7"></span>
+            <span class="w-2 rounded-full bg-[#DE8654]/65 h-5"></span>
+            <span class="w-2 rounded-full bg-[#DE8654] h-9"></span>
+            <span class="w-2 rounded-full bg-[#DE8654]/70 h-6"></span>
+            <span class="w-2 rounded-full bg-[#DE8654] h-8"></span>
+          </div>
+          <div id="homeRerValue" class="text-2xl font-extrabold text-[#111111] tabular-nums">—</div>
+        </button>
+
+        <button type="button" onclick="switchAppTab('calories')" class="pastel-card bg-[#DEC4FF] rounded-[26px] p-5 flex flex-col justify-between min-h-[148px] text-left cursor-pointer hover:-translate-y-0.5 transition">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
+            <span>每日需求 DER</span>
+          </div>
+          <div class="flex items-end gap-1.5 h-9 my-2" aria-hidden="true">
+            <span class="w-2 rounded-full bg-[#9D7AD6]/50 h-3"></span>
+            <span class="w-2 rounded-full bg-[#9D7AD6]/65 h-4"></span>
+            <span class="w-2 rounded-full bg-[#9D7AD6]/75 h-5"></span>
+            <span class="w-2 rounded-full bg-[#9D7AD6]/85 h-6"></span>
+            <span class="w-2 rounded-full bg-[#9D7AD6] h-8"></span>
+            <span class="w-2 rounded-full bg-[#9D7AD6] h-9"></span>
+          </div>
+          <div id="homeDerValue" class="text-2xl font-extrabold text-[#111111] tabular-nums">—</div>
+        </button>
+      </div>
+
+      <!-- AI 專屬飲食建議卡（依狗狗檔案＋備註疾病客製） -->
+      <section id="aiAdviceSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">專屬飲食建議</h2>
+              <span id="aiAdviceModeBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF]/75 text-[#111111]">依檔案與備註分析</span>
+            </div>
+            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下右側按鈕，依據毛孩體重、年紀與健康備註整理飲食重點</p>
+          </div>
+          <button id="aiAdviceBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
+            <span id="aiAdviceBtnLabel">產生飲食建議</span>
+          </button>
+        </div>
+
+        <div id="aiAdviceGrid" class="hidden grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="pastel-card bg-[#B8F2B6] rounded-[22px] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-[#111111]">優先推薦</div>
+            <ul id="aiAdviceRecList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          </div>
+          <div class="ai-avoid-card bg-[#18181B] text-white rounded-[22px] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-white">建議避開</div>
+            <ul id="aiAdviceAvoidList" class="text-xs text-white/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          </div>
+          <div class="pastel-card bg-[#DEC4FF] rounded-[22px] p-4 space-y-1.5">
+            <div class="text-xs font-extrabold text-[#111111]">餵食小叮嚀</div>
+            <ul id="aiAdviceTipList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== 分頁 ②：熱量與換食計畫 ==================== -->
+    <div id="appTabCalories" class="app-tab-panel space-y-5">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">熱量與混餵比例</h2>
+          <p class="text-xs text-[#7A7A86] mt-0.5">拖曳骨頭滑桿調整比例，系統會即時換算每天的鮮食與飼料</p>
+        </div>
+        <button type="button" onclick="switchAppTab('planner')" class="shrink-0 px-3.5 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">
+          去配餐 →
+        </button>
+      </div>
+
+      <!-- 熱量計算（Wellny 招牌多彩 Pastel Bento Grid） -->
     <section class="space-y-4">
       <!-- 黃色比例控制卡 -->
       <div class="pastel-card bg-[#FFF0A6] rounded-[28px] p-6 sm:p-7">
@@ -779,93 +1154,126 @@
       </div>
     </section>
 
-    <!-- 手邊食材配餐與營養分析 -->
-    <section id="mealPlannerSection" class="bg-white rounded-[32px] p-6 sm:p-8 border border-black/[0.04] space-y-5">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2.5">
-            <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">手邊食材配餐</h2>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#DEC4FF]/70 text-[#111111]">智慧分析</span>
+      <!-- 搬移至熱量頁的「新手 7 天換食漸進計畫」（預設展開更好看！） -->
+      <section class="bg-white rounded-[32px] p-5 sm:p-6 border border-black/[0.04]">
+        <!-- 新手 7 天換食漸進計畫（可展開／收合） -->
+      <div class="meal-transition-box bg-[#F4F4F9] rounded-[24px] p-4 sm:p-5">
+        <button id="transitionToggleBtn" type="button" aria-expanded="true" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="shrink-0 w-8 h-8 rounded-full bg-[#FFF0A6] text-[#111111] flex items-center justify-center">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <div class="min-w-0">
+              <div class="text-sm font-extrabold text-[#111111]">新手 7 天換食漸進計畫</div>
+              <div class="text-[11px] text-[#7A7A86]">第一次改吃鮮食？照著慢慢換，降低拉肚子風險</div>
+            </div>
           </div>
-          <p class="text-xs sm:text-sm text-[#6E6E7A] mt-1">點選或輸入食材，自動估算份量、重點與營養缺口</p>
-        </div>
-        <button id="mealClearAllBtn" type="button" class="hidden text-xs font-bold px-3.5 py-2 rounded-full bg-[#F4F4F9] text-[#555560] hover:bg-[#111111] hover:text-white transition cursor-pointer">
-          清空清單
+          <span id="transitionToggleLabel" class="shrink-0 text-xs font-bold text-[#555560] inline-flex items-center gap-1">
+            收合
+            <svg id="transitionChevron" class="w-4 h-4 transition-transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </button>
-      </div>
-
-      <!-- 輸入與加入列 -->
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <div class="wellny-input-wrap flex-1 flex items-center bg-[#F4F4F9] border-[1.5px] border-transparent rounded-full overflow-hidden transition">
-          <svg class="w-4 h-4 text-[#111111]/60 ml-4 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-          <input id="mealIngredientInput" type="text" list="mealFoodSuggestions" placeholder="輸入食材（如：雞胸肉、鮭魚、南瓜）"
-            class="w-full h-[46px] pl-2.5 pr-4 text-sm font-medium bg-transparent text-[#111111] placeholder-[#8E8E9A] focus:outline-none" />
-          <datalist id="mealFoodSuggestions"></datalist>
-        </div>
-        <button id="mealAddBtn" type="button"
-          class="h-[46px] px-6 rounded-full bg-[#111111] text-white text-sm font-bold hover:opacity-90 transition cursor-pointer shrink-0">
-          加入配餐
-        </button>
-      </div>
-
-      <!-- 有毒／高風險食材即時警示 -->
-      <div id="mealToxicAlert" class="hidden bg-[#111111] text-white rounded-[20px] px-5 py-3.5 flex items-start gap-3">
-        <span id="mealToxicIcon" class="shrink-0 w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center mt-0.5">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.2 5.9V19a1 1 0 0 0 1 1h5.6a1 1 0 0 0 1-1v-3.1C17.7 14.7 19 12.5 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><line x1="10" y1="16.5" x2="10" y2="19"/><line x1="14" y1="16.5" x2="14" y2="19"/></svg>
-        </span>
-        <div class="text-xs sm:text-sm text-white">
-          <div id="mealToxicTitle" class="font-extrabold">劇毒禁止</div>
-          <div id="mealToxicReason" class="text-white/80 mt-0.5"></div>
+        <div id="transitionPlanBody" class="mt-4 pt-4 border-t border-black/[0.06] space-y-3">
+          <div id="transitionStagesGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <p id="transitionTipNote" class="text-[11px] text-[#6E6E7A] leading-relaxed"></p>
         </div>
       </div>
+      </section>
+    </div>
 
-      <!-- 資料庫未收錄：AI 詢問提示條（預留未來串接 AI API） -->
-      <div id="mealAiToast" class="hidden pastel-card bg-[#DEC4FF] rounded-[20px] px-5 py-3 flex items-center justify-between gap-3">
-        <div id="mealAiToastText" class="text-xs font-bold text-[#111111]"></div>
-        <button id="mealAiToastClose" type="button" class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[#111111]/70 hover:bg-black/10 cursor-pointer">×</button>
-      </div>
-
-      <!-- 籠統詞彙引導選擇卡（例：豬肉／牛肉／魚肉／肥肉／骨頭） -->
-      <div id="mealDisambiguateBox" class="hidden pastel-card bg-[#FFF0A6] rounded-[24px] p-5 space-y-3">
-        <div class="flex items-start justify-between gap-3">
+    <!-- ==================== 分頁 ③：手邊食材配餐 ==================== -->
+    <div id="appTabPlanner" class="app-tab-panel space-y-5">
+      <!-- 1. 選材白卡（輸入 + 快選 + 常用食譜 + 已選托盤） -->
+      <section id="mealPlannerSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div id="mealDisambigTitle" class="text-sm font-extrabold text-[#111111]">你想找哪一種食材？</div>
-            <p id="mealDisambigTip" class="text-xs text-[#111111]/80 mt-1 leading-relaxed"></p>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">手邊食材配餐</h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF]/70 text-[#111111]">智慧分析</span>
+            </div>
+            <p class="text-xs text-[#6E6E7A] mt-1">輸入或點選手邊有的食材，自動估算份量、重點與營養缺口</p>
           </div>
-          <button id="mealDisambigClose" type="button" aria-label="關閉" class="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[#111111]/70 hover:bg-black/10 cursor-pointer">×</button>
+          <button id="mealClearAllBtn" type="button" class="hidden text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-[#555560] hover:bg-[#111111] hover:text-white transition cursor-pointer">
+            清空清單
+          </button>
         </div>
-        <div id="mealDisambigSafeWrap" class="space-y-1.5">
-          <div class="text-[11px] font-bold text-[#111111]/70">點選加入安全部位：</div>
-          <div id="mealDisambigSafe" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- 輸入與加入列 -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="wellny-input-wrap flex-1 flex items-center bg-[#F4F4F9] border-[1.5px] border-transparent rounded-full overflow-hidden transition">
+            <svg class="w-4 h-4 text-[#111111]/60 ml-4 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            <input id="mealIngredientInput" type="text" list="mealFoodSuggestions" placeholder="輸入食材（如：雞胸肉、鮭魚、南瓜、豬肉）"
+              class="w-full h-[46px] pl-2.5 pr-4 text-sm font-medium bg-transparent text-[#111111] placeholder-[#8E8E9A] focus:outline-none" />
+            <datalist id="mealFoodSuggestions"></datalist>
+          </div>
+          <button id="mealAddBtn" type="button"
+            class="h-[46px] px-6 rounded-full bg-[#111111] text-white text-sm font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+            加入配餐
+          </button>
         </div>
-        <div id="mealDisambigAvoidWrap" class="space-y-1.5">
-          <div class="text-[11px] font-bold text-[#111111]/70">這些要避開（點看原因）：</div>
-          <div id="mealDisambigAvoid" class="flex flex-wrap gap-1.5"></div>
+
+        <!-- 有毒／高風險食材即時警示 -->
+        <div id="mealToxicAlert" class="hidden bg-[#111111] text-white rounded-[20px] px-5 py-3.5 flex items-start gap-3">
+          <span id="mealToxicIcon" class="shrink-0 w-8 h-8 rounded-full bg-white/15 text-white flex items-center justify-center mt-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.7 3.2 5.9V19a1 1 0 0 0 1 1h5.6a1 1 0 0 0 1-1v-3.1C17.7 14.7 19 12.5 19 10a7 7 0 0 0-7-7z"/><circle cx="9.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><line x1="10" y1="16.5" x2="10" y2="19"/><line x1="14" y1="16.5" x2="14" y2="19"/></svg>
+          </span>
+          <div class="text-xs sm:text-sm text-white">
+            <div id="mealToxicTitle" class="font-extrabold">劇毒禁止</div>
+            <div id="mealToxicReason" class="text-white/80 mt-0.5"></div>
+          </div>
         </div>
-      </div>
 
-      <!-- 熱門快選食材 -->
-      <div class="space-y-2">
-        <div class="text-[11px] font-bold text-[#7A7A86]">快選常見食材（也可直接點下方表格膠囊加入）</div>
-        <div id="mealQuickPicks" class="flex flex-wrap gap-1.5"></div>
-      </div>
+        <!-- 資料庫未收錄：AI 詢問提示條（預留未來串接 AI API） -->
+        <div id="mealAiToast" class="hidden pastel-card bg-[#DEC4FF] rounded-[20px] px-5 py-3 flex items-center justify-between gap-3">
+          <div id="mealAiToastText" class="text-xs font-bold text-[#111111]"></div>
+          <button id="mealAiToastClose" type="button" class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-[#111111]/70 hover:bg-black/10 cursor-pointer">×</button>
+        </div>
 
-      <!-- 常用食譜收藏列（最多 5 套） -->
-      <div id="mealSavedBar" class="hidden flex-wrap items-center gap-2 pt-0.5">
-        <span class="text-[11px] font-bold text-[#7A7A86] mr-0.5">常用食譜：</span>
-        <div id="mealSavedList" class="flex flex-wrap gap-1.5"></div>
-      </div>
+        <!-- 籠統詞彙引導選擇卡（例：豬肉／牛肉／魚肉／肥肉／骨頭） -->
+        <div id="mealDisambiguateBox" class="hidden pastel-card bg-[#FFF0A6] rounded-[24px] p-5 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div id="mealDisambigTitle" class="text-sm font-extrabold text-[#111111]">你想找哪一種食材？</div>
+              <p id="mealDisambigTip" class="text-xs text-[#111111]/80 mt-1 leading-relaxed"></p>
+            </div>
+            <button id="mealDisambigClose" type="button" aria-label="關閉" class="shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-[#111111]/70 hover:bg-black/10 cursor-pointer">×</button>
+          </div>
+          <div id="mealDisambigSafeWrap" class="space-y-1.5">
+            <div class="text-[11px] font-bold text-[#111111]/70">點選加入安全部位：</div>
+            <div id="mealDisambigSafe" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="mealDisambigAvoidWrap" class="space-y-1.5">
+            <div class="text-[11px] font-bold text-[#111111]/70">這些要避開（點看原因）：</div>
+            <div id="mealDisambigAvoid" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
 
-      <!-- 已選食材膠囊 -->
-      <div id="mealSelectedBar" class="hidden flex-wrap items-center gap-2 pt-1">
-        <span class="text-xs font-bold text-[#555560] mr-1">已選：</span>
-        <div id="mealSelectedChips" class="flex flex-wrap gap-2"></div>
-      </div>
+        <!-- 熱門快選食材 -->
+        <div class="pt-3 border-t border-black/[0.05] space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-flex items-center flex-wrap gap-2 text-[11px] font-bold text-[#7A7A86]"><span>快選常見食材</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#FFBE98]"></span>肉</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#DEC4FF]"></span>內臟</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#B8F2B6]"></span>菜</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#FFF0A6]"></span>澱粉</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#B8E0FF]"></span>油</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#FFC2DC]"></span>點心</span><span class="inline-flex items-center gap-1 font-medium text-[10px]"><span class="w-2 h-2 rounded-full bg-[#D1D5DB]"></span>補充</span></span>
+            <button type="button" onclick="switchAppTab('guide')" class="text-[11px] font-bold text-[#555560] hover:text-[#111111] transition cursor-pointer">瀏覽完整 270+ 食材 →</button>
+          </div>
+          <div id="mealQuickPicks" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
-      <!-- 空狀態提示 -->
-      <div id="mealEmptyState" class="meal-empty-card bg-[#F4F4F9] rounded-[24px] p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
-        <div class="wellny-char w-12 h-12 rounded-full bg-[#B8F2B6] flex items-center justify-center shrink-0" aria-hidden="true">
-          <svg class="w-10 h-10" viewBox="0 0 40 40" fill="none">
+        <!-- 常用食譜收藏列（最多 5 套） -->
+        <div id="mealSavedBar" class="hidden flex-wrap items-center gap-2 pt-3 border-t border-black/[0.05]">
+          <span class="text-[11px] font-bold text-[#7A7A86] mr-0.5">常用食譜</span>
+          <div id="mealSavedList" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- 已選食材托盤 -->
+        <div id="mealSelectedBar" class="hidden meal-empty-card bg-[#F4F4F9] rounded-[20px] px-4 py-3 flex-wrap items-center gap-2">
+          <span class="text-[11px] font-extrabold text-[#555560] mr-0.5">碗裡已有</span>
+          <div id="mealSelectedChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </section>
+
+      <!-- 空狀態提示（獨立柔和 Bento 卡） -->
+      <div id="mealEmptyState" class="meal-empty-card bg-white rounded-[28px] p-8 border border-black/[0.04] flex flex-col items-center text-center gap-3">
+        <div class="wellny-char w-14 h-14 rounded-full bg-[#B8F2B6] flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-11 h-11" viewBox="0 0 40 40" fill="none">
             <ellipse cx="15" cy="18" rx="4.4" ry="5.5" fill="#FFFFFF"/>
             <circle cx="16.5" cy="18" r="2.4" fill="#111111"/>
             <ellipse cx="25" cy="18" rx="4.4" ry="5.5" fill="#FFFFFF"/>
@@ -874,93 +1282,92 @@
           </svg>
         </div>
         <div>
-          <div class="text-sm font-extrabold text-[#111111]">還沒加入食材</div>
-          <p class="text-xs text-[#6E6E7A] mt-0.5">點上方快選膠囊或輸入食材，立即算出份量與營養缺口。</p>
+          <div class="text-sm sm:text-base font-extrabold text-[#111111]">碗裡還是空的喔</div>
+          <p class="text-xs text-[#7A7A86] mt-1">點幾個上面的快選食材，或輸入手邊有的肉、菜、澱粉，馬上幫你算份量與營養缺口</p>
         </div>
       </div>
 
-      <!-- 分析結果區 -->
+      <!-- 2. 獨立出來的分析結果區（操作列 + 3 張 Pastel Bento + 各食材白卡） -->
       <div id="mealAnalysisWrap" class="hidden space-y-5">
         <!-- 工具列：Meal Prep 天數切換 + 收藏 + 一鍵複製採買單 -->
-        <div class="flex flex-wrap items-center justify-between gap-2.5">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-[#7A7A86]">備餐份數</span>
-            <div id="mealPrepToggleWrap" class="inline-flex items-center bg-[#F4F4F9] rounded-full p-1 gap-0.5">
-              <button type="button" data-prep="1" class="meal-prep-btn meal-prep-active px-3 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1 天</button>
-              <button type="button" data-prep="3" class="meal-prep-btn px-3 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3 天</button>
-              <button type="button" data-prep="7" class="meal-prep-btn px-3 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">7 天</button>
+        <section class="bg-white rounded-[26px] p-4 border border-black/[0.04] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-[#7A7A86] pl-1">備餐份數</span>
+              <div id="mealPrepToggleWrap" class="inline-flex items-center bg-[#F4F4F9] rounded-full p-1 gap-0.5">
+                <button type="button" data-prep="1" class="meal-prep-btn meal-prep-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1 天</button>
+                <button type="button" data-prep="3" class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3 天</button>
+                <button type="button" data-prep="7" class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">7 天</button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="mealSaveRecipeBtn" type="button" class="meal-action-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
+                <span>收藏配方</span>
+              </button>
+              <button id="mealCopyRecipeBtn" type="button" class="meal-action-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span id="mealCopyBtnLabel">複製採買單</span>
+              </button>
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="mealSaveRecipeBtn" type="button" class="meal-action-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-              <span>收藏配方</span>
-            </button>
-            <button id="mealCopyRecipeBtn" type="button" class="meal-action-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="mealCopyBtnLabel">複製採買單</span>
-            </button>
+          <!-- 行內收藏命名輸入框 -->
+          <div id="mealSaveForm" class="hidden flex flex-col sm:flex-row gap-2 pt-1">
+            <input id="mealRecipeNameInput" type="text" maxlength="16" placeholder="幫這套食譜取個名字（如：平日雞胸減重餐）"
+              class="wellny-input flex-1 h-[42px] px-4 text-xs sm:text-sm font-medium" />
+            <div class="flex gap-2">
+              <button id="mealConfirmSaveBtn" type="button" class="h-[42px] px-4 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">儲存</button>
+              <button id="mealCancelSaveBtn" type="button" class="h-[42px] px-4 rounded-full bg-[#F4F4F9] text-[#555560] text-xs font-bold hover:bg-black/10 transition cursor-pointer">取消</button>
+            </div>
           </div>
-        </div>
 
-        <!-- 行內收藏命名輸入框 -->
-        <div id="mealSaveForm" class="hidden flex flex-col sm:flex-row gap-2">
-          <input id="mealRecipeNameInput" type="text" maxlength="16" placeholder="幫這套食譜取個名字（如：平日雞胸減重餐）"
-            class="wellny-input flex-1 h-[42px] px-4 text-xs sm:text-sm font-medium" />
-          <div class="flex gap-2">
-            <button id="mealConfirmSaveBtn" type="button" class="h-[42px] px-4 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">儲存</button>
-            <button id="mealCancelSaveBtn" type="button" class="h-[42px] px-4 rounded-full bg-[#F4F4F9] text-[#555560] text-xs font-bold hover:bg-black/10 transition cursor-pointer">取消</button>
+          <!-- 複製備援文字框 -->
+          <div id="mealCopyFallback" class="hidden space-y-1.5 pt-1">
+            <div class="flex items-center justify-between text-[11px] font-bold text-[#7A7A86]">
+              <span>已幫你整理好文字，直接全選複製貼到 LINE 記事本：</span>
+              <button id="mealCopyFallbackClose" type="button" class="cursor-pointer hover:text-[#111111]">關閉</button>
+            </div>
+            <textarea id="mealCopyFallbackArea" readonly rows="8" class="w-full p-3 rounded-[16px] bg-[#F4F4F9] border border-black/10 text-xs leading-relaxed text-[#111111] focus:outline-none"></textarea>
           </div>
-        </div>
+        </section>
 
-        <!-- 複製備援文字框（若環境限制剪貼簿時自動展開） -->
-        <div id="mealCopyFallback" class="hidden space-y-1.5">
-          <div class="flex items-center justify-between text-[11px] font-bold text-[#7A7A86]">
-            <span>已幫你整理好文字，直接全選複製貼到 LINE 記事本：</span>
-            <button id="mealCopyFallbackClose" type="button" class="cursor-pointer hover:text-[#111111]">關閉</button>
-          </div>
-          <textarea id="mealCopyFallbackArea" readonly rows="8" class="w-full p-3 rounded-[16px] bg-[#F4F4F9] border border-black/10 text-xs leading-relaxed text-[#111111] focus:outline-none"></textarea>
-        </div>
-
-        <!-- 3 張摘要 Pastel 卡 -->
+        <!-- 3 張招牌 Pastel Bento 摘要卡 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- 鮮食份量與熱量摘要 -->
-          <div class="pastel-card bg-[#B8F2B6] rounded-[24px] p-5 flex flex-col justify-between gap-2">
+          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
               <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
               <span>鮮食總覽</span>
             </div>
-            <div id="mealSummaryKcal" class="text-2xl font-extrabold text-[#111111] tabular-nums">—</div>
+            <div id="mealSummaryKcal" class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
             <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
           </div>
 
-          <!-- 飼料與鮮食搭配建議 -->
-          <div class="pastel-card bg-[#B8E0FF] rounded-[24px] p-5 flex flex-col gap-2">
+          <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
               <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
               <span>飼料搭配</span>
             </div>
-            <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111]"></div>
+            <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
             <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
           </div>
 
-          <!-- 營養缺口與怎麼補 -->
-          <div class="pastel-card bg-[#FFC2DC] rounded-[24px] p-5 flex flex-col gap-2">
+          <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
               <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
               <span>缺乏的營養</span>
             </div>
-            <div id="mealGapPills" class="flex flex-wrap gap-1.5"></div>
-            <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed"></div>
+            <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
+            <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed mt-auto"></div>
           </div>
         </div>
 
-        <!-- 各食材簡明清單（附極簡圖示圖例） -->
-        <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-sm font-extrabold text-[#111111]">各食材份量與重點</h3>
-            <div class="flex items-center gap-3 text-[11px] font-bold text-[#7A7A86]">
+        <!-- 3. 各食材份量與重點（獨立白卡） -->
+        <section class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">各食材份量與重點</h3>
+            <div class="flex items-center gap-3 text-[11px] font-bold text-[#7A7A86] bg-[#F4F4F9] px-3 py-1.5 rounded-full meal-legend-pill">
               <span class="inline-flex items-center gap-1">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
                 烹調
@@ -975,35 +1382,14 @@
               </span>
             </div>
           </div>
-          <div id="mealItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
+          <div id="mealItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </section>
       </div>
+    </div>
 
-      <!-- 新手 7 天換食漸進計畫（可展開／收合） -->
-      <div class="meal-transition-box bg-[#F4F4F9] rounded-[24px] p-4 sm:p-5">
-        <button id="transitionToggleBtn" type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="shrink-0 w-8 h-8 rounded-full bg-[#FFF0A6] text-[#111111] flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </span>
-            <div class="min-w-0">
-              <div class="text-sm font-extrabold text-[#111111]">新手 7 天換食漸進計畫</div>
-              <div class="text-[11px] text-[#7A7A86]">第一次改吃鮮食？照著慢慢換，降低拉肚子風險</div>
-            </div>
-          </div>
-          <span id="transitionToggleLabel" class="shrink-0 text-xs font-bold text-[#555560] inline-flex items-center gap-1">
-            展開
-            <svg id="transitionChevron" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </span>
-        </button>
-        <div id="transitionPlanBody" class="hidden mt-4 pt-4 border-t border-black/[0.06] space-y-3">
-          <div id="transitionStagesGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-          <p id="transitionTipNote" class="text-[11px] text-[#6E6E7A] leading-relaxed"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 狗狗鮮食食材 -->
+    <!-- ==================== 分頁 ④：狗狗鮮食食材表 ==================== -->
+    <div id="appTabGuide" class="app-tab-panel space-y-5">
+      <!-- 狗狗鮮食食材 -->
     <section id="foodGuideSection" class="bg-white rounded-[32px] p-6 sm:p-8 border border-black/[0.04]">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
         <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">狗狗鮮食食材</h2>
@@ -1529,8 +1915,49 @@
         </div>      </div>
       </div>
     </section>
+    </div>
 
   </main>
+
+  <!-- 加入配餐浮動提示條（位於底部 Dock 上方） -->
+  <div id="quickAddedToast" role="status" aria-live="polite">
+    <span id="quickAddedText">已加入配餐</span>
+    <button type="button" onclick="switchAppTab('planner')" class="px-3 py-1 rounded-full bg-white text-[#111111] text-[11px] font-extrabold cursor-pointer">去配餐 →</button>
+  </div>
+
+  <!-- 參考 AI-Powered-Dog-Care-Assistant：懸浮毛玻璃底部導覽列 -->
+  <nav class="bottom-dock" aria-label="主要導覽">
+    <button type="button" class="dock-btn active" data-app-tab="home" onclick="switchAppTab('home')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+      </svg>
+      <span>檔案</span>
+    </button>
+    <button type="button" class="dock-btn" data-app-tab="calories" onclick="switchAppTab('calories')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+      </svg>
+      <span>熱量</span>
+    </button>
+    <button type="button" class="dock-btn" data-app-tab="planner" onclick="switchAppTab('planner')">
+      <span id="dockPlannerBadge" class="dock-badge hidden">0</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 11h16a1 1 0 0 1 1 1 9 9 0 0 1-18 0 1 1 0 0 1 1-1z"/>
+        <path d="M7 21h10"/>
+        <path d="M8 7c0-1.5 1-2.5 1-4"/>
+        <path d="M12 7c0-1.5 1-2.5 1-4"/>
+        <path d="M16 7c0-1.5 1-2.5 1-4"/>
+      </svg>
+      <span>配餐</span>
+    </button>
+    <button type="button" class="dock-btn" data-app-tab="guide" onclick="switchAppTab('guide')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <line x1="20" y1="20" x2="16.2" y2="16.2"/>
+      </svg>
+      <span>食材</span>
+    </button>
+  </nav>
 
   <script src="./meal-data.js"></script>
   <script src="./food-advice.js"></script>
@@ -1742,9 +2169,12 @@
       if (ratioSlider) ratioSlider.value = profile.freshRatio ?? 100;
       if (kibbleKcalEl) kibbleKcalEl.value = profile.kibbleKcalPer100g ?? 360;
 
+      const topPetNameEl = document.getElementById("topPetName");
+      const topMiniAvatarEl = document.getElementById("topMiniAvatar");
       function syncProfileCard() {
         const n = dogNameEl ? dogNameEl.value.trim() : "";
         if (cardNameEl) cardNameEl.textContent = n || "毛孩檔案";
+        if (topPetNameEl) topPetNameEl.textContent = n || "毛孩檔案";
         if (heroGreeting) {
           heroGreeting.textContent = n ? `哈囉 ${n}！今天想吃什麼鮮食？` : "今天想幫毛孩煮什麼鮮食？";
         }
@@ -1754,7 +2184,7 @@
           const age = lifeStageEl ? lifeStageEl.value.trim() : "";
           if (w) bits.push(`${w} kg`);
           if (age) bits.push(`${age} 歲`);
-          cardMetaEl.textContent = bits.length > 0 ? bits.join(" · ") : "點擊頭像上傳照片";
+          cardMetaEl.textContent = bits.length > 0 ? bits.join(" · ") : "點擊相機上傳照片";
         }
       }
 
@@ -1777,7 +2207,7 @@
 
         const weightNum = Number(profile.weight);
         if (!profile.weight || isNaN(weightNum) || weightNum <= 0) {
-          [rerEl, derEl, freshTargetEl, kibbleTargetEl].forEach((el) => { if (el) el.textContent = "—"; });
+          [rerEl, derEl, freshTargetEl, kibbleTargetEl, document.getElementById("homeRerValue"), document.getElementById("homeDerValue")].forEach((el) => { if (el) el.textContent = "—"; });
           return;
         }
         const rer = 70 * Math.pow(weightNum, 0.75);
@@ -1789,6 +2219,10 @@
 
         if (rerEl) rerEl.textContent = `${Math.round(rer)} kcal`;
         if (derEl) derEl.textContent = `${Math.round(der)} kcal`;
+        const hRer = document.getElementById("homeRerValue");
+        const hDer = document.getElementById("homeDerValue");
+        if (hRer) hRer.textContent = `${Math.round(rer)} kcal`;
+        if (hDer) hDer.textContent = `${Math.round(der)} kcal`;
         if (freshTargetEl) freshTargetEl.textContent = `${Math.round(freshTargetKcal)} kcal`;
         if (kibbleTargetEl) kibbleTargetEl.textContent = `${Math.round(kibbleGrams)} g`;
         if (typeof renderMealPlanner === "function") renderMealPlanner();
@@ -1818,7 +2252,9 @@
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
-            avatarPreview.innerHTML = `<img src="${ev.target.result}" alt="毛孩照片" class="w-full h-full object-cover" />`;
+            const imgTag = `<img src="${ev.target.result}" alt="毛孩照片" class="w-full h-full object-cover" />`;
+            avatarPreview.innerHTML = imgTag;
+            if (topMiniAvatarEl) topMiniAvatarEl.innerHTML = imgTag;
           };
           reader.readAsDataURL(file);
         });
@@ -1891,9 +2327,22 @@
         supp:    { label: "補充", share: 0.00, bg: "bg-[#E5E7EB]" },
       };
       const QUICK_PICKS = [
-        "雞胸肉", "去皮雞腿肉", "鮭魚", "牛腱", "雞蛋", "雞肝",
-        "綠花椰菜", "紅蘿蔔", "南瓜", "地瓜", "糙米", "燕麥片",
-        "牡蠣", "鮭魚油", "蛋殼粉", "藍莓",
+        { name: "雞胸肉", dot: "#FFBE98" },
+        { name: "去皮雞腿肉", dot: "#FFBE98" },
+        { name: "鮭魚", dot: "#FFBE98" },
+        { name: "牛腱", dot: "#FFBE98" },
+        { name: "雞蛋", dot: "#FFBE98" },
+        { name: "雞肝", dot: "#DEC4FF" },
+        { name: "綠花椰菜", dot: "#B8F2B6" },
+        { name: "紅蘿蔔", dot: "#B8F2B6" },
+        { name: "南瓜", dot: "#FFF0A6" },
+        { name: "黃地瓜", dot: "#FFF0A6" },
+        { name: "糙米", dot: "#FFF0A6" },
+        { name: "燕麥片", dot: "#FFF0A6" },
+        { name: "牡蠣", dot: "#FFBE98" },
+        { name: "鮭魚油", dot: "#B8E0FF" },
+        { name: "蛋殼粉", dot: "#D1D5DB" },
+        { name: "藍莓", dot: "#FFC2DC" },
       ];
 
       // 簡約單色 SVG 圖示：烹調 / 優點 / 缺點
@@ -1917,7 +2366,10 @@
           if (subName) foodToSub[name] = subName;
           pill.classList.add("food-pill-clickable");
           pill.setAttribute("title", `點擊加入配餐：${name}`);
-          pill.addEventListener("click", () => addMealItem(name));
+          pill.addEventListener("click", () => {
+            addMealItem(name);
+            showQuickAddedToast(name);
+          });
         });
       });
 
@@ -1977,9 +2429,36 @@
         return null;
       }
 
+      const AI_CACHE_KEY = "dog_fresh_food_ai_cache";
+      function loadAiCache() {
+        try {
+          const raw = localStorage.getItem(AI_CACHE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+      const aiFoodCache = loadAiCache();
+      function saveAiCache() {
+        try { localStorage.setItem(AI_CACHE_KEY, JSON.stringify(aiFoodCache)); } catch (e) {}
+      }
+
       function lookupFoodInfo(name) {
         const res = resolveSubcategoryStrict(name);
         if (!res) {
+          if (aiFoodCache[name]) {
+            const c = aiFoodCache[name];
+            return {
+              name,
+              sub: c.role || "veg",
+              unknown: false,
+              source: "ai",
+              role: ROLE_META[c.role] ? c.role : "veg",
+              kcal: Number(c.kcalPer100g) > 0 ? Number(c.kcalPer100g) : 60,
+              cook: c.cook || "無調味全熟後少量給予",
+              pros: c.pros || "由 AI 依公開資料整理",
+              cons: c.cons || "初次嘗試建議微量觀察",
+              sources: Array.isArray(c.sources) ? c.sources : [],
+            };
+          }
           return { name, unknown: true, source: "unknown", role: "unknown" };
         }
         const sub = res.sub;
@@ -2030,14 +2509,14 @@
           toastEl.classList.remove("hidden");
         };
 
-        // 已填好 Cloudflare Worker 網址 → 呼叫真正的 AI
+        // 已填好 Cloudflare Worker 網址 → 呼叫真正的 AI（含 Google 聯網查證）
         if (AI_WORKER_URL) {
-          showToast(`AI 正在幫你檢查「${name}」的安全性…`);
+          showToast(`AI 正在聯網幫你查詢「${name}」的安全性…`);
           try {
             const res = await fetch(AI_WORKER_URL, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ food: name }),
+              body: JSON.stringify({ action: "check_food", food: name }),
             });
             const data = await res.json();
             if (!res.ok || data.error) {
@@ -2053,8 +2532,17 @@
             if (data.status === "toxic" || data.status === "avoid") {
               showSafetyAlert(data.status, name, data.reason || statusLabel);
               removeMealItem(name);
+              showToast(`AI 判定「${name}」：${statusLabel}，已自動從碗裡移除`);
+            } else {
+              aiFoodCache[name] = data;
+              saveAiCache();
+              if (!mealItems.includes(name)) {
+                mealItems.push(name);
+                saveMealItems();
+              }
+              renderMealPlanner();
+              showToast(`AI 評估「${name}」：${statusLabel}｜已加入配餐並標記 AI 建議`);
             }
-            showToast(`AI 評估「${name}」：${statusLabel}｜${data.reason || ""}（烹調：${data.cook || "—"}）`);
           } catch (err) {
             showToast(`連線 AI 失敗，請確認 Worker 網址或網路狀態。`);
           }
@@ -2217,7 +2705,7 @@
 
       if (mealQuickPicksEl) {
         mealQuickPicksEl.innerHTML = QUICK_PICKS.map(
-          (item) => `<button type="button" data-quick="${item}" class="meal-quick-btn px-3 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer">+ ${item}</button>`
+          (item) => `<button type="button" data-quick="${item.name}" class="meal-quick-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.dot};"></span><span>${item.name}</span></button>`
         ).join("");
         mealQuickPicksEl.querySelectorAll("button").forEach((btn) => {
           btn.addEventListener("click", () => addMealItem(btn.dataset.quick));
@@ -2509,6 +2997,11 @@
         const snap = computeEnergySnapshot();
         renderTransitionPlan(snap);
         const hasItems = mealItems.length > 0;
+        const dockBadge = document.getElementById("dockPlannerBadge");
+        if (dockBadge) {
+          dockBadge.textContent = String(mealItems.length);
+          dockBadge.classList.toggle("hidden", !hasItems);
+        }
         if (mealEmptyState) mealEmptyState.classList.toggle("hidden", hasItems);
         if (mealAnalysisWrap) mealAnalysisWrap.classList.toggle("hidden", !hasItems);
         if (mealSelectedBar) {
@@ -2673,9 +3166,11 @@
             }
             const roleMeta = ROLE_META[info.role] || ROLE_META.protein;
             const portion = formatPortion(info, kcalByName[info.name] || 0, snap.hasWeight, snap.freshPct, totalMeatGrams, prepDays);
-            const srcBadge = info.source === "estimated"
-              ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]" title="使用所屬類別預設值估算">類別估算</span>`
-              : "";
+            const srcBadge = info.source === "ai"
+              ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]" title="由 Gemini AI 查詢整理，請留意毛孩反應">AI 建議</span>`
+              : info.source === "estimated"
+                ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]" title="使用所屬類別預設值估算">類別估算</span>`
+                : "";
             return `
               <div class="meal-item-card bg-[#F4F4F9] rounded-[22px] p-4 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
@@ -2689,7 +3184,7 @@
                     <button type="button" data-remove-card="${info.name}" aria-label="移除 ${info.name}" class="w-6 h-6 rounded-full flex items-center justify-center text-[#7A7A86] hover:bg-black/10 hover:text-[#111111] transition cursor-pointer">×</button>
                   </div>
                 </div>
-                <div class="text-xs text-[#555560] space-y-1.5 leading-snug">
+                <div class="meal-card-divider border-t border-black/[0.06] pt-2.5 text-xs text-[#555560] space-y-1.5 leading-snug">
                   <div class="flex items-start gap-2" title="烹調">${ICON_COOK}<span>${shortText(info.cook)}</span></div>
                   <div class="flex items-start gap-2" title="優點">${ICON_PRO}<span>${shortText(info.pros)}</span></div>
                   <div class="flex items-start gap-2" title="缺點">${ICON_CON}<span>${shortText(info.cons)}</span></div>
@@ -2704,9 +3199,8 @@
           });
           mealItemsList.querySelectorAll("button[data-find-safe]").forEach((btn) => {
             btn.addEventListener("click", () => {
-              const sec = document.getElementById("foodGuideSection");
-              if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
-              if (searchInput) setTimeout(() => searchInput.focus(), 350);
+              if (typeof window.switchAppTab === "function") window.switchAppTab("guide");
+              if (searchInput) setTimeout(() => searchInput.focus(), 300);
             });
           });
         }
@@ -2736,6 +3230,356 @@
         lastRecipeText = lines.join("\n");
       }
 
+      // ===== App 底部導覽列分頁切換 =====
+      const APP_TAB_KEY = "wellny_active_tab";
+      const appPanels = {
+        home: document.getElementById("appTabHome"),
+        calories: document.getElementById("appTabCalories"),
+        planner: document.getElementById("appTabPlanner"),
+        guide: document.getElementById("appTabGuide"),
+      };
+      const dockBtns = document.querySelectorAll(".dock-btn[data-app-tab]");
+      window.switchAppTab = function (tabName) {
+        if (!appPanels[tabName]) tabName = "home";
+        Object.entries(appPanels).forEach(([k, el]) => {
+          if (el) el.classList.toggle("active", k === tabName);
+        });
+        dockBtns.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.appTab === tabName);
+        });
+        try { localStorage.setItem(APP_TAB_KEY, tabName); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+      let savedTab = "home";
+      try {
+        const t = localStorage.getItem(APP_TAB_KEY);
+        if (t && appPanels[t]) savedTab = t;
+      } catch (e) {}
+      window.switchAppTab(savedTab);
+
+      // ===== 食材表點擊加入配餐後的浮動提示 =====
+      let quickToastTimer = null;
+      function showQuickAddedToast(name) {
+        const toast = document.getElementById("quickAddedToast");
+        const txt = document.getElementById("quickAddedText");
+        if (!toast || !txt) return;
+        txt.textContent = `已加入「${name}」`;
+        toast.classList.add("show");
+        clearTimeout(quickToastTimer);
+        quickToastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      // ===== 今日日期標籤 =====
+      const dateEl = document.getElementById("todayDateStamp");
+      if (dateEl) {
+        const now = new Date();
+        const wds = ["日", "一", "二", "三", "四", "五", "六"];
+        dateEl.textContent = `${now.getFullYear()} 年 ${now.getMonth() + 1} 月 ${now.getDate()} 日 · 星期${wds[now.getDay()]}`;
+      }
+
+      // ===== 互動氣泡與飄愛心（呼應「Pat my head please!」） =====
+      const mascotWrap = document.getElementById("dogMascotWrap");
+      const bubbleEl = document.getElementById("dogBubble");
+      const dogQuotes = [
+        "摸摸我的頭嘛～🐶",
+        "今天有肉肉嗎？🍖",
+        "等一下去散步好不好？🐾",
+        "你是我最喜歡的主人！✨",
+        "汪！記得不要加洋蔥喔 ❤️",
+      ];
+      let quoteIdx = 0;
+      if (mascotWrap && bubbleEl) {
+        mascotWrap.addEventListener("click", (e) => {
+          quoteIdx = (quoteIdx + 1) % dogQuotes.length;
+          bubbleEl.textContent = dogQuotes[quoteIdx];
+          const dogImg = document.getElementById("dogMascotImg");
+          if (dogImg) {
+            dogImg.classList.remove("mascot-bounce");
+            void dogImg.offsetWidth;
+            dogImg.classList.add("mascot-bounce");
+          }
+          const heart = document.createElement("span");
+          heart.className = "floating-heart";
+          const glyphs = ["❤️", "🦴", "✨", "🐾"];
+          heart.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          heart.style.left = `${30 + Math.random() * 40}%`;
+          heart.style.top = "36%";
+          mascotWrap.appendChild(heart);
+          setTimeout(() => heart.remove(), 900);
+        });
+      }
+
+      // ===== 6 隻情緒角色點擊切換氣泡台詞 =====
+      const moodBtns = document.querySelectorAll(".mood-char-btn");
+      moodBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          moodBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (bubbleEl && btn.dataset.quote) {
+            bubbleEl.textContent = btn.dataset.quote;
+          }
+        });
+      });
+
+      // ===== 多毛孩切換器（支援最多 6 隻毛孩，自動相容舊版單隻資料） =====
+      const PETS_KEY = "dog_fresh_food_pets_v1";
+      const ACTIVE_PET_KEY = "dog_fresh_food_active_pet_v1";
+      const MAX_PETS = 6;
+      let petsList = [];
+      let activePetId = null;
+
+      function loadPetsState() {
+        try {
+          const raw = localStorage.getItem(PETS_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length > 0) {
+              petsList = arr.slice(0, MAX_PETS);
+              const savedId = localStorage.getItem(ACTIVE_PET_KEY);
+              activePetId = petsList.some((p) => p.id === savedId) ? savedId : petsList[0].id;
+              return;
+            }
+          }
+        } catch (e) {}
+        petsList = [{ id: "pet_1", ...profile }];
+        activePetId = "pet_1";
+      }
+      function persistCurrentDogToList() {
+        const idx = petsList.findIndex((p) => p.id === activePetId);
+        if (idx >= 0) {
+          petsList[idx] = { ...petsList[idx], ...profile, id: activePetId };
+        }
+        try {
+          localStorage.setItem(PETS_KEY, JSON.stringify(petsList));
+          localStorage.setItem(ACTIVE_PET_KEY, activePetId);
+        } catch (e) {}
+      }
+      function applyPetToForm(pet) {
+        Object.keys(DEFAULT_PROFILE).forEach((k) => {
+          profile[k] = pet[k] ?? DEFAULT_PROFILE[k];
+        });
+        saveProfile();
+        if (dogNameEl) dogNameEl.value = profile.name ?? "";
+        if (dogWeightEl) dogWeightEl.value = profile.weight ?? "";
+        if (lifeStageEl) lifeStageEl.value = profile.lifeStage ?? "";
+        if (activityEl) activityEl.value = profile.activity || "normal";
+        if (dogSizeEl) dogSizeEl.value = profile.size ?? "";
+        if (notesInput) notesInput.value = profile.notes ?? "";
+        if (ratioSlider) ratioSlider.value = profile.freshRatio ?? 100;
+        if (kibbleKcalEl) kibbleKcalEl.value = profile.kibbleKcalPer100g ?? 360;
+        if (typeof syncNoteTagStyles === "function") syncNoteTagStyles();
+        syncProfileCard();
+        renderCalories();
+        renderMealPlanner();
+        renderLocalDietAdvice();
+      }
+      function renderPetSwitcher() {
+        const listEl = document.getElementById("petSwitcherList");
+        const addBtn = document.getElementById("petAddToggleBtn");
+        if (!listEl) return;
+        listEl.innerHTML = petsList.map((p, i) => {
+          const isActive = p.id === activePetId;
+          const label = (p.name || "").trim() || `毛孩 ${i + 1}`;
+          const delBtn = petsList.length > 1
+            ? `<button type="button" data-del-pet="${p.id}" aria-label="刪除 ${label}" class="ml-1 opacity-60 hover:opacity-100 cursor-pointer leading-none">×</button>`
+            : "";
+          return `<span class="pet-pill ${isActive ? "active bg-[#111111] text-white" : "bg-white text-[#555560] border border-black/[0.06]"} inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer" data-switch-pet="${p.id}">${label}${delBtn}</span>`;
+        }).join("");
+        if (addBtn) addBtn.classList.toggle("hidden", petsList.length >= MAX_PETS);
+
+        listEl.querySelectorAll("[data-switch-pet]").forEach((el) => {
+          el.addEventListener("click", (e) => {
+            if (e.target.closest("[data-del-pet]")) return;
+            persistCurrentDogToList();
+            activePetId = el.dataset.switchPet;
+            const target = petsList.find((p) => p.id === activePetId);
+            if (target) applyPetToForm(target);
+            try { localStorage.setItem(ACTIVE_PET_KEY, activePetId); } catch (err) {}
+            renderPetSwitcher();
+          });
+        });
+        listEl.querySelectorAll("[data-del-pet]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (petsList.length <= 1) return;
+            const delId = btn.dataset.delPet;
+            petsList = petsList.filter((p) => p.id !== delId);
+            if (activePetId === delId) {
+              activePetId = petsList[0].id;
+              applyPetToForm(petsList[0]);
+            }
+            persistCurrentDogToList();
+            renderPetSwitcher();
+          });
+        });
+      }
+
+      loadPetsState();
+      const petAddToggleBtn = document.getElementById("petAddToggleBtn");
+      const petAddInline = document.getElementById("petAddInline");
+      const petNewNameInput = document.getElementById("petNewNameInput");
+      const petAddConfirmBtn = document.getElementById("petAddConfirmBtn");
+      const petAddCancelBtn = document.getElementById("petAddCancelBtn");
+      if (petAddToggleBtn && petAddInline && petNewNameInput) {
+        petAddToggleBtn.addEventListener("click", () => {
+          petAddInline.classList.remove("hidden");
+          petAddToggleBtn.classList.add("hidden");
+          petNewNameInput.value = "";
+          petNewNameInput.focus();
+        });
+        const closeAdd = () => {
+          petAddInline.classList.add("hidden");
+          petAddToggleBtn.classList.toggle("hidden", petsList.length >= MAX_PETS);
+        };
+        if (petAddCancelBtn) petAddCancelBtn.addEventListener("click", closeAdd);
+        const confirmAddPet = () => {
+          if (petsList.length >= MAX_PETS) return;
+          persistCurrentDogToList();
+          const newId = "pet_" + Date.now();
+          const newPet = { id: newId, ...DEFAULT_PROFILE, name: petNewNameInput.value.trim() || `毛孩 ${petsList.length + 1}` };
+          petsList.push(newPet);
+          activePetId = newId;
+          applyPetToForm(newPet);
+          persistCurrentDogToList();
+          closeAdd();
+          renderPetSwitcher();
+        };
+        if (petAddConfirmBtn) petAddConfirmBtn.addEventListener("click", confirmAddPet);
+        petNewNameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); confirmAddPet(); } });
+      }
+      // 只要任何狗狗欄位有改動，同步更新目前毛孩存檔與切換列名字
+      [dogNameEl, dogWeightEl, lifeStageEl, activityEl, dogSizeEl, notesInput, ratioSlider, kibbleKcalEl].forEach((el) => {
+        if (!el) return;
+        const syncPet = () => { persistCurrentDogToList(); renderPetSwitcher(); };
+        el.addEventListener("input", syncPet);
+        el.addEventListener("change", syncPet);
+      });
+
+      // ===== AI 專屬飲食建議卡（支援 Gemini API＋未填網址時的智慧本地快析） =====
+      const aiAdviceBtn = document.getElementById("aiAdviceBtn");
+      const aiAdviceBtnLabel = document.getElementById("aiAdviceBtnLabel");
+      const aiAdviceModeBadge = document.getElementById("aiAdviceModeBadge");
+      const aiAdviceHeadline = document.getElementById("aiAdviceHeadline");
+      const aiAdviceGrid = document.getElementById("aiAdviceGrid");
+      const aiAdviceRecList = document.getElementById("aiAdviceRecList");
+      const aiAdviceAvoidList = document.getElementById("aiAdviceAvoidList");
+      const aiAdviceTipList = document.getElementById("aiAdviceTipList");
+
+      function showAdviceResult(data, modeText) {
+        if (aiAdviceModeBadge) aiAdviceModeBadge.textContent = modeText;
+        if (aiAdviceHeadline) aiAdviceHeadline.textContent = data.headline || "已完成飲食建議整理";
+        if (aiAdviceRecList) aiAdviceRecList.innerHTML = (data.recommended || []).map((t) => `<li>${t}</li>`).join("");
+        if (aiAdviceAvoidList) aiAdviceAvoidList.innerHTML = (data.avoid || []).map((t) => `<li>${t}</li>`).join("");
+        if (aiAdviceTipList) aiAdviceTipList.innerHTML = (data.tips || []).map((t) => `<li>${t}</li>`).join("");
+        if (aiAdviceGrid) aiAdviceGrid.classList.remove("hidden");
+      }
+
+      function buildLocalDietAdvice() {
+        const notes = (profile.notes || "").trim();
+        const ageNum = profile.lifeStage !== "" && !isNaN(Number(profile.lifeStage)) ? Number(profile.lifeStage) : null;
+        const freshPct = Math.min(100, Math.max(0, Number(profile.freshRatio) || 0));
+        const name = (profile.name || "").trim() || "毛孩";
+        const rec = [];
+        const avoid = ["蔥蒜洋蔥、葡萄、巧克力", "熟骨頭、高鹽加工肉品"];
+        const tips = [];
+
+        if (/胰臟炎/.test(notes)) {
+          rec.push("低脂雞胸、鱈魚、巴沙魚", "櫛瓜、冬瓜、南瓜泥");
+          avoid.push("三層肉、雞皮、肥紅肉與過量油");
+          tips.push("嚴格低脂＋少量多餐", "油脂務必依獸醫建議控管");
+        }
+        if (/腎臟/.test(notes)) {
+          rec.push("優質好消化蛋白（適量）", "高水分瓜果蔬菜");
+          avoid.push("肝腎脾內臟與高磷食材", "鹹湯汁與調味海苔");
+          tips.push("定期追蹤血檢磷／腎指數", "務必確保充足飲水量");
+        }
+        if (/糖尿病/.test(notes)) {
+          rec.push("高纖蔬菜（花椰菜、青江菜）", "瘦肉搭低升糖地瓜少量");
+          avoid.push("白飯白吐司與高糖水果");
+          tips.push("定時定量餵食配合醫師");
+        }
+        if (/結石/.test(notes)) {
+          rec.push("高含水瓜果與清蒸白肉魚");
+          avoid.push("菠菜等高草酸葉菜");
+          tips.push("可在鮮食多加點原湯補水");
+        }
+        if (/腸胃炎/.test(notes)) {
+          rec.push("低脂雞胸、鱈魚、軟爛白粥");
+          avoid.push("高纖菇類、生冷與油膩食物");
+          tips.push("恢復期採少量多餐溫涼餵食");
+        }
+        if (/肝臟/.test(notes)) {
+          rec.push("優質好消化蛋白與南瓜");
+          avoid.push("高銅內臟（牛肝）與油炸物");
+          tips.push("內臟比例請先與獸醫確認");
+        }
+        if (ageNum !== null && ageNum < 1) {
+          rec.push("高消化幼犬配方飼料搭熟軟肉");
+          tips.push("幼犬成長期鈣磷需求極高");
+        } else if (ageNum !== null && ageNum >= 10) {
+          rec.push("燉軟好嚼低脂肉與深綠菜泥");
+          tips.push("高齡犬建議少量多餐、顧關節");
+        }
+        if (rec.length === 0) rec.push("雞胸、牛腱、鮭魚輪替吃", "青江菜、紅蘿蔔、南瓜泥");
+        if (freshPct >= 70) tips.push("鮮食比例高，記得補鈣與 Omega-3");
+        else tips.push("可依 7 天換食表循序調整比例");
+
+        return {
+          headline: notes
+            ? `已針對「${name}」的【${notes}】整理飲食重點`
+            : `已依「${name}」的年紀與鮮食比例整理日常建議`,
+          recommended: rec.slice(0, 4),
+          avoid: avoid.slice(0, 4),
+          tips: tips.slice(0, 4),
+        };
+      }
+
+      function renderLocalDietAdvice() {
+        if (aiAdviceGrid && !aiAdviceGrid.classList.contains("hidden") && !AI_WORKER_URL) {
+          showAdviceResult(buildLocalDietAdvice(), "本地快析（填 AI 網址啟用 Gemini）");
+        }
+      }
+
+      if (aiAdviceBtn) {
+        aiAdviceBtn.addEventListener("click", async () => {
+          if (AI_WORKER_URL) {
+            if (aiAdviceBtnLabel) aiAdviceBtnLabel.textContent = "分析中…";
+            try {
+              const res = await fetch(AI_WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "diet_advice",
+                  profile: {
+                    name: profile.name,
+                    weight: profile.weight,
+                    age: profile.lifeStage,
+                    activity: profile.activity,
+                    size: profile.size,
+                    notes: profile.notes,
+                    freshRatio: Number(profile.freshRatio) || 0,
+                  },
+                }),
+              });
+              const data = await res.json();
+              if (res.ok && !data.error) {
+                showAdviceResult(data, "Gemini AI 建議");
+              } else {
+                showAdviceResult(buildLocalDietAdvice(), "AI 暫忙・已切換本地快析");
+              }
+            } catch (err) {
+              showAdviceResult(buildLocalDietAdvice(), "連線失敗・已切換本地快析");
+            } finally {
+              if (aiAdviceBtnLabel) aiAdviceBtnLabel.textContent = "重新分析建議";
+            }
+            return;
+          }
+          showAdviceResult(buildLocalDietAdvice(), "本地快析（填 AI 網址啟用 Gemini）");
+          if (aiAdviceBtnLabel) aiAdviceBtnLabel.textContent = "更新飲食建議";
+        });
+      }
+
+      renderPetSwitcher();
       syncProfileCard();
       renderCalories();
       renderMealPlanner();
