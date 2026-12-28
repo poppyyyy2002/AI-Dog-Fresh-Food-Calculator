@@ -2462,24 +2462,24 @@
           <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col justify-between min-h-[156px]">
             <div class="inline-flex items-center gap-2 text-base font-extrabold text-[#111111]"><span class="w-2.5 h-2.5 rounded-full bg-[#B8F2B6] ring-2 ring-[#22C55E]/25"></span>鮮食</div>
             <div id="mealSummaryKcal"
-              class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
+              class="text-[32px] font-extrabold text-[#111111] tracking-tight tabular-nums leading-none my-3">—</div>
             <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
           </div>
 
           <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col gap-2 min-h-[156px]">
             <div class="inline-flex items-center gap-2 text-base font-extrabold text-[#111111]"><span class="w-2.5 h-2.5 rounded-full bg-[#B8E0FF] ring-2 ring-[#3B82F6]/25"></span>飼料</div>
             <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
-            <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
+            <ul id="mealPairingTips" class="text-xs text-[#6E6E7A] space-y-1 leading-relaxed list-none"></ul>
             <button type="button" onclick="jumpToRecommendedKibble()"
               class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#B8E0FF]/45 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
               <span>查看適合飼料 →</span>
             </button>
           </div>
 
-          <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col gap-2 min-h-[156px]">
+          <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col gap-3 min-h-[156px]">
             <div class="inline-flex items-center gap-2 text-base font-extrabold text-[#111111]"><span class="w-2.5 h-2.5 rounded-full bg-[#FFC2DC] ring-2 ring-[#EC4899]/25"></span>缺乏的營養</div>
-            <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
-            <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed mt-auto"></div>
+            <div id="mealGapPills" class="flex flex-wrap gap-1.5"></div>
+            <div id="mealGapAdvice" class="text-xs text-[#6E6E7A] leading-relaxed"></div>
           </div>
         </div>
 
@@ -6204,7 +6204,7 @@
           } else {
             const mealsN = Math.min(3, Math.max(1, Number(profile.mealsPerDay) || 2));
             const perMealTxt = prepDays === 1 && mealsN > 1 ? `｜每餐約 ${Math.round(totalFreshGrams / mealsN)} g` : "";
-            mealSummaryMeta.textContent = `${roleCounts}｜總重約 ${Math.round(totalFreshGrams)} g${dayTag}${perMealTxt}`;
+            mealSummaryMeta.innerHTML = `<div class="text-[#7A7A86]">${roleCounts}</div><div class="font-semibold text-[#111111] mt-0.5 tabular-nums">總重約 ${Math.round(totalFreshGrams)} g${dayTag}${perMealTxt}</div>`;
           }
         }
 
@@ -6213,8 +6213,8 @@
         const notesStr = (profile.notes || "").trim();
         const tips = [];
         if (mealPairingTitle) {
-          mealPairingTitle.textContent = snap.hasWeight
-            ? `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%（飼料 ${Math.round(snap.kibbleGrams * prepDays)} g${dayTag}）`
+          mealPairingTitle.innerHTML = snap.hasWeight
+            ? `<div>鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%</div><div class="text-xs font-semibold text-[#7A7A86] mt-0.5 tabular-nums">飼料 ${Math.round(snap.kibbleGrams * prepDays)} g${dayTag ? "・" + prepDays + " 天份" : ""}</div>`
             : `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%`;
         }
         if (snap.freshPct === 0) {
