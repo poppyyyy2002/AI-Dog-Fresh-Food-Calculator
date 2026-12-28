@@ -1189,13 +1189,21 @@
       color: #F5F5F7 !important;
     }
 
-    body.dark #nutritionLightsGrid .nutrient-capsule {
-      background-color: #2C2C32 !important;
-      border-color: rgba(255, 255, 255, 0.08) !important;
+    body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-ok {
+      background-color: #B8F2B6 !important;
+      border-color: transparent !important;
     }
 
-    body.dark #nutritionLightsGrid .nutrient-capsule .nutrient-label {
-      color: #F5F5F7 !important;
+    body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-kibble {
+      background-color: #FFF0A6 !important;
+      border-color: transparent !important;
+    }
+
+    body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-ok .nutrient-label,
+    body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-kibble .nutrient-label,
+    body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-ok .nutrient-icon,
+    body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-kibble .nutrient-icon {
+      color: #111111 !important;
     }
 
     body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-missing {
@@ -2617,7 +2625,7 @@
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E5E7EB] border border-dashed border-[#111111]/40 inline-block"></span>缺</span>
               </div>
             </div>
-            <div id="nutritionLightsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+            <div id="nutritionLightsGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5"></div>
           </div>
         </section>
       </div>
@@ -6263,30 +6271,28 @@
           const kibbleCovers = snap.freshPct <= 50;
           const okCount = checks.filter((c) => c.ok).length;
           scoreBadge.textContent = `${okCount} / 6 項完整`;
-          const heartSvg = `<svg class="w-3.5 h-3.5 text-[#F472B6] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.7-4.35-9.33-8.06C.9 10.42 1.56 6.72 4.6 5.1c2.04-1.08 4.44-.56 5.87 1.12L12 7.9l1.53-1.68c1.43-1.68 3.83-2.2 5.87-1.12 3.04 1.62 3.7 5.32 1.93 7.84C18.7 16.65 12 21 12 21z"/></svg>`;
-          const starSvg = `<svg class="w-3.5 h-3.5 text-[#FACC15] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.06 6.6.82-4.85 4.55 1.24 6.57L12 17.25 6.11 20.5l1.24-6.57L2.5 9.38l6.6-.82L12 2.5z"/></svg>`;
           lightsGrid.innerHTML = checks.map((c) => {
             if (c.ok) {
-              return `<div title="${c.label}：已涵蓋" class="nutrient-capsule flex flex-col items-center gap-1.5 bg-white border border-black/[0.05] rounded-full py-2.5 px-2 shadow-[0_3px_10px_rgba(17,17,38,0.04)]">
-                <span class="nutrient-icon w-8 h-8 rounded-full bg-[#B8F2B6] flex items-center justify-center text-[#111111]">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              return `<div title="${c.label}：已涵蓋" class="nutrient-capsule nutrient-ok flex flex-col items-center justify-center gap-1.5 bg-[#B8F2B6] rounded-[20px] py-3.5 px-2 transition">
+                <span class="nutrient-icon w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-[#111111]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
-                <span class="nutrient-label text-[11px] font-bold text-[#111111] whitespace-nowrap">${c.label}</span>
+                <span class="nutrient-label text-xs font-extrabold text-[#111111] whitespace-nowrap">${c.label}</span>
               </div>`;
             }
             if (kibbleCovers) {
-              return `<div title="${c.label}：飼料可協助補充" class="nutrient-capsule flex flex-col items-center gap-1.5 bg-white border border-black/[0.05] rounded-full py-2.5 px-2 shadow-[0_3px_10px_rgba(17,17,38,0.04)]">
-                <span class="nutrient-icon w-8 h-8 rounded-full bg-[#FFF0A6] flex items-center justify-center text-[#111111]">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="7" x2="12" y2="17"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
+              return `<div title="${c.label}：飼料可協助補充" class="nutrient-capsule nutrient-kibble flex flex-col items-center justify-center gap-1.5 bg-[#FFF0A6] rounded-[20px] py-3.5 px-2 transition">
+                <span class="nutrient-icon w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-[#111111]">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="7" x2="12" y2="17"/><line x1="7" y1="12" x2="17" y2="12"/></svg>
                 </span>
-                <span class="nutrient-label text-[11px] font-bold text-[#111111] whitespace-nowrap">${c.label}</span>
+                <span class="nutrient-label text-xs font-extrabold text-[#111111] whitespace-nowrap">${c.label}</span>
               </div>`;
             }
-            return `<div title="${c.label}：目前缺乏" class="nutrient-capsule nutrient-missing flex flex-col items-center gap-1.5 bg-[#F4F4F9] border border-dashed border-[#111111]/25 rounded-full py-2.5 px-2">
-              <span class="nutrient-icon w-8 h-8 rounded-full bg-white flex items-center justify-center text-[#8E8E9B]">
+            return `<div title="${c.label}：目前缺乏" class="nutrient-capsule nutrient-missing flex flex-col items-center justify-center gap-1.5 bg-[#F4F4F9] border border-dashed border-[#111111]/20 rounded-[20px] py-3.5 px-2 transition">
+              <span class="nutrient-icon w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#8E8E9B]">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="7" y1="12" x2="17" y2="12"/></svg>
               </span>
-              <span class="nutrient-label text-[11px] font-bold text-[#7A7A86] whitespace-nowrap">${c.label}</span>
+              <span class="nutrient-label text-xs font-bold text-[#7A7A86] whitespace-nowrap">${c.label}</span>
             </div>`;
           }).join("");
         }
