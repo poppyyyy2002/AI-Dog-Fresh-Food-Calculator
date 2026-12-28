@@ -4747,6 +4747,7 @@
 
   <script src="./meal-data.js"></script>
   <script src="./food-advice.js"></script>
+  <script src="./i18n-en.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // ===== 深色 / 淺色模式切換 =====
@@ -7269,240 +7270,56 @@
       renderCalories();
       renderMealPlanner();
 
-      // ===== 語言切換引擎（繁中 / EN） =====
+      // ===== 語言切換引擎（繁中 / EN・由 i18n-en.js 驅動＋動態監聽） =====
       const LANG_KEY = "dog_fresh_food_lang";
-      const UI_DICT = [
-        // Bottom dock tabs
-        [".dock-btn[data-app-tab='home'] span:last-child", "檔案", "Profile"],
-        [".dock-btn[data-app-tab='calories'] span:last-child", "熱量", "Calories"],
-        [".dock-btn[data-app-tab='planner'] span:last-child", "配餐", "Planner"],
-        [".dock-btn[data-app-tab='guide'] span:last-child", "食材", "Foods"],
-        [".dock-btn[data-app-tab='kibble'] span:last-child", "飼料", "Kibble"],
-        // Profile labels
-        ["label[for='dogName']", "名字", "Name"],
-        ["label[for='dogWeight']", "體重 (kg)", "Weight (kg)"],
-        ["label[for='lifeStage']", "年紀（歲）", "Age (yrs)"],
-        ["label[for='activity']", "活動量", "Activity"],
-        ["label[for='dogSize']", "體型", "Size"],
-        ["label[for='dogNotes']", "備註", "Health Notes"],
-        ["#petAddToggleBtn span", "＋ 新增狗狗", "＋ Add Dog"],
-        // Home sections
-        ["#aiAdviceSection h2", "AI 專屬獸醫師", "AI Vet Advisor"],
-        ["#aiAdviceBtnLabel", "Let Us Help!", "Let Us Help!"],
-        ["#aiAdviceGrid > div:nth-child(1) span", "優先推薦", "Recommended"],
-        ["#aiAdviceGrid > div:nth-child(2) span", "建議避開", "Avoid"],
-        ["#aiAdviceGrid > div:nth-child(3) span", "餵食小叮嚀", "Feeding Tips"],
-        ["#allergenSection h2", "過敏清單", "Allergies"],
-        ["#allergenAddBtn", "新增", "Add"],
-        ["#weightTrackerSection h2", "日常紀錄", "Daily Log"],
-        ["#weightLogAddBtn", "記錄", "Log"],
-        ["#healthDiarySaveBtn", "存日記", "Save Diary"],
-        // Calories tab
-        ["#appTabCalories h2", "熱量與混餵比例", "Calories & Ratio"],
-        ["#appTabCalories .bg-white button[onclick]", "去配餐 →", "Go to Planner →"],
-        ["label[for='kibbleKcal']", "飼料熱量標示", "Kibble Calories"],
-        ["#mealsSplitToggleWrap", null, null],
-        // Meal planner tab
-        ["#mealPlannerSection h2", "食材搭配", "Meal Planner"],
-        ["#mealClearAllBtn", "清空", "Clear"],
-        ["#mealAddBtn", "加入配餐", "Add"],
-        ["#aiPhotoSection h3", "拍照辨識", "Photo Scan"],
-        ["label[for='aiPhotoInput'] span", "上傳／拍照分析", "Upload / Scan"],
-        ["#mealSaveRecipeBtn span", "收藏配方", "Save"],
-        ["#mealCopyBtnLabel", "複製採買單", "Copy List"],
-        ["#mealShareImgBtn span", "下載分享圖", "Save PNG"],
-        // Food guide & Kibble tabs
-        ["#foodGuideSection h2", "狗狗鮮食食材", "Fresh Food Guide"],
-        ["#kibbleGuideSection h2", "狗狗飼料指南", "Dog Kibble Guide"],
-        ["button[data-kibble-tab='byType']", "依狗狗類型", "By Dog Type"],
-        ["button[data-kibble-tab='byOrigin']", "依產地與品牌", "By Origin"],
-        ["button[data-kibble-tab='byProcess']", "依飼料型態", "By Process"],
-        ["button[data-kibble-tab='byKibbleSize']", "依顆粒區分", "By Kibble Size"],
-      ];
-      const PLACEHOLDER_DICT = [
-        ["#dogName", "狗狗的名字", "Dog's name"],
-        ["#dogWeight", "例如：8.5", "e.g. 6.0"],
-        ["#lifeStage", "請輸入歲數（例如：3）", "Age in years (e.g. 5)"],
-        ["#dogNotes", "請輸入或選擇備註", "Type or select notes"],
-        ["#allergenCustomInput", "新增忌口關鍵字（如：芋頭）", "Add allergen keyword"],
-        ["#weightLogVal", "體重 (kg)", "Weight (kg)"],
-        ["#healthDiaryNote", "簡短記錄（如：換季抓癢、晚上咳嗽 2 聲）", "Short note (cough, itch, stool...)"],
-        ["#mealIngredientInput", "輸入食材名，例如：雞胸肉、豬肉、魚肉、鮭魚", "Type ingredient name..."],
-        ["#foodGuideSearch", "搜尋食材（如：鮭魚、洋蔥、鋅）", "Search foods (e.g. salmon, onion)"],
-      ];
-      const TEXT_NODE_REPLACE = [
-        // Home & Onboarding
-        ["基本資料", "Basic Info"],
-        ["新手引導", "Quick Start"],
-        ["3 步驟快速開始幫狗狗配鮮食", "3 easy steps to start fresh feeding"],
-        ["不再顯示 ×", "Dismiss ×"],
-        ["填寫狗狗體重", "Add dog's weight"],
-        ["自動算出每日熱量", "Auto-calc daily calories"],
-        ["調整鮮食比例", "Set fresh ratio"],
-        ["換算早晚每餐份量", "Split per meal"],
-        ["挑選今天食材", "Pick ingredients"],
-        ["查看營養燈號與採買單", "Check score & list"],
-        ["開心", "Happy"],
-        ["餓餓", "Hungry"],
-        ["驚訝", "Wow"],
-        ["想睡", "Sleepy"],
-        ["調皮", "Silly"],
-        ["撒嬌", "Clingy"],
-        ["基礎代謝 RER", "Resting Energy (RER)"],
-        ["每日需求 DER", "Daily Energy (DER)"],
-        ["按照狗狗檔案建議", "Profile-based Advice"],
-        ["按下按鈕，更了解狗狗吧！", "Tap the button to learn about your dog!"],
-        ["勾選後會在「配餐」與「食材表」自動標示提醒（每隻狗狗獨立保存）", "Selected items are flagged in Planner & Food Guide (saved per dog)"],
-        ["在月曆選日期，快速記錄狗狗的日常", "Pick a date on the calendar to log daily notes"],
-        ["已紀錄", "Logged"],
-        ["已選擇", "Selected"],
-        ["記錄", "Log"],
-        ["存日記", "Save"],
-        ["吃光光", "Finished"],
-        ["剛剛好", "Just Right"],
-        ["吃不完", "Leftovers"],
-        ["太油了", "Too Oily"],
-        ["不喜歡", "Disliked"],
-        ["便便正常", "Normal Stool"],
-        ["便便異常", "Odd Stool"],
-        ["拉肚子", "Diarrhea"],
-        // Allergens
-        ["雞肉", "Chicken"], ["牛肉", "Beef"], ["豬肉", "Pork"], ["鴨肉", "Duck"],
-        ["魚類", "Fish"], ["海鮮", "Seafood"], ["蛋", "Egg"], ["乳製品", "Dairy"],
-        ["大豆", "Soy"], ["小麥", "Wheat"], ["玉米", "Corn"], ["羊肉", "Lamb"],
-        // Calories
-        ["拖曳骨頭滑桿調整比例，系統會即時換算每天的鮮食與飼料", "Slide to adjust kibble & fresh feeding ratio"],
-        ["每天分幾餐餵？", "Meals per day?"],
-        ["1 餐", "1 Meal"], ["2 餐", "2 Meals"], ["3 餐", "3 Meals"],
-        ["7 Days Plan", "7 Days Plan"],
-        ["狗狗第一次吃鮮食嗎？慢慢換才不會拉肚子", "New to fresh food? Transition slowly to avoid upset tummy"],
-        ["收合", "Collapse"], ["展開", "Expand"],
-        ["基礎代謝（RER）", "Resting Energy (RER)"],
-        ["每日需求（DER）", "Daily Energy (DER)"],
-        ["鮮食建議", "Fresh Target"],
-        ["搭配飼料建議", "Kibble Target"],
-        ["飼料和鮮食比例", "Kibble / Fresh Ratio"],
-        // Planner
-        ["拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量", "Scan kibble labels or ingredients for allergens, risks & kcal"],
-        ["今天備餐幾天份？", "Meal Prep Days?"],
-        ["1 天", "1 Day"], ["3 天", "3 Days"], ["5 天", "5 Days"], ["7 天", "7 Days"],
-        ["今天的營養夠嗎？", "Nutrition Check"],
-        ["有涵蓋", "Covered"], ["飼料補", "Via Kibble"], ["缺", "Missing"],
-        ["碗裡還是空的喔", "Bowl is empty"],
-        ["鮮食", "Fresh"],
-        ["飼料", "Kibble"],
-        ["缺乏的營養", "Nutrient Gaps"],
-        ["食材份量＆重點", "Portions & Tips"],
-        ["查看適合飼料 →", "View matching kibble →"],
-        ["烹調", "Cook"], ["優點", "Pros"], ["缺點", "Cons"],
-        ["常用食譜", "Saved Recipes"],
-        ["碗裡已有", "In Bowl"],
-        // Food Guide & Kibble tabs & headers
-        ["肉類、海鮮與蛋", "Meat, Fish & Eggs"],
-        ["內臟", "Organs"],
-        ["蔬菜 / 菇 / 藻", "Veggies / Fungi"],
-        ["澱粉", "Starches"],
-        ["油脂", "Oils"],
-        ["水果與堅果", "Fruits & Nuts"],
-        ["必備營養", "Essentials"],
-        ["禁止與避開", "Toxic & Avoid"],
-        ["類別", "Category"],
-        ["食材", "Ingredients"],
-        ["注意事項", "Notes"],
-        ["主要特點", "Highlights"],
-        ["風險說明", "Risks"],
-        ["狗狗類型", "Dog Type"],
-        ["特點", "Features"],
-        ["飼料品牌", "Brands"],
-        ["區域／產地", "Origin"],
-        ["飼料型態", "Process"],
-        ["顆粒大小／形狀", "Kibble Size"],
-        ["適合對象與特點", "Best For"],
-        ["代表飼料", "Examples"],
-        ["依照狗狗類型、產地與飼料型態快速挑選合適品牌", "Filter kibbles by dog type, origin, process, or size"],
-        ["根據狗狗檔案填寫的資料推薦！", "Recommended based on your dog's profile!"],
-        ["點任一品牌可帶入參考熱量（kcal/100g）", "Tap any brand to apply estimated kcal/100g"],
-        // Days of week in calendar
-        ["日", "S"], ["一", "M"], ["二", "T"], ["三", "W"], ["四", "T"], ["五", "F"], ["六", "S"],
-      ];
+      let currentLang = "zh";
+      let isTranslatingDom = false;
+      try { currentLang = localStorage.getItem(LANG_KEY) || "zh"; } catch (e) { }
+
+      function runDomTranslate(isEn) {
+        if (typeof window.translateDOM !== "function") return;
+        isTranslatingDom = true;
+        try {
+          window.translateDOM(isEn);
+        } finally {
+          setTimeout(() => { isTranslatingDom = false; }, 0);
+        }
+      }
 
       function applyLanguage(lang) {
         const isEn = lang === "en";
+        currentLang = lang;
+        window.APP_LANG = lang;
         document.documentElement.lang = isEn ? "en" : "zh-Hant";
         const lBtn = document.getElementById("langToggleBtn");
         if (lBtn) lBtn.classList.toggle("is-right", isEn);
 
-        UI_DICT.forEach(([sel, zh, en]) => {
-          if (zh === null) return;
-          document.querySelectorAll(sel).forEach((el) => {
-            el.textContent = isEn ? en : zh;
-          });
-        });
-        PLACEHOLDER_DICT.forEach(([sel, zh, en]) => {
-          const el = document.querySelector(sel);
-          if (el) el.placeholder = isEn ? en : zh;
-        });
-
-        // Swap simple standalone label spans/divs/th/p safely
-        const allLeaves = document.querySelectorAll("span, div, h2, h3, button, p, th");
-        allLeaves.forEach((el) => {
-          if (el.children.length > 0) return;
-          const txt = el.textContent.trim();
-          for (const [zh, en] of TEXT_NODE_REPLACE) {
-            if (isEn && txt === zh) { el.textContent = en; break; }
-            if (!isEn && txt === en) { el.textContent = zh; break; }
-          }
-        });
-
-        // Translate select <option> text too
-        const OPTION_MAP = [
-          ["請選擇活動量", "Select activity"],
-          ["幾乎不外出", "Very low"],
-          ["30 分鐘 / 天", "30 min / day"],
-          ["30～90 分鐘 / 天", "30–90 min / day"],
-          ["1.5 小時以上 / 天", "1.5+ hrs / day"],
-          ["高強度訓練", "High / Working"],
-          ["請選擇體型", "Select size"],
-          ["超小型（2 公斤以下）", "Toy (< 2 kg)"],
-          ["迷你型（2～4 公斤）", "Mini (2–4 kg)"],
-          ["小型（4～7 公斤）", "Small (4–7 kg)"],
-          ["偏大小型（7～11 公斤）", "Small-Med (7–11 kg)"],
-          ["中型（11～18 公斤）", "Medium (11–18 kg)"],
-          ["偏大中型（18～25 公斤）", "Med-Large (18–25 kg)"],
-          ["大型（25～40 公斤）", "Large (25–40 kg)"],
-          ["超大型（40 公斤以上）", "Giant (40+ kg)"],
-        ];
-        document.querySelectorAll("select option").forEach((opt) => {
-          const txt = opt.textContent.trim();
-          for (const [zh, en] of OPTION_MAP) {
-            if (isEn && txt === zh) { opt.textContent = en; break; }
-            if (!isEn && txt === en) { opt.textContent = zh; break; }
-          }
-        });
-
-        const themeLbl = document.getElementById("themeToggleLabel");
-        if (themeLbl) {
-          const dark = document.body.classList.contains("dark");
-          themeLbl.textContent = isEn ? (dark ? "Light" : "Dark") : (dark ? "淺色模式" : "深色模式");
-        }
         const n = dogNameEl ? dogNameEl.value.trim() : "";
         if (heroGreeting) {
           heroGreeting.textContent = isEn
             ? (n ? `Hi ${n}! What's for dinner today?` : "What are we cooking for your dog?")
             : (n ? `哈囉 ${n}！今天想吃什麼鮮食？` : "今天想幫狗狗煮什麼鮮食？");
         }
+        runDomTranslate(isEn);
         try { localStorage.setItem(LANG_KEY, lang); } catch (e) { }
       }
 
       const langBtn = document.getElementById("langToggleBtn");
-      let currentLang = "zh";
-      try { currentLang = localStorage.getItem(LANG_KEY) || "zh"; } catch (e) { }
       if (langBtn) {
         langBtn.addEventListener("click", () => {
-          currentLang = currentLang === "zh" ? "en" : "zh";
-          applyLanguage(currentLang);
+          applyLanguage(currentLang === "zh" ? "en" : "zh");
         });
       }
+
+      // 動態渲染（切換分頁、配餐計算、過敏原數、7天計畫、搜尋、AI 結果）後自動保持英文
+      let domObsTimer = null;
+      const domObserver = new MutationObserver(() => {
+        if (currentLang !== "en" || isTranslatingDom) return;
+        if (domObsTimer) clearTimeout(domObsTimer);
+        domObsTimer = setTimeout(() => runDomTranslate(true), 20);
+      });
+      domObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+
       if (currentLang === "en") applyLanguage("en");
     });
   </script>
