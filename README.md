@@ -66,12 +66,11 @@ flowchart LR
 └── README.md           # 專案說明文件
 ```
 
-### `worker.js` 支援的 4 種 AI Action
+### `worker.js` 支援的 3 種 AI Action
 | Action | 功能 | 備註 |
 | :--- | :--- | :--- |
 | `check_food` | 查詢未收錄食材安全性 | 啟用 Google Search Grounding |
-| `diet_advice` | 依狗狗完整檔案與健康備註給飲食建議 | 含過敏原、分餐數與粗體重點 |
-| `compare_kibble_fresh` | 飼料 vs 鮮食 PK 比較 | 客製搭配建議與注意事項 |
+| `diet_advice` | AI 專屬獸醫師（依檔案／過敏原／健康日記／疾病） | 含 DCM 提醒、粗體重點與模型備援 |
 | `analyze_image` | 拍照辨識飼料成分表／桌上食材 | Gemini Multimodal 視覺辨識 |
 
 ---

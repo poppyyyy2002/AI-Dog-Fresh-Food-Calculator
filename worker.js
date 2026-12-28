@@ -1,15 +1,16 @@
 /**
- * Cloudflare Worker：狗狗鮮食 AI 警衛程式（v2 雙模式版）
+ * Cloudflare Worker：狗狗鮮食 AI 代理後端（v3 精簡三模式版）
  * ---------------------------------------------------------
  * 這個檔案要「貼到 Cloudflare Worker 雲端」執行，不要放在 GitHub Pages 前端！
  * 它幫你做 3 件事：
- *   1. 把 GEMINI_API_KEY 鎖在雲端保險箱，外人看不到
+ *   1. 把 GEMINI_API_KEY 鎖在雲端 Secret 保險箱，外人看不到
  *   2. 只接受你指定的網站（CORS 白名單）傳來的問題
- *   3. 規定 AI 只能用「繁體中文＋固定 JSON 格式」安全回答
+ *   3. 規定 AI 只能用「繁體中文＋固定 JSON 格式」安全回答（含自動備援切換模型）
  *
- * 支援兩種 action：
- *   - action: "check_food"  → 查資料庫未收錄食材的安全性（開啟 Google 聯網查證！）
- *   - action: "diet_advice" → 依狗狗檔案＋備註疾病給出專屬飲食建議（推薦／避開／小叮嚀）
+ * 支援 3 種 action：
+ *   - action: "check_food"    → 查未收錄食材安全性（開啟 Google 聯網查證）
+ *   - action: "diet_advice"   → AI 專屬獸醫師（依檔案＋過敏原＋健康日記＋疾病）
+ *   - action: "analyze_image" → 拍照視覺辨識（飼料成分表／桌上食材）
  */
 
 const ALLOWED_ORIGINS = [
@@ -239,32 +240,7 @@ export default {
         });
       }
 
-      // ===== 模式 3：飼料 vs 鮮食 一鍵 PK =====
-      if (action === "compare_kibble_fresh") {
-        const p = body.profile || {};
-        const brand = String(body.brand || "一般商業飼料").slice(0, 40);
-        const items = Array.isArray(body.items) ? body.items.slice(0, 12).join("、") : "尚未選擇鮮食食材";
-        const freshRatio = Number(p.freshRatio ?? 50);
-
-        const prompt = `你是一位客觀、友善的犬隻營養助手。請比較這隻狗狗「${brand}（飼料 ${100 - freshRatio}%）」與「目前鮮食配方（${items}，鮮食 ${freshRatio}%）」的優缺點：
-- 年紀：${p.age || "未填"} 歲｜體重：${p.weight || "未填"} kg｜備註：${p.notes || "無"}
-
-請用繁體中文、每點 18 字內，只回傳以下純 JSON：
-{
-  "verdict": "一句話結論與建議混餵比例",
-  "kibblePros": ["飼料優點 1", "優點 2"],
-  "freshPros": ["鮮食優點 1", "優點 2"],
-  "watchout": "搭配時最需要注意的一件事"
-}`;
-
-        const { parsed } = await callGemini(env, prompt, { useSearch: false, temperature: 0.3 });
-        return new Response(JSON.stringify({ action, ...parsed }), {
-          status: 200,
-          headers: cors,
-        });
-      }
-
-      // ===== 模式 4：AI 拍照辨識（飼料成分表／桌上食材） =====
+      // ===== 模式 3：AI 拍照辨識（飼料成分表／桌上食材） =====
       if (action === "analyze_image") {
         const imageBase64 = String(body.imageBase64 || "").replace(/^data:[^;]+;base64,/, "").trim();
         const imageMime = String(body.imageMime || "image/jpeg").slice(0, 40);

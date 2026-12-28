@@ -951,11 +951,6 @@
       background-color: rgba(255, 240, 166, 0.14) !important;
     }
 
-    body.dark #kibblePkSection {
-      background-color: #222226 !important;
-      border-color: rgba(255, 255, 255, 0.08) !important;
-    }
-
     body.dark .meal-quick-btn {
       background-color: #2C2C32 !important;
       color: #F5F5F7 !important;
@@ -1050,15 +1045,15 @@
     }
 
     .allergen-chip-active {
-      background-color: #111111 !important;
-      color: #FFC2DC !important;
-      border-color: #111111 !important;
+      background-color: #FFC2DC !important;
+      color: #111111 !important;
+      border-color: #F472B6 !important;
     }
 
     body.dark .allergen-chip-active {
-      background-color: #E11D48 !important;
-      color: #FFFFFF !important;
-      border-color: #E11D48 !important;
+      background-color: #FFC2DC !important;
+      color: #111111 !important;
+      border-color: #F472B6 !important;
     }
 
     body.dark .allergen-chip:not(.allergen-chip-active) {
@@ -1586,9 +1581,9 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">AI 專屬獸醫師</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">AI 專屬獸醫師</h2>
               <span id="aiAdviceModeBadge"
-                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">按照狗狗檔案填寫的內容建議</span>
+                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">按照狗狗檔案建議</span>
             </div>
             <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下按鈕，更了解狗狗吧！</p>
           </div>
@@ -1643,7 +1638,7 @@
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">過敏原 / 忌口清單</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">過敏清單</h2>
               <span id="allergenCountBadge"
                 class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFC2DC]/75 text-[#111111]">0 項</span>
             </div>
@@ -1689,11 +1684,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2">
-                  <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">體重追蹤</h2>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">日常紀錄</h2>
                   <span id="weightDeltaBadge"
                     class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF] text-[#111111]">—</span>
                 </div>
-                <p class="text-xs text-[#6E6E7A] mt-0.5">點左側月曆選日期，快速記錄減重、增重或熟齡犬變化</p>
+                <p class="text-xs text-[#6E6E7A] mt-0.5">在月曆選日期，快速記錄狗狗的日常</p>
               </div>
             </div>
             <div class="flex flex-col sm:flex-row gap-2">
@@ -1937,7 +1932,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2.5">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">手邊食材配餐</h2>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">食材搭配</h2>
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF]/70 text-[#111111]">智慧分析</span>
             </div>
             <p class="text-xs text-[#6E6E7A] mt-1">輸入或點選手邊有的食材，自動估算份量、重點與營養缺口</p>
@@ -2385,12 +2380,12 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">豬肉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">腰內肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">大里肌</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">後腿瘦肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">腱子肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">低脂豬絞肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">梅花肉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">腰內肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">大里肌</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">後腿瘦肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">腱子肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">低脂豬絞肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">梅花肉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2409,11 +2404,11 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">雞肉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞胸肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞里肌</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">去皮雞腿肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞絞肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞胸軟骨</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞胸肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞里肌</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">去皮雞腿肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞絞肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞胸軟骨</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2433,9 +2428,9 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">鴨肉與鵝肉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鴨胸</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鴨腿瘦肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鵝胸肉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴨胸</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴨腿瘦肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鵝胸肉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2455,10 +2450,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">火雞與鳥類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">火雞胸肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">火雞腿</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鵪鶉肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">乳鴿肉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">火雞胸肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">火雞腿</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鵪鶉肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">乳鴿肉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2477,13 +2472,13 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">牛肉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛腱</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛後腿肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">菲力</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">沙朗</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">板腱</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛絞肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛肩肉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛腱</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛後腿肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">菲力</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">沙朗</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">板腱</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛絞肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛肩肉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2503,10 +2498,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">羊肉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">羊腿肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">羊肩瘦肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">羊里肌</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">羊絞肉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊腿肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊肩瘦肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊里肌</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊絞肉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2526,11 +2521,11 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">特殊紅肉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鹿肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">袋鼠肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">兔肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">馬肉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">駝鳥肉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鹿肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">袋鼠肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">兔肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">馬肉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">駝鳥肉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2549,15 +2544,15 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">脂肪魚類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鮭魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鯖魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">秋刀魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">沙丁魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">柳葉魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">竹筴魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">香魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鰹魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">午仔魚</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鮭魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鯖魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">秋刀魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">沙丁魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">柳葉魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">竹筴魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">香魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鰹魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">午仔魚</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2576,17 +2571,17 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">白肉魚類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鯛魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鱈魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">比目魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">巴沙魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">多利魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鱸魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">虱目魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鬼頭刀</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">旗魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">白帶魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">吳郭魚</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鯛魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鱈魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">比目魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">巴沙魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">多利魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鱸魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">虱目魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鬼頭刀</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">旗魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白帶魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">吳郭魚</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2605,17 +2600,17 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">甲殼與軟體海鮮</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">蝦仁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">干貝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">蛤蜊</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牡蠣</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">蚵仔</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">墨魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛筋</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">淡菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">花枝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">透抽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">魷魚</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蝦仁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">干貝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蛤蜊</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牡蠣</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蚵仔</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">墨魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛筋</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">淡菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">花枝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">透抽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">魷魚</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2635,10 +2630,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">蛋類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞蛋</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鵝蛋</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鴨蛋</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鵪鶉蛋</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞蛋</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鵝蛋</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴨蛋</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鵪鶉蛋</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2658,21 +2653,21 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">肌肉型內臟</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞心</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鴨心</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">豬心</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛心</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">羊心</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">雞胗</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">鴨胗</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛肚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">豬肚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛舌</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">豬舌</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">豬肺</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">牛肺</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">火雞心</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">火雞胗</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞心</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴨心</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬心</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛心</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊心</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞胗</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴨胗</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛肚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬肚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛舌</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬舌</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬肺</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛肺</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">火雞心</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">火雞胗</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2693,17 +2688,17 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">植物性蛋白</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">板豆腐</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">嫩豆腐</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">無糖豆漿</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">毛豆仁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">豆干</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">豆皮</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">黑豆仁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">無糖優格</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">無糖羊奶</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">無鹽納豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-sm font-semibold">無糖希臘優格</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">板豆腐</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">嫩豆腐</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">無糖豆漿</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">毛豆仁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豆干</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豆皮</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">黑豆仁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">無糖優格</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">無糖羊奶</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">無鹽納豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFBE98]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">無糖希臘優格</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2765,12 +2760,12 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">肝臟類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">雞肝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">鴨肝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">豬肝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">牛肝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">羊肝</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">火雞肝</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞肝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴨肝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬肝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛肝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊肝</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">火雞肝</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -2789,10 +2784,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">腎臟類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">豬腎</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">牛腎</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">羊腎</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">雞腎</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬腎</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛腎</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊腎</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雞腎</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -2811,9 +2806,9 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">脾臟類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">豬脾</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">牛脾</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">羊脾</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豬脾</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛脾</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羊脾</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -2832,10 +2827,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">其他腺體與腦</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">胰臟</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">胸腺</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">腦</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-sm font-semibold">睾丸</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">胰臟</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">胸腺</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">腦</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#DEC4FF]/40 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">睾丸</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -2895,22 +2890,22 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">深綠色葉菜</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">青江菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">小白菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">A菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">油菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">地瓜葉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">空心菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">芥藍菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">皇宮菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">小松菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">芝麻葉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">羅蔓生菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">美生菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">萵苣</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">龍鬚菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">莧菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">紅鳳菜</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">青江菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">小白菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">A菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">油菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">地瓜葉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">空心菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芥藍菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">皇宮菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">小松菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芝麻葉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羅蔓生菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">美生菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">萵苣</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">龍鬚菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">莧菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅鳳菜</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2929,28 +2924,28 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">淺色葉菜與花菜</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">高麗菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">大白菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">娃娃菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">綠花椰菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">大陸妹</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">山蘇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">茼蒿</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">青椒</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">茭白筍</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">芹菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">蒟蒻</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">薑</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">黃豆芽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">綠豆芽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">玉米筍</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">熟茄子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">珊瑚草</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">白花椰菜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">羽衣甘藍</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">抱子甘藍</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">紫甘藍</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">青花筍</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">高麗菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">大白菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">娃娃菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">綠花椰菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">大陸妹</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">山蘇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">茼蒿</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">青椒</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">茭白筍</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芹菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蒟蒻</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">薑</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">黃豆芽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">綠豆芽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">玉米筍</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">熟茄子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">珊瑚草</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白花椰菜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">羽衣甘藍</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">抱子甘藍</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紫甘藍</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">青花筍</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2969,14 +2964,14 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">瓜果類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">櫛瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">小黃瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">大黃瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">冬瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">絲瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">蒲瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">苦瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">佛手瓜</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">櫛瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">小黃瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">大黃瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">冬瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">絲瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蒲瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">苦瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">佛手瓜</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -2995,13 +2990,13 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">茄科與豆莢類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">甜椒</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">番茄</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">四季豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">荷蘭豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">碗豆莢</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">秋葵</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">長豇豆</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">甜椒</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">番茄</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">四季豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">荷蘭豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">碗豆莢</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">秋葵</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">長豇豆</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3021,13 +3016,13 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">根莖與莖菜類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">紅蘿蔔</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">白蘿蔔</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">西芹</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">牛蒡</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">蓮藕（煮軟）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">竹筍、蘆筍</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">甜菜根</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅蘿蔔</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白蘿蔔</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">西芹</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛蒡</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蓮藕（煮軟）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">竹筍、蘆筍</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">甜菜根</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3045,18 +3040,18 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">菇菌類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">香菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">鴻喜菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">雪白菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">杏鮑菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">秀珍菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">黑木耳</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">白木耳</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">金針菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">舞菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">猴頭菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">草菇</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">蘑菇</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">香菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鴻喜菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">雪白菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">杏鮑菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">秀珍菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">黑木耳</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白木耳</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">金針菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">舞菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">猴頭菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">草菇</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蘑菇</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3076,10 +3071,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">海藻類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">海帶</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">海帶芽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">紫菜、海苔</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-sm font-semibold">昆布</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">海帶</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">海帶芽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紫菜、海苔</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8F2B6]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">昆布</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3140,15 +3135,15 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">根莖薯類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">黃地瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">紅皮地瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">紫心甘薯</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">南瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">馬鈴薯</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">山藥</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">芋頭</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">樹薯</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">紫山藥</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">黃地瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅皮地瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紫心甘薯</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">南瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">馬鈴薯</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">山藥</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芋頭</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">樹薯</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紫山藥</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3168,19 +3163,19 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">全穀雜糧類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">糙米</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">胚芽米</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">紫米</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">紅米</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">燕麥片</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">藜麥</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">薏仁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">小米</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">蕎麥</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">高粱</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">玉米</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">栗子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">五穀米</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">糙米</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">胚芽米</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紫米</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅米</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">燕麥片</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">藜麥</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">薏仁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">小米</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蕎麥</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">高粱</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">玉米</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">栗子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">五穀米</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3201,10 +3196,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">精緻澱粉類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">白米飯</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">白粥</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">白吐司</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">義大利麵／通心粉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白米飯</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白粥</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">白吐司</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">義大利麵／通心粉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3225,11 +3220,11 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">豆類澱粉</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">綠豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">紅豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">鷹嘴豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">扁豆</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-sm font-semibold">豌豆仁</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">綠豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鷹嘴豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">扁豆</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFF0A6]/55 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">豌豆仁</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3291,17 +3286,17 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">海洋動物 Omega-3</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">鮭魚油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">南極磷蝦油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">亞麻仁油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">月見草油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">葵花油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">鯖魚油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">沙丁魚油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">鯷魚油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">鱈魚肝油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">磷蝦油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">綠唇貝油</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鮭魚油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">南極磷蝦油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">亞麻仁油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">月見草油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">葵花油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鯖魚油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">沙丁魚油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鯷魚油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鱈魚肝油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">磷蝦油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">綠唇貝油</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -3320,7 +3315,7 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">微藻類 Omega-3</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">裂壺藻油（微藻油）</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">裂壺藻油（微藻油）</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -3339,10 +3334,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">植物性 Omega-3</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">亞麻籽油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">紫蘇籽油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">奇亞籽油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">大麻籽油</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">亞麻籽油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紫蘇籽油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">奇亞籽油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">大麻籽油</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -3361,10 +3356,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">Omega-9 單元不飽和</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">特級初榨橄欖油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">苦茶油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">冷壓酪梨油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">玄米油</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">特級初榨橄欖油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">苦茶油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">冷壓酪梨油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">玄米油</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -3383,12 +3378,12 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">Omega-6 植物油</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">葵花籽油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">紅花籽油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">玉米油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">大豆油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">葡萄籽油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">芝麻油</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">葵花籽油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅花籽油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">玉米油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">大豆油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">葡萄籽油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芝麻油</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -3407,8 +3402,8 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">中鏈脂肪酸<br>（MCT）</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">初榨冷壓椰子油</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-sm font-semibold">純
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">初榨冷壓椰子油</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#B8E0FF]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">純
                           MCT 油</span></div>
                     </td>
                     <td class="text-center align-middle py-3 px-4">
@@ -3472,41 +3467,41 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">水果類</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">藍莓</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">蔓越莓</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">覆盆子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">草莓</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">黑莓</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">蘋果</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">水梨</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">木瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">鳳梨</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">去核桃子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">無調味南瓜籽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">松子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">石榴</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">桑椹</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">甜瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">柿子（去皮籽）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">枇杷（去皮核）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">紅棗（去核）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">龍眼（去核）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">荔枝（去核）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">菠蘿蜜（去核）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">香蕉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">芭樂</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">奇異果</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">西瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">哈密瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">香瓜</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">火龍果</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">水蜜桃</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">芒果</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">橘子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">柳丁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">柚子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">蓮霧</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">棗子</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">藍莓</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蔓越莓</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">覆盆子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">草莓</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">黑莓</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蘋果</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">水梨</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">木瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">鳳梨</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">去核桃子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">無調味南瓜籽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">松子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">石榴</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">桑椹</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">甜瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">柿子（去皮籽）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">枇杷（去皮核）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">紅棗（去核）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">龍眼（去核）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">荔枝（去核）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">菠蘿蜜（去核）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">香蕉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芭樂</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">奇異果</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">西瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">哈密瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">香瓜</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">火龍果</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">水蜜桃</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芒果</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">橘子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">柳丁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">柚子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蓮霧</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">棗子</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3527,14 +3522,14 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">堅果與種子</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">奇亞籽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">亞麻仁粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">南瓜子</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">葵花籽仁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">芝麻粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">杏仁</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">腰果</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-sm font-semibold">核桃</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">奇亞籽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">亞麻仁粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">南瓜子</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">葵花籽仁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">芝麻粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">杏仁</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">腰果</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#FFC2DC]/45 text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">核桃</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3598,10 +3593,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">鈣質</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">碳酸鈣粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">海藻鈣粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">檸檬酸鈣粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">烘乾磨細雞蛋殼粉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">碳酸鈣粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">海藻鈣粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">檸檬酸鈣粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">烘乾磨細雞蛋殼粉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3619,10 +3614,10 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">維生素 D</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">維生素
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">維生素
                           D 補充劑</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">脂肪魚</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">蛋黃</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">脂肪魚</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蛋黃</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]"></td>
@@ -3636,7 +3631,7 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">維生素 E</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">維生素
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">維生素
                           E 補充劑</span></div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]"></td>
@@ -3646,8 +3641,8 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">鋅<br>（Zinc）</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">熟牡蠣</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">犬用預混粉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">熟牡蠣</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">犬用預混粉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]"></td>
@@ -3662,9 +3657,9 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">碘<br>（Iodine）</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">海帶芽</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">海帶粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">犬用預混粉</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">海帶芽</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">海帶粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">犬用預混粉</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]">
@@ -3678,18 +3673,18 @@
                     <td class="text-center align-middle py-3 px-4 font-medium">膽鹼與錳</td>
                     <td class="text-center align-middle py-3 px-4">
                       <div class="flex flex-wrap justify-center gap-2"><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">蛋黃</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">肝臟（膽鹼）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">綜合預混粉（錳）</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">牛磺酸</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">膠原蛋白</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">蔓越莓粉</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">玻尿酸</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">葡萄糖胺</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">益生菌</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">輔酶
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蛋黃</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">肝臟（膽鹼）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">綜合預混粉（錳）</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">牛磺酸</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">膠原蛋白</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">蔓越莓粉</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">玻尿酸</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">葡萄糖胺</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">益生菌</span><span
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">輔酶
                           Q10</span><span
-                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-sm font-semibold">啤酒酵母</span>
+                          class="inline-block px-3.5 py-1.5 rounded-full bg-[#ECECF2] text-[#111111] font-semibold text-xs sm:text-[13px] font-semibold">啤酒酵母</span>
                       </div>
                     </td>
                     <td class="text-center align-middle py-3 px-4 text-[#222228]"></td>
@@ -4646,38 +4641,6 @@
                 </tbody>
               </table>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- #4 飼料 vs 鮮食 一鍵 PK 卡 -->
-      <section id="kibblePkSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">飼料 vs 鮮食 PK</h3>
-              <span id="kibblePkBadge"
-                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFC2DC]/80 text-[#111111]">智慧比較</span>
-            </div>
-            <p id="kibblePkVerdict" class="text-xs text-[#6E6E7A] mt-1">點上方任一飼料品牌後，按下比較看看搭配你目前鮮食配方的優缺點</p>
-          </div>
-          <button id="kibblePkBtn" type="button"
-            class="px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
-            一鍵比較
-          </button>
-        </div>
-
-        <div id="kibblePkGrid" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div class="pastel-card bg-[#FFF0A6] rounded-[22px] p-4 space-y-1.5">
-            <div id="kibblePkLeftTitle" class="text-xs font-extrabold text-[#111111]">飼料優勢</div>
-            <ul id="kibblePkLeftList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
-          </div>
-          <div class="pastel-card bg-[#B8F2B6] rounded-[22px] p-4 space-y-1.5">
-            <div class="text-xs font-extrabold text-[#111111]">鮮食優勢</div>
-            <ul id="kibblePkRightList" class="text-xs text-[#111111]/85 space-y-1 list-disc pl-4 leading-snug"></ul>
-          </div>
-          <div id="kibblePkWatchout"
-            class="md:col-span-2 pastel-card bg-[#DEC4FF] rounded-[18px] px-4 py-2.5 text-xs text-[#111111] font-medium">
           </div>
         </div>
       </section>
@@ -6731,74 +6694,6 @@
         highlightMatchingKibbleRows();
       };
 
-      // #4 飼料 vs 鮮食 一鍵 PK
-      const pkBtn = document.getElementById("kibblePkBtn");
-      const pkBadge = document.getElementById("kibblePkBadge");
-      const pkVerdict = document.getElementById("kibblePkVerdict");
-      const pkGrid = document.getElementById("kibblePkGrid");
-      const pkLeftTitle = document.getElementById("kibblePkLeftTitle");
-      const pkLeftList = document.getElementById("kibblePkLeftList");
-      const pkRightList = document.getElementById("kibblePkRightList");
-      const pkWatchout = document.getElementById("kibblePkWatchout");
-
-      function showPkResult(data, brandLabel, badgeText) {
-        if (pkBadge) pkBadge.textContent = badgeText;
-        if (pkVerdict) pkVerdict.textContent = data.verdict || "";
-        if (pkLeftTitle) pkLeftTitle.textContent = `${brandLabel} 優勢`;
-        if (pkLeftList) pkLeftList.innerHTML = (data.kibblePros || []).map((t) => `<li>${t}</li>`).join("");
-        if (pkRightList) pkRightList.innerHTML = (data.freshPros || []).map((t) => `<li>${t}</li>`).join("");
-        if (pkWatchout) pkWatchout.textContent = `搭配重點：${data.watchout || "記得依比例同步減少飼料克數，避免熱量超標。"}`;
-        if (pkGrid) pkGrid.classList.remove("hidden");
-      }
-
-      if (pkBtn) {
-        pkBtn.addEventListener("click", async () => {
-          const brandLabel = selectedKibbleBrand || "商業飼料";
-          const freshPct = Math.min(100, Math.max(0, Number(profile.freshRatio) || 0));
-          const notes = (profile.notes || "").trim();
-          const localPk = {
-            verdict: `目前設定鮮食 ${freshPct}% / 飼料 ${100 - freshPct}%，${freshPct >= 30 && freshPct <= 60 ? "屬於超省心又兼顧適口性的黃金混餵區間！" : freshPct >= 70 ? "鮮食比例偏高，記得把鈣與微量元素補齊。" : "以飼料為主最省事，鮮食當無調味加菜很加分。"}`,
-            kibblePros: ["營養標示完整、已涵蓋鈣與微量礦物質", "保存方便、份量好抓，上班族超省時"],
-            freshPros: ["原型食材含水量高、適口性極佳", notes ? `可針對「${notes}」彈性避開地雷食材` : "可依狗狗喜好靈活輪替多種肉菜"],
-            watchout: freshPct >= 50
-              ? "鮮食佔一半以上時，建議補鈣（如蛋殼粉）與 Omega-3，並按包裝熱量扣掉飼料克數。"
-              : "混餵時記得依熱量同步減少飼料，才不會不小心變胖喔！",
-          };
-          if (AI_WORKER_URL) {
-            pkBtn.textContent = "比較中…";
-            try {
-              const res = await fetch(AI_WORKER_URL, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  action: "compare_kibble_fresh",
-                  brand: brandLabel,
-                  items: mealItems,
-                  profile: {
-                    age: profile.lifeStage,
-                    weight: profile.weight,
-                    notes: profile.notes,
-                    freshRatio: freshPct,
-                  },
-                }),
-              });
-              const data = await res.json();
-              if (res.ok && !data.error) {
-                showPkResult(data, brandLabel, "Gemini AI 比較");
-              } else {
-                showPkResult(localPk, brandLabel, "本地快析");
-              }
-            } catch (err) {
-              showPkResult(localPk, brandLabel, "本地快析");
-            } finally {
-              pkBtn.textContent = "重新比較";
-            }
-            return;
-          }
-          showPkResult(localPk, brandLabel, "本地快析（填 AI 網址啟用 Gemini）");
-        });
-      }
-
       // 狗狗檔案任何改動都同步更新飼料推薦標記
       [lifeStageEl, dogSizeEl, notesInput].forEach((el) => {
         if (!el) return;
@@ -7355,9 +7250,9 @@
         ["#aiAdviceGrid > div:nth-child(1) span", "優先推薦", "Recommended"],
         ["#aiAdviceGrid > div:nth-child(2) span", "建議避開", "Avoid"],
         ["#aiAdviceGrid > div:nth-child(3) span", "餵食小叮嚀", "Feeding Tips"],
-        ["#allergenSection h2", "過敏原 / 忌口清單", "Allergens & Avoid List"],
+        ["#allergenSection h2", "過敏清單", "Allergies"],
         ["#allergenAddBtn", "新增", "Add"],
-        ["#weightTrackerSection h2", "體重追蹤", "Weight Tracker"],
+        ["#weightTrackerSection h2", "日常紀錄", "Daily Log"],
         ["#weightLogAddBtn", "記錄", "Log"],
         ["#healthDiarySaveBtn", "存日記", "Save Diary"],
         // Calories tab
@@ -7366,7 +7261,7 @@
         ["label[for='kibbleKcal']", "飼料熱量標示", "Kibble Calories"],
         ["#mealsSplitToggleWrap", null, null],
         // Meal planner tab
-        ["#mealPlannerSection h2", "手邊食材配餐", "Meal Planner"],
+        ["#mealPlannerSection h2", "食材搭配", "Meal Planner"],
         ["#mealClearAllBtn", "清空", "Clear"],
         ["#mealAddBtn", "加入配餐", "Add"],
         ["#aiPhotoSection h3", "拍照辨識", "Photo Scan"],
@@ -7374,8 +7269,6 @@
         ["#mealSaveRecipeBtn span", "收藏配方", "Save"],
         ["#mealCopyBtnLabel", "複製採買單", "Copy List"],
         ["#mealShareImgBtn span", "下載分享圖", "Save PNG"],
-        ["#kibblePkSection h3", "飼料 vs 鮮食 PK", "Kibble vs Fresh PK"],
-        ["#kibblePkBtn", "一鍵比較", "Compare"],
         // Food guide & Kibble tabs
         ["#foodGuideSection h2", "狗狗鮮食食材", "Fresh Food Guide"],
         ["#kibbleGuideSection h2", "狗狗飼料指南", "Dog Kibble Guide"],
@@ -7410,7 +7303,7 @@
         ["鮮食建議", "Fresh Target"],
         ["搭配飼料建議", "Kibble Target"],
         ["飼料和鮮食比例", "Kibble / Fresh Ratio"],
-        ["按照狗狗檔案填寫的內容建議", "Profile-based Analysis"],
+        ["按照狗狗檔案建議", "Profile-based Analysis"],
       ];
 
       function applyLanguage(lang) {
