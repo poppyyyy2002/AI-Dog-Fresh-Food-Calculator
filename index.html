@@ -6217,17 +6217,14 @@
               : `${Math.round(snap.freshKcal * prepDays)} kcal`;
         }
         if (mealSummaryMeta) {
-          const roleParts = Object.keys(byRole).map((r) => `${ROLE_META[r].label} ${byRole[r].length}`);
-          if (unknownInfos.length > 0) roleParts.push(`待確認 ${unknownInfos.length}`);
-          const roleCounts = roleParts.join(" · ");
           if (!snap.hasWeight) {
-            mealSummaryMeta.textContent = `${roleCounts}｜填體重後自動算克數`;
+            mealSummaryMeta.textContent = "填體重後自動算克數";
           } else if (snap.freshPct <= 0) {
-            mealSummaryMeta.textContent = `${roleCounts}｜拉高比例即可算克數`;
+            mealSummaryMeta.textContent = "拉高比例即可算克數";
           } else {
             const mealsN = Math.min(3, Math.max(1, Number(profile.mealsPerDay) || 2));
             const perMealTxt = prepDays === 1 && mealsN > 1 ? `｜每餐約 ${Math.round(totalFreshGrams / mealsN)} g` : "";
-            mealSummaryMeta.innerHTML = `<div class="text-[#111111]/70">${roleCounts}</div><div class="font-semibold text-[#111111] mt-0.5 tabular-nums">總重約 ${Math.round(totalFreshGrams)} g${dayTag}${perMealTxt}</div>`;
+            mealSummaryMeta.innerHTML = `<div class="font-semibold text-[#111111] tabular-nums">總重約 ${Math.round(totalFreshGrams)} g${dayTag}${perMealTxt}</div>`;
           }
         }
 
