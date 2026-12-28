@@ -82,7 +82,7 @@
     "建議避開": "Avoid",
     "餵食小叮嚀": "Feeding Tips",
     "分析中…": "Analyzing…",
-    "重新分析建議": "Re-analyze",
+    "Try Again": "Try Again",
 
     // === 過敏清單（Allergies） ===
     "過敏清單": "Allergies",
