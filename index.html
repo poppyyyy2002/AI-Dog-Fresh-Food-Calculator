@@ -571,11 +571,21 @@
     }
 
     .mood-char-btn.active {
-      background: #F1F0F6;
+      background: transparent;
+      transform: scale(1.06);
+    }
+
+    .mood-char-btn.active .mood-char-label {
+      color: #111111 !important;
+      font-weight: 800;
     }
 
     body.dark .mood-char-btn.active {
-      background: rgba(255, 255, 255, 0.10);
+      background: transparent;
+    }
+
+    body.dark .mood-char-btn.active .mood-char-label {
+      color: #FFFFFF !important;
     }
 
     body.dark .mood-char-label {
@@ -2292,8 +2302,8 @@
 
       <!-- 搬移至熱量頁的「新手 7 天換食漸進計畫」（預設展開更好看！） -->
       <section class="bg-white rounded-[32px] p-5 sm:p-6 border border-black/[0.04]">
-        <!-- 新手 7 天換食漸進計畫（可展開／收合） -->
-        <div class="meal-transition-box bg-[#F4F4F9] rounded-[24px] p-4 sm:p-5">
+        <!-- 新手 7 天換食漸進計畫（可展開／收合，直接坐落白卡上無灰框） -->
+        <div class="meal-transition-box">
           <button id="transitionToggleBtn" type="button" aria-expanded="true"
             class="w-full flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none">
             <div class="flex items-center gap-2.5 min-w-0">
