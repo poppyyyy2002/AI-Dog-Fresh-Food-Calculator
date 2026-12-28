@@ -5845,7 +5845,7 @@
 
       if (mealQuickPicksEl) {
         mealQuickPicksEl.innerHTML = QUICK_PICKS.map(
-          (item) => `<button type="button" data-quick="${item.name}" class="meal-quick-btn inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer"><span>${item.name}</span></button>`
+          (item) => `<button type="button" data-quick="${item.name}" class="meal-quick-btn inline-flex items-center px-3.5 py-1.5 rounded-full bg-white border border-black/[0.08] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white hover:border-[#111111] transition cursor-pointer"><span>${item.name}</span></button>`
         ).join("");
         mealQuickPicksEl.querySelectorAll("button").forEach((btn) => {
           btn.addEventListener("click", () => addMealItem(btn.dataset.quick));
