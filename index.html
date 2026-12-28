@@ -1441,9 +1441,18 @@
       border-color: rgba(255, 255, 255, 0.08) !important;
     }
 
+    body.dark #aiPhotoSection label[for="aiPhotoInput"] {
+      background-color: #111111 !important;
+      color: #FFFFFF !important;
+    }
+
     body.dark #aiPhotoResultCard {
-      background-color: #2C2C32 !important;
-      color: #E8E8EE !important;
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      color: #111111 !important;
+    }
+
+    body.dark #aiPhotoResultCard #aiPhotoWarnings li {
+      color: #FF4D4F !important;
     }
 
     body.dark #aiPhotoResultCard strong {
@@ -2364,27 +2373,11 @@
         <!-- 熱門快選食材 -->
         <div class="pt-3 border-t border-black/[0.05] space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <span
-              class="inline-flex items-center flex-wrap gap-2 text-[11px] font-bold text-[#7A7A86]"><span>快選常見食材</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#FFBE98]"></span>肉</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#DEC4FF]"></span>內臟</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#B8F2B6]"></span>菜</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#FFF0A6]"></span>澱粉</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#B8E0FF]"></span>油</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#FFC2DC]"></span>點心</span><span
-                class="inline-flex items-center gap-1 font-medium text-[10px]"><span
-                  class="w-2 h-2 rounded-full bg-[#D1D5DB]"></span>補充</span></span>
+            <span class="text-[11px] font-bold text-[#7A7A86]">快選常見食材</span>
             <button type="button" onclick="switchAppTab('guide')"
-              class="text-[11px] font-bold text-[#555560] hover:text-[#111111] transition cursor-pointer">瀏覽完整 270+ 食材
-              →</button>
+              class="text-[11px] font-bold text-[#555560] hover:text-[#111111] transition cursor-pointer">瀏覽完整 300+ →</button>
           </div>
-          <div id="mealQuickPicks" class="flex flex-wrap gap-1.5"></div>
+          <div id="mealQuickPicks" class="mobile-tab-strip no-scrollbar flex flex-wrap gap-1.5"></div>
         </div>
 
         <!-- 常用食譜收藏列（最多 5 套） -->
@@ -2401,44 +2394,7 @@
         </div>
       </section>
 
-      <!-- AI 拍照辨識（飼料成分表／桌上食材） -->
-      <section id="aiPhotoSection" class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.04] space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">拍照辨識</h3>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]">Gemini
-                AI</span>
-            </div>
-            <p class="text-xs text-[#6E6E7A] mt-0.5">拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量</p>
-          </div>
-          <label for="aiPhotoInput"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-            <span>上傳／拍照分析</span>
-            <input id="aiPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
-          </label>
-        </div>
-        <div id="aiPhotoLoading" class="hidden text-xs font-bold text-[#7A7A86] py-2">正在請 Gemini 辨識圖片內容，請稍候…</div>
-        <div id="aiPhotoResultCard" class="hidden bg-[#F4F4F9] rounded-[22px] p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-              <span id="aiPhotoStatusBadge"
-                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">分析完成</span>
-              <span id="aiPhotoTitle" class="text-sm font-extrabold text-[#111111] truncate"></span>
-            </div>
-            <button id="aiPhotoApplyKcalBtn" type="button"
-              class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] hover:opacity-85 transition cursor-pointer">套用熱量到計算機</button>
-          </div>
-          <p id="aiPhotoSummary" class="text-[13px] font-normal text-[#555560] leading-relaxed"></p>
-          <ul id="aiPhotoHighlights" class="text-[13px] font-normal text-[#3F3F46] list-none space-y-1.5 leading-relaxed"></ul>
-          <ul id="aiPhotoWarnings" class="hidden text-[13px] font-normal text-[#FF4D4F] list-none space-y-1.5 leading-relaxed"></ul>
-        </div>
-      </section>
+      
 
       <!-- 空狀態提示（獨立柔和 Bento 卡） -->
       <div id="mealEmptyState"
@@ -2461,6 +2417,69 @@
 
       <!-- 2. 獨立出來的分析結果區（操作列 + 3 張 Pastel Bento + 各食材白卡） -->
       <div id="mealAnalysisWrap" class="hidden space-y-5">
+        
+
+        <!-- 3 張招牌 Pastel Bento 摘要卡 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
+            <div class="text-base font-extrabold text-[#111111]">鮮食</div>
+            <div id="mealSummaryKcal"
+              class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
+            <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
+          </div>
+
+          <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
+            <div class="text-base font-extrabold text-[#111111]">飼料</div>
+            <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
+            <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
+            <button type="button" onclick="jumpToRecommendedKibble()"
+              class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
+              <span>查看適合飼料 →</span>
+            </button>
+          </div>
+
+          <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
+            <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
+            <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
+            <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed mt-auto"></div>
+          </div>
+        </div>
+
+        <!-- 3. 各食材份量與重點（獨立白卡） -->
+        <section class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04]">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">食材份量＆重點</h3>
+            <div
+              class="flex items-center gap-3 text-[11px] font-bold text-[#7A7A86] bg-[#F4F4F9] px-3 py-1.5 rounded-full meal-legend-pill">
+              <span class="inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path
+                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+                </svg>
+                烹調
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                優點
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <path d="M12 9v4M12 17h.01" />
+                </svg>
+                缺點
+              </span>
+            </div>
+          </div>
+          <div id="mealItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start"></div>
+        </section>
+
         <!-- 整合型工具列＋營養完整度燈號（單一俐落白卡，不再雜亂堆疊） -->
         <section id="mealNutritionBar"
           class="bg-white rounded-[28px] p-4 sm:p-5 border border-black/[0.04] space-y-3.5">
@@ -2565,68 +2584,45 @@
             </div>
           </div>
         </section>
-
-        <!-- 3 張招牌 Pastel Bento 摘要卡 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">鮮食</div>
-            <div id="mealSummaryKcal"
-              class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
-            <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
-          </div>
-
-          <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">飼料</div>
-            <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
-            <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
-            <button type="button" onclick="jumpToRecommendedKibble()"
-              class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
-              <span>查看適合飼料 →</span>
-            </button>
-          </div>
-
-          <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
-            <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
-            <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed mt-auto"></div>
-          </div>
-        </div>
-
-        <!-- 3. 各食材份量與重點（獨立白卡） -->
-        <section class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04]">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">食材份量＆重點</h3>
-            <div
-              class="flex items-center gap-3 text-[11px] font-bold text-[#7A7A86] bg-[#F4F4F9] px-3 py-1.5 rounded-full meal-legend-pill">
-              <span class="inline-flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path
-                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
-                </svg>
-                烹調
-              </span>
-              <span class="inline-flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                優點
-              </span>
-              <span class="inline-flex items-center gap-1">
-                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
-                  <path d="M12 9v4M12 17h.01" />
-                </svg>
-                缺點
-              </span>
-            </div>
-          </div>
-          <div id="mealItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start"></div>
-        </section>
       </div>
+
+      <!-- AI 拍照辨識（飼料成分表／桌上食材） -->
+      <section id="aiPhotoSection" class="pastel-card bg-[#DEC4FF] rounded-[30px] p-5 sm:p-6 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">拍照辨識</h3>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-[#111111]">Gemini AI</span>
+            </div>
+            <p class="text-xs text-[#111111]/75 font-medium mt-0.5">拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量</p>
+          </div>
+          <label for="aiPhotoInput"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+              <circle cx="12" cy="13" r="4" />
+            </svg>
+            <span>上傳／拍照分析</span>
+            <input id="aiPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+        </div>
+        <div id="aiPhotoLoading" class="hidden text-xs font-bold text-[#7A7A86] py-2">正在請 Gemini 辨識圖片內容，請稍候…</div>
+        <div id="aiPhotoResultCard" class="hidden bg-white/95 rounded-[22px] p-4 space-y-2.5 shadow-[0_4px_14px_rgba(17,17,17,0.06)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="aiPhotoStatusBadge"
+                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">分析完成</span>
+              <span id="aiPhotoTitle" class="text-sm font-extrabold text-[#111111] truncate"></span>
+            </div>
+            <button id="aiPhotoApplyKcalBtn" type="button"
+              class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] hover:opacity-85 transition cursor-pointer">套用熱量到計算機</button>
+          </div>
+          <p id="aiPhotoSummary" class="text-[13px] font-normal text-[#555560] leading-relaxed"></p>
+          <ul id="aiPhotoHighlights" class="text-[13px] font-normal text-[#3F3F46] list-none space-y-1.5 leading-relaxed"></ul>
+          <ul id="aiPhotoWarnings" class="hidden text-[13px] font-normal text-[#FF4D4F] list-none space-y-1.5 leading-relaxed"></ul>
+        </div>
+      </section>
     </div>
 
     <!-- ==================== 分頁 ④：狗狗鮮食食材表 ==================== -->
