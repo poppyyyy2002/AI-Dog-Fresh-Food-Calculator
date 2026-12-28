@@ -1487,29 +1487,34 @@
     }
 
     body.dark #aiAdviceGrid {
-      background-color: #2C2C32 !important;
+      background-color: rgba(255, 255, 255, 0.94) !important;
     }
 
     body.dark #aiAdviceGrid .text-\[\#111111\] {
-      color: #F5F5F7 !important;
+      color: #111111 !important;
     }
 
     body.dark #aiAdviceGrid ul {
-      color: #D4D4DC !important;
+      color: #3F3F46 !important;
     }
 
     body.dark #aiAdviceGrid ul strong {
-      color: #FFFFFF !important;
+      color: #111111 !important;
     }
 
     body.dark #aiAdviceGrid .ai-advice-divider {
-      border-color: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(17, 17, 17, 0.08) !important;
+    }
+
+    body.dark #aiAdviceSection #aiAdviceBtn {
+      background-color: #111111 !important;
+      color: #FFFFFF !important;
     }
   </style>
 </head>
 
 <body>
-  <main class="max-w-[980px] mx-auto space-y-6">
+  <main class="max-w-[800px] mx-auto space-y-5">
 
     <!-- 精簡頂部列（所有分頁共用，點左側回到檔案編輯） -->
     <div
@@ -1921,19 +1926,19 @@
         </button>
       </div>
 
-      <!-- AI 專屬飲食建議卡（依狗狗檔案＋備註疾病客製） -->
-      <section id="aiAdviceSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-4">
+      <!-- 招牌薄荷綠 AI 專屬獸醫師 Bento 卡（呼應範例圖一底部綠色主卡） -->
+      <section id="aiAdviceSection" class="pastel-card bg-[#B8F2B6] rounded-[30px] p-6 sm:p-7 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">AI 專屬獸醫師</h2>
               <span id="aiAdviceModeBadge"
-                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">按照狗狗檔案建議</span>
+                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-[#111111]">按照狗狗檔案建議</span>
             </div>
-            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下按鈕，更了解狗狗吧！</p>
+            <p id="aiAdviceHeadline" class="text-xs font-medium text-[#111111]/75 mt-1">按下按鈕，更了解狗狗吧！</p>
           </div>
           <button id="aiAdviceBtn" type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0 shadow-[0_6px_16px_rgba(17,17,17,0.18)]">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z" />
@@ -1942,7 +1947,7 @@
           </button>
         </div>
 
-        <div id="aiAdviceGrid" class="hidden bg-[#F4F4F9] rounded-[24px] p-5 space-y-4">
+        <div id="aiAdviceGrid" class="hidden bg-white/95 rounded-[22px] p-5 space-y-4 shadow-[0_4px_14px_rgba(17,17,17,0.06)]">
           <div class="space-y-1.5">
             <div class="flex items-center gap-2 text-xs font-extrabold text-[#111111]">
               <svg class="w-4 h-4 text-[#16A34A] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -7232,15 +7237,15 @@
           const isSel = ds === selectedDate;
           const isToday = ds === todayStr;
           const cls = isSel
-            ? "is-selected bg-[#111111] text-white font-extrabold"
+            ? "is-selected bg-[#111111] text-white font-extrabold shadow-[0_4px_10px_rgba(17,17,17,0.22)]"
             : hasRec
               ? "has-record bg-[#B8E0FF] text-[#111111] font-extrabold"
               : hasLog
                 ? "bg-[#FFF0A6] text-[#111111] font-extrabold"
-                : "text-[#555560] hover:bg-black/5 font-bold";
-          const ring = isToday && !isSel ? "ring-1 ring-[#111111]/40" : "";
+                : "bg-white/75 text-[#555560] hover:bg-white font-bold";
+          const ring = isToday && !isSel ? "ring-2 ring-[#111111]/35" : "";
           const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg${hasLog ? "（含紀錄）" : ""}"` : (hasLog ? ` title="${ds}：已記錄吃飯狀況"` : "");
-          cells.push(`<button type="button" data-cal-date="${ds}"${tip} class="weight-cal-day h-7 w-full rounded-full text-[11px] tabular-nums transition cursor-pointer ${cls} ${ring}">${d}</button>`);
+          cells.push(`<button type="button" data-cal-date="${ds}"${tip} class="weight-cal-day h-9 w-full rounded-[12px] text-[11px] tabular-nums transition cursor-pointer ${cls} ${ring}">${d}</button>`);
         }
         gridEl.innerHTML = cells.join("");
         gridEl.querySelectorAll("[data-cal-date]").forEach((btn) => {
