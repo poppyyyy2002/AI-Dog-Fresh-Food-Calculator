@@ -1035,6 +1035,7 @@
       text-decoration: line-through;
       opacity: 0.72;
     }
+
     .pill-match-danger,
     body.dark #foodGuidePanels tbody td:nth-child(2) span.pill-match-danger {
       background-color: #EF4444 !important;
@@ -1088,6 +1089,7 @@
       background-color: #2C2C32 !important;
       color: #F5F5F7 !important;
     }
+
     body.dark .nutrient-light-pill.nutrient-missing {
       background-color: #242429 !important;
       border-color: rgba(255, 255, 255, 0.45) !important;
@@ -1548,7 +1550,8 @@
               <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
               <span>基礎代謝 RER</span>
             </div>
-            <div id="homeRerValue" class="text-2xl sm:text-3xl font-extrabold text-[#111111] tabular-nums leading-none">—</div>
+            <div id="homeRerValue" class="text-2xl sm:text-3xl font-extrabold text-[#111111] tabular-nums leading-none">
+              —</div>
           </div>
           <div class="flex items-end gap-1.5 h-16 shrink-0" aria-hidden="true">
             <span class="w-2.5 rounded-full bg-[#DE8654]/60 h-6"></span>
@@ -1567,7 +1570,8 @@
               <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
               <span>每日需求 DER</span>
             </div>
-            <div id="homeDerValue" class="text-2xl sm:text-3xl font-extrabold text-[#111111] tabular-nums leading-none">—</div>
+            <div id="homeDerValue" class="text-2xl sm:text-3xl font-extrabold text-[#111111] tabular-nums leading-none">
+              —</div>
           </div>
           <div class="flex items-end gap-1.5 h-16 shrink-0" aria-hidden="true">
             <span class="w-2.5 rounded-full bg-[#9D7AD6]/50 h-5"></span>
@@ -1659,10 +1663,21 @@
         <div id="allergenCustomList" class="hidden flex flex-wrap gap-1.5 pt-0.5"></div>
       </section>
 
-      <!-- 體重追蹤小紀錄（左：小月曆｜右：輸入與折線圖） -->
-      <section id="weightTrackerSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04]">
+      <!-- 日常紀錄（上方標題對齊過敏清單｜左：小月曆｜右：體重與吃飯狀況） -->
+      <section id="weightTrackerSection" class="bg-white rounded-[32px] p-5 sm:p-7 border border-black/[0.04] space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">日常紀錄</h2>
+              <span id="weightDeltaBadge"
+                class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF] text-[#111111]">—</span>
+            </div>
+            <p class="text-xs text-[#6E6E7A] mt-0.5">在月曆選日期，快速記錄狗狗的日常</p>
+          </div>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
-          <!-- 左側：互動小月曆 -->
+          <!-- 左側：互動小月曆（位於標題下方） -->
           <div id="weightMiniCalWrap" class="md:col-span-5 lg:col-span-4 bg-[#F4F4F9] rounded-[24px] p-4 space-y-3">
             <div class="flex items-center justify-between gap-2">
               <button id="weightCalPrevBtn" type="button" aria-label="上個月"
@@ -1683,18 +1698,8 @@
             </div>
           </div>
 
-          <!-- 右側：標題、輸入框、折線圖與紀錄 -->
+          <!-- 右側：體重輸入框、折線圖與吃飯狀況 -->
           <div class="md:col-span-7 lg:col-span-8 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="flex items-center gap-2">
-                  <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">日常紀錄</h2>
-                  <span id="weightDeltaBadge"
-                    class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF] text-[#111111]">—</span>
-                </div>
-                <p class="text-xs text-[#6E6E7A] mt-0.5">在月曆選日期，快速記錄狗狗的日常</p>
-              </div>
-            </div>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="weightLogDate" type="date"
                 class="wellny-input h-[42px] px-3.5 text-xs sm:text-sm font-medium sm:w-44" />
@@ -2060,7 +2065,8 @@
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">拍照辨識</h3>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]">Gemini AI</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]">Gemini
+                AI</span>
             </div>
             <p class="text-xs text-[#6E6E7A] mt-0.5">拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量</p>
           </div>
@@ -2121,13 +2127,17 @@
               <span class="text-sm font-extrabold text-[#111111]">今天備餐幾天份？</span>
               <div id="mealPrepToggleWrap" class="inline-flex items-center bg-[#F4F4F9] rounded-full p-1 gap-0.5">
                 <button type="button" data-prep="1"
-                  class="meal-prep-btn meal-prep-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1 天</button>
+                  class="meal-prep-btn meal-prep-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1
+                  天</button>
                 <button type="button" data-prep="3"
-                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3 天</button>
+                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3
+                  天</button>
                 <button type="button" data-prep="5"
-                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">5 天</button>
+                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">5
+                  天</button>
                 <button type="button" data-prep="7"
-                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">7 天</button>
+                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">7
+                  天</button>
               </div>
             </div>
 
@@ -2194,13 +2204,21 @@
             </div>
             <div class="flex items-center gap-2.5 text-[10px] font-bold text-[#8E8E9B] pr-1">
               <span class="inline-flex items-center gap-1">
-                <svg class="w-3 h-3 text-[#F472B6] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.7-4.35-9.33-8.06C.9 10.42 1.56 6.72 4.6 5.1c2.04-1.08 4.44-.56 5.87 1.12L12 7.9l1.53-1.68c1.43-1.68 3.83-2.2 5.87-1.12 3.04 1.62 3.7 5.32 1.93 7.84C18.7 16.65 12 21 12 21z"/></svg>
+                <svg class="w-3 h-3 text-[#F472B6] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 21s-6.7-4.35-9.33-8.06C.9 10.42 1.56 6.72 4.6 5.1c2.04-1.08 4.44-.56 5.87 1.12L12 7.9l1.53-1.68c1.43-1.68 3.83-2.2 5.87-1.12 3.04 1.62 3.7 5.32 1.93 7.84C18.7 16.65 12 21 12 21z" />
+                </svg>
                 有涵蓋</span>
               <span class="inline-flex items-center gap-1">
-                <svg class="w-3 h-3 text-[#FACC15] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.06 6.6.82-4.85 4.55 1.24 6.57L12 17.25 6.11 20.5l1.24-6.57L2.5 9.38l6.6-.82L12 2.5z"/></svg>
+                <svg class="w-3 h-3 text-[#FACC15] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 2.5l2.9 6.06 6.6.82-4.85 4.55 1.24 6.57L12 17.25 6.11 20.5l1.24-6.57L2.5 9.38l6.6-.82L12 2.5z" />
+                </svg>
                 飼料補</span>
               <span class="inline-flex items-center gap-1">
-                <span class="w-3 h-3 rounded-full bg-[#ECECF2] border border-dashed border-[#111111]/65 inline-block shrink-0" aria-hidden="true"></span>
+                <span
+                  class="w-3 h-3 rounded-full bg-[#ECECF2] border border-dashed border-[#111111]/65 inline-block shrink-0"
+                  aria-hidden="true"></span>
                 缺</span>
             </div>
           </div>
@@ -7020,7 +7038,7 @@
       renderOnboardingBanner();
 
       // ===== 每日健康日記 =====
-      const HEALTH_TAGS = ["便便正常", "偏軟便", "便便偏硬", "咳嗽／喘", "抓癢紅腫", "精神活力佳", "食慾普通", "喝水充足"];
+      const HEALTH_TAGS = ["吃光光", "剛剛好", "吃不完", "太油了", "不喜歡", "便便正常", "便便異常", "拉肚子"];
       let currentDiaryTags = [];
       function renderHealthDiaryForDate(dateStr) {
         const ds = dateStr || (weightLogDateEl && weightLogDateEl.value) || new Date().toISOString().slice(0, 10);
