@@ -1584,9 +1584,9 @@
             <div class="flex items-center gap-2">
               <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">AI 專屬獸醫師</h2>
               <span id="aiAdviceModeBadge"
-                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">依檔案與備註分析</span>
+                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">按照狗狗檔案填寫的內容建議</span>
             </div>
-            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下右側按鈕，依據狗狗檔案填寫的內容給出建議</p>
+            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下按鈕，更了解狗狗吧！</p>
           </div>
           <button id="aiAdviceBtn" type="button"
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
@@ -1594,7 +1594,7 @@
               stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z" />
             </svg>
-            <span id="aiAdviceBtnLabel">產生飲食建議</span>
+            <span id="aiAdviceBtnLabel">Let Us Help!</span>
           </button>
         </div>
 
@@ -2056,9 +2056,8 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">AI 拍照辨識</h3>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]">Gemini
-                視覺</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">拍照辨識</h3>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]">Gemini AI</span>
             </div>
             <p class="text-xs text-[#6E6E7A] mt-0.5">拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量</p>
           </div>
@@ -2116,7 +2115,7 @@
           class="bg-white rounded-[28px] p-4 sm:p-5 border border-black/[0.04] space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-[#7A7A86] pl-1">備餐份數</span>
+              <span class="text-xs font-bold text-[#7A7A86] pl-1">份數</span>
               <div id="mealPrepToggleWrap" class="inline-flex items-center bg-[#F4F4F9] rounded-full p-1 gap-0.5">
                 <button type="button" data-prep="1"
                   class="meal-prep-btn meal-prep-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1
@@ -2186,7 +2185,7 @@
           <!-- 精簡營養完整度燈號（以細線區隔，清爽好讀） -->
           <div class="pt-3 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold text-[#7A7A86] pl-1">營養完整度</span>
+              <span class="text-xs font-bold text-[#7A7A86] pl-1">營養</span>
               <span id="nutritionScoreBadge"
                 class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F4F4F9] text-[#111111] tabular-nums">—</span>
               <div id="nutritionLightsGrid" class="flex flex-wrap items-center gap-1.5"></div>
@@ -2206,8 +2205,8 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
-              <span>鮮食總覽</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a1 1 0 0 1 1 1 9 9 0 0 1-18 0 1 1 0 0 1 1-1z"/><path d="M7 21h10"/><path d="M9 7c0-1.2.8-2 .8-3"/><path d="M14.2 7c0-1.2.8-2 .8-3"/></svg>
+              <span>鮮食</span>
             </div>
             <div id="mealSummaryKcal"
               class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
@@ -2216,8 +2215,8 @@
 
           <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
-              <span>飼料搭配</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12l2 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8l2-6z"/><path d="M4 8h16"/><circle cx="12" cy="14" r="2"/></svg>
+              <span>飼料</span>
             </div>
             <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
             <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
@@ -2229,7 +2228,7 @@
 
           <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
             <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
               <span>缺乏的營養</span>
             </div>
             <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
@@ -5789,9 +5788,10 @@
               <div class="text-[11px] text-[#111111]/80 tabular-nums leading-snug">鮮食 ${freshKcalText}<br>飼料 ${kibbleGText}</div>
             </div>`;
         }).join("");
-        transNote.textContent = snap.hasWeight
-          ? "小提醒：每天觀察便便形狀！若出現軟便或拉肚子，先退回前一階段多吃 2 天再往上加。"
-          : "提示：到上方填寫狗狗體重後，每一階段就會自動換算精準的鮮食熱量與飼料克數！";
+        const bulbIcon = `<svg class="w-3.5 h-3.5 shrink-0 inline-block -mt-0.5 mr-1 text-[#111111]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/></svg>`;
+        transNote.innerHTML = snap.hasWeight
+          ? `${bulbIcon}每天觀察便便形狀！若出現軟便或拉肚子，先退回前一階段多吃 2 天再往上加。`
+          : `${bulbIcon}到上方填寫狗狗體重後，每一階段就會自動換算精準的鮮食熱量與飼料克數！`;
       }
 
       renderSavedRecipes();
@@ -7351,7 +7351,7 @@
         ["#petAddToggleBtn span", "＋ 新增狗狗", "＋ Add Dog"],
         // Home sections
         ["#aiAdviceSection h2", "AI 專屬獸醫師", "AI Vet Advisor"],
-        ["#aiAdviceBtnLabel", "產生飲食建議", "Generate Advice"],
+        ["#aiAdviceBtnLabel", "Let Us Help!", "Let Us Help!"],
         ["#aiAdviceGrid > div:nth-child(1) span", "優先推薦", "Recommended"],
         ["#aiAdviceGrid > div:nth-child(2) span", "建議避開", "Avoid"],
         ["#aiAdviceGrid > div:nth-child(3) span", "餵食小叮嚀", "Feeding Tips"],
@@ -7369,7 +7369,7 @@
         ["#mealPlannerSection h2", "手邊食材配餐", "Meal Planner"],
         ["#mealClearAllBtn", "清空", "Clear"],
         ["#mealAddBtn", "加入配餐", "Add"],
-        ["#aiPhotoSection h3", "AI 拍照辨識", "AI Photo Scan"],
+        ["#aiPhotoSection h3", "拍照辨識", "Photo Scan"],
         ["label[for='aiPhotoInput'] span", "上傳／拍照分析", "Upload / Scan"],
         ["#mealSaveRecipeBtn span", "收藏配方", "Save"],
         ["#mealCopyBtnLabel", "複製採買單", "Copy List"],
@@ -7397,10 +7397,10 @@
       ];
       const TEXT_NODE_REPLACE = [
         ["每天分幾餐餵？", "Meals per day?"],
-        ["備餐份數", "Meal Prep"],
-        ["營養完整度", "Nutrition"],
-        ["鮮食總覽", "Fresh Summary"],
-        ["飼料搭配", "Kibble Pairing"],
+        ["份數", "Meal Prep"],
+        ["營養", "Nutrition"],
+        ["鮮食", "Fresh Summary"],
+        ["飼料", "Kibble Pairing"],
         ["缺乏的營養", "Nutrient Gaps"],
         ["食材份量＆重點", "Portions & Tips"],
         ["查看適合飼料 →", "View matching kibble →"],
@@ -7410,7 +7410,7 @@
         ["鮮食建議", "Fresh Target"],
         ["搭配飼料建議", "Kibble Target"],
         ["飼料和鮮食比例", "Kibble / Fresh Ratio"],
-        ["依檔案與備註分析", "Profile-based Analysis"],
+        ["按照狗狗檔案填寫的內容建議", "Profile-based Analysis"],
       ];
 
       function applyLanguage(lang) {
