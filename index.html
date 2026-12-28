@@ -2261,7 +2261,7 @@
               </span>
             </div>
           </div>
-          <div id="mealItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          <div id="mealItemsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-start"></div>
         </section>
       </div>
     </div>
@@ -5788,6 +5788,7 @@
 
       renderSavedRecipes();
 
+      const expandedMealCards = new Set();
       function renderMealPlanner() {
         const snap = computeEnergySnapshot();
         renderTransitionPlan(snap);
@@ -5999,6 +6000,7 @@
               ? `<span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFE4E6] text-[#BE123C]" title="符合狗狗忌口關鍵字：${allergyHit}">忌口：${allergyHit}</span>`
               : "";
             const cardBorder = allergyHit ? "border-2 border-dashed border-[#E11D48]" : "";
+            const isOpen = expandedMealCards.has(info.name);
             return `
               <div class="meal-item-card bg-[#F4F4F9] ${cardBorder} rounded-[22px] p-4 flex flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
@@ -6007,18 +6009,35 @@
                     ${srcBadge}
                     ${allergyBadge}
                   </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
+                  <div class="flex items-center gap-1 shrink-0">
                     <span class="meal-meta-pill text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#111111] tabular-nums">${portion}</span>
+                    <button type="button" data-toggle-detail="${info.name}" aria-expanded="${isOpen}" aria-label="展開烹煮重點" title="展開／收合烹煮重點" class="w-6 h-6 rounded-full flex items-center justify-center text-[#7A7A86] hover:bg-black/10 hover:text-[#111111] transition cursor-pointer">
+                      <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
                     <button type="button" data-remove-card="${info.name}" aria-label="移除 ${info.name}" class="w-6 h-6 rounded-full flex items-center justify-center text-[#7A7A86] hover:bg-black/10 hover:text-[#111111] transition cursor-pointer">×</button>
                   </div>
                 </div>
-                <div class="meal-card-divider border-t border-black/[0.06] pt-2.5 text-xs text-[#555560] space-y-1.5 leading-snug">
+                <div class="meal-card-divider ${isOpen ? "" : "hidden"} border-t border-black/[0.06] pt-2.5 text-xs text-[#555560] space-y-1.5 leading-snug">
                   <div class="flex items-start gap-2" title="烹調">${ICON_COOK}<span>${shortText(info.cook)}</span></div>
                   <div class="flex items-start gap-2" title="優點">${ICON_PRO}<span>${shortText(info.pros)}</span></div>
                   <div class="flex items-start gap-2" title="缺點">${ICON_CON}<span>${shortText(info.cons)}</span></div>
                 </div>
               </div>`;
           }).join("");
+          mealItemsList.querySelectorAll("button[data-toggle-detail]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const name = btn.dataset.toggleDetail;
+              const openNow = expandedMealCards.has(name);
+              if (openNow) expandedMealCards.delete(name);
+              else expandedMealCards.add(name);
+              const card = btn.closest(".meal-item-card");
+              const panel = card && card.querySelector(".meal-card-divider");
+              const svg = btn.querySelector("svg");
+              if (panel) panel.classList.toggle("hidden", openNow);
+              if (svg) svg.classList.toggle("rotate-180", !openNow);
+              btn.setAttribute("aria-expanded", String(!openNow));
+            });
+          });
           mealItemsList.querySelectorAll("button[data-remove-card]").forEach((btn) => {
             btn.addEventListener("click", () => removeMealItem(btn.dataset.removeCard));
           });
