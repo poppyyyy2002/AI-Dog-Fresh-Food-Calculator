@@ -1199,7 +1199,7 @@
     }
 
     body.dark #nutritionLightsGrid .nutrient-capsule.nutrient-ok {
-      background-color: #B8F2B6 !important;
+      background-color: #FFC2DC !important;
       border-color: transparent !important;
     }
 
@@ -2509,12 +2509,11 @@
             <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
           </div>
 
-          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
+          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-3 min-h-[156px]">
             <div class="text-base font-extrabold text-[#111111]">飼料</div>
-            <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
-            <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-none"></ul>
+            <div id="mealPairingTitle" class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight leading-snug"></div>
             <button type="button" onclick="jumpToRecommendedKibble()"
-              class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
+              class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
               <span>查看適合飼料 →</span>
             </button>
           </div>
@@ -2522,7 +2521,6 @@
           <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-3 min-h-[156px]">
             <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
             <div id="mealGapPills" class="flex flex-wrap gap-1.5"></div>
-            <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed"></div>
           </div>
         </div>
 
@@ -2629,7 +2627,7 @@
                   class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F4F4F9] text-[#111111] tabular-nums">—</span>
               </div>
               <div class="flex items-center gap-3 text-xs font-medium text-[#7A7A86]">
-                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#B8F2B6] inline-block"></span>有涵蓋</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FFC2DC] inline-block"></span>有涵蓋</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FFF0A6] inline-block"></span>飼料補</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E5E7EB] border border-dashed border-[#111111]/40 inline-block"></span>缺</span>
               </div>
@@ -6228,9 +6226,7 @@
         const notesStr = (profile.notes || "").trim();
         const tips = [];
         if (mealPairingTitle) {
-          mealPairingTitle.innerHTML = snap.hasWeight
-            ? `<div>鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%</div><div class="text-xs font-semibold text-[#111111]/70 mt-0.5 tabular-nums">飼料 ${Math.round(snap.kibbleGrams * prepDays)} g${dayTag ? "・" + prepDays + " 天份" : ""}</div>`
-            : `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%`;
+          mealPairingTitle.textContent = `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%`;
         }
         if (snap.freshPct === 0) {
           tips.push("可調成 10～20% 當加菜，並同步減飼料");
@@ -6282,7 +6278,7 @@
           scoreBadge.textContent = `${okCount} / 6 項完整`;
           lightsGrid.innerHTML = checks.map((c) => {
             if (c.ok) {
-              return `<div title="${c.label}：已涵蓋" class="nutrient-capsule nutrient-ok flex flex-col items-center justify-center gap-1.5 bg-[#B8F2B6] rounded-[20px] py-3.5 px-2 transition">
+              return `<div title="${c.label}：已涵蓋" class="nutrient-capsule nutrient-ok flex flex-col items-center justify-center gap-1.5 bg-[#FFC2DC] rounded-[20px] py-3.5 px-2 transition">
                 <span class="nutrient-icon w-7 h-7 rounded-full bg-white/90 flex items-center justify-center text-[#111111]">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
@@ -6317,16 +6313,11 @@
         if (!hasIodine) gaps.push({ name: "碘", fix: "微量海帶" });
         if (!hasOrgan) gaps.push({ name: "內臟", fix: "5% 雞肝" });
 
-        if (mealGapPills && mealGapAdvice) {
+        if (mealGapPills) {
           if (gaps.length === 0) {
             mealGapPills.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-[11px] font-bold">已涵蓋關鍵營養 ✓</span>`;
-            mealGapAdvice.textContent = "長期全鮮食仍建議輪替或搭預混粉。";
           } else {
             mealGapPills.innerHTML = gaps.map((g) => `<span class="px-2.5 py-1 rounded-full bg-white/90 text-[#111111] text-[11px] font-bold">${g.name}</span>`).join("");
-            const fixSummary = gaps.slice(0, 3).map((g) => `${g.name}→${g.fix}`).join(" · ");
-            mealGapAdvice.textContent = snap.freshPct <= 40
-              ? `飼料多半可補；若調高鮮食可加：${fixSummary}`
-              : `優先補：${fixSummary}`;
           }
         }
 
