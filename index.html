@@ -2112,9 +2112,9 @@
             <button id="aiPhotoApplyKcalBtn" type="button"
               class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] hover:opacity-85 transition cursor-pointer">套用熱量到計算機</button>
           </div>
-          <p id="aiPhotoSummary" class="text-xs text-[#555560] leading-relaxed"></p>
-          <ul id="aiPhotoHighlights" class="text-xs text-[#3F3F46] list-disc pl-5 space-y-1"></ul>
-          <ul id="aiPhotoWarnings" class="hidden text-xs text-[#BE123C] list-disc pl-5 space-y-1"></ul>
+          <p id="aiPhotoSummary" class="text-[13px] font-normal text-[#555560] leading-relaxed"></p>
+          <ul id="aiPhotoHighlights" class="text-[13px] font-normal text-[#3F3F46] list-none space-y-1.5 leading-relaxed"></ul>
+          <ul id="aiPhotoWarnings" class="hidden text-[13px] font-normal text-[#FF4D4F] list-none space-y-1.5 leading-relaxed"></ul>
         </div>
       </section>
 
@@ -7227,24 +7227,27 @@
 
                 const badge = document.getElementById("aiPhotoStatusBadge");
                 const statusMap = {
-                  safe: ["可安心", "bg-[#B8F2B6] text-[#111111]"],
-                  caution: ["少量留意", "bg-[#FFF0A6] text-[#111111]"],
-                  avoid: ["建議避開", "bg-[#FFBE98] text-[#111111]"],
-                  toxic: ["危險禁用", "bg-[#111111] text-white"],
+                  safe: ["GOOD", "bg-[#FFC2DC] text-[#111111]"],
+                  caution: ["OK", "bg-[#FFF0A6] text-[#111111]"],
+                  avoid: ["BAD", "bg-[#B8E0FF] text-[#111111]"],
+                  toxic: ["BAD", "bg-[#B8E0FF] text-[#111111]"],
                 };
                 const st = statusMap[data.status] || statusMap.caution;
-                if (badge) { badge.textContent = st[0]; badge.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full ${st[1]}`; }
+                if (badge) { badge.textContent = st[0]; badge.className = `text-[11px] font-extrabold px-3 py-0.5 rounded-full ${st[1]}`; }
+                const stripPlain = (s) => String(s || "").replace(/\*\*/g, "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                const cleanTitle = String(data.title || "辨識結果").replace(/鮮食拼盤/g, "鮮食碗");
                 const tEl = document.getElementById("aiPhotoTitle");
-                if (tEl) tEl.textContent = data.title || "辨識結果";
+                if (tEl) tEl.textContent = cleanTitle;
                 const sEl = document.getElementById("aiPhotoSummary");
-                if (sEl) sEl.innerHTML = formatAdviceLine(data.summary || "");
+                if (sEl) sEl.innerHTML = stripPlain(data.summary || "");
                 const hEl = document.getElementById("aiPhotoHighlights");
-                if (hEl) hEl.innerHTML = (data.highlights || []).map((x) => `<li>${formatAdviceLine(x)}</li>`).join("");
+                if (hEl) hEl.innerHTML = (data.highlights || []).map((x) => `<li>${stripPlain(x)}</li>`).join("");
                 const wEl = document.getElementById("aiPhotoWarnings");
                 if (wEl) {
                   const warns = Array.isArray(data.warnings) ? data.warnings.filter(Boolean) : [];
                   wEl.classList.toggle("hidden", warns.length === 0);
-                  wEl.innerHTML = warns.map((x) => `<li>${formatAdviceLine(x)}</li>`).join("");
+                  const warnIcon = `<svg class="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#FF4D4F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+                  wEl.innerHTML = warns.map((x) => `<li class="flex items-start gap-1.5 text-[#FF4D4F] font-normal">${warnIcon}<span>${stripPlain(x)}</span></li>`).join("");
                 }
                 lastPhotoKcal = Number(data.kcalPer100g) > 100 ? Math.round(Number(data.kcalPer100g)) : null;
                 if (aiPhotoApplyBtn) {
