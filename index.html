@@ -5845,7 +5845,7 @@
 
       if (mealQuickPicksEl) {
         mealQuickPicksEl.innerHTML = QUICK_PICKS.map(
-          (item) => `<button type="button" data-quick="${item.name}" class="meal-quick-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${item.dot};"></span><span>${item.name}</span></button>`
+          (item) => `<button type="button" data-quick="${item.name}" class="meal-quick-btn inline-flex items-center px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer"><span>${item.name}</span></button>`
         ).join("");
         mealQuickPicksEl.querySelectorAll("button").forEach((btn) => {
           btn.addEventListener("click", () => addMealItem(btn.dataset.quick));
@@ -6363,27 +6363,14 @@
               : "";
             const cardBorder = allergyHit ? "border-2 border-dashed border-[#E11D48]" : "";
             const isOpen = expandedMealCards.has(info.name);
-            const dotColorMap = {
-              protein: "#FFBE98",
-              organ: "#DEC4FF",
-              veg: "#B8F2B6",
-              carb: "#FFF0A6",
-              oil: "#B8E0FF",
-              treat: "#FFC2DC",
-              supp: "#D1D5DB",
-            };
-            const dotHex = dotColorMap[info.role] || "#FFBE98";
             return `
               <div class="meal-item-card py-3.5 first:pt-3 last:pb-1 transition ${allergyHit ? "bg-[#FFF5F6] rounded-[16px] px-3 my-1 border border-dashed border-[#E11D48]" : ""}">
                 <div class="flex items-center justify-between gap-3">
-                  <div class="flex items-center gap-3 min-w-0">
-                    <span class="shrink-0 w-2.5 h-2.5 rounded-full" style="background-color:${dotHex}" title="${roleMeta.label}"></span>
-                    <div class="flex items-baseline gap-2 min-w-0 flex-wrap">
-                      <span class="meal-item-title text-[15px] font-bold text-[#111111] truncate">${info.name}</span>
-                      <span class="text-[11px] font-semibold text-[#8E8E9B] shrink-0">${roleMeta.label}</span>
-                      ${srcBadge}
-                      ${allergyBadge}
-                    </div>
+                  <div class="flex items-baseline gap-2 min-w-0 flex-wrap">
+                    <span class="meal-item-title text-[15px] font-bold text-[#111111] truncate">${info.name}</span>
+                    <span class="text-[11px] font-semibold text-[#8E8E9B] shrink-0">${roleMeta.label}</span>
+                    ${srcBadge}
+                    ${allergyBadge}
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <span class="text-[14px] font-extrabold text-[#111111] meal-item-title tabular-nums">${portion}</span>
@@ -6393,7 +6380,7 @@
                     <button type="button" data-remove-card="${info.name}" aria-label="移除 ${info.name}" class="w-6 h-6 rounded-full flex items-center justify-center text-[#B0B0BC] hover:bg-black/[0.06] hover:text-[#111111] transition cursor-pointer text-base leading-none">×</button>
                   </div>
                 </div>
-                <div class="meal-card-divider ${isOpen ? "" : "hidden"} pl-[22px] pt-2.5 text-xs text-[#555560] space-y-1.5 leading-relaxed">
+                <div class="meal-card-divider ${isOpen ? "" : "hidden"} pt-2.5 text-xs text-[#555560] space-y-1.5 leading-relaxed">
                   <div class="flex items-start gap-2" title="烹調">${ICON_COOK}<span>${shortText(info.cook)}</span></div>
                   <div class="flex items-start gap-2" title="優點">${ICON_PRO}<span>${shortText(info.pros)}</span></div>
                   <div class="flex items-start gap-2" title="缺點">${ICON_CON}<span>${shortText(info.cons)}</span></div>
