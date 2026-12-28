@@ -1,3 +1,5 @@
+![AI Dog Fresh Food Calculator Cover](./cover.png)
+
 # AI Dog Fresh Food Calculator
 
 結合 **RER / DER 科學熱量計算、317 種食材資料庫、191 筆飼料指南、每日健康日記** 與 **Google Gemini AI（含 Google 聯網查證與視覺辨識）** 的全端寵物營養 Web App。
@@ -23,16 +25,17 @@ flowchart LR
 
 ## 專案結構
 
-```text
-├── index.html          # 主應用程式（5 大分頁 Wellny Pastel Bento UI + 深淺色模式）
-├── meal-data.js        # 劇毒／避開清單、模糊搜尋引導與類別預設資料
-├── food-advice.js      # 317 種單一食材獨立資料庫（熱量／烹調／優缺點）
-├── i18n-en.js          # 繁中 ↔ English 雙語翻譯模組
-├── worker.js           # Cloudflare Worker 代理後端（3 種 AI action）
-├── dog-mascot-head.png # 封面去背互動狗狗插畫
-├── archive/            # 早期開發版本封存
-└── README.md           # 專案說明文件
-```
+| 檔案／資料夾 | 說明 |
+| :--- | :--- |
+| `index.html` | 主應用程式（5 大分頁 Wellny Pastel Bento UI + 深淺色模式） |
+| `meal-data.js` | 劇毒／避開清單、模糊搜尋引導與類別預設資料 |
+| `food-advice.js` | 317 種單一食材獨立資料庫（熱量／烹調／優缺點） |
+| `i18n-en.js` | 繁中 ↔ English 雙語翻譯模組 |
+| `worker.js` | Cloudflare Worker 代理後端（3 種 AI action） |
+| `dog-mascot-head.png` | 封面去背互動狗狗插畫 |
+| `cover.png` | README 專屬封面圖 |
+| `archive/` | 早期開發版本封存 |
+| `README.md` | 專案說明文件 |
 
 ### `worker.js` 支援的 3 種 AI Action
 | Action | 功能 | 備註 |
