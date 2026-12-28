@@ -2118,18 +2118,17 @@
         <section id="mealNutritionBar"
           class="bg-white rounded-[28px] p-4 sm:p-5 border border-black/[0.04] space-y-3.5">
           <div class="flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold text-[#7A7A86] pl-1">份數</span>
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-sm font-extrabold text-[#111111]">今天備餐幾天份？</span>
               <div id="mealPrepToggleWrap" class="inline-flex items-center bg-[#F4F4F9] rounded-full p-1 gap-0.5">
                 <button type="button" data-prep="1"
-                  class="meal-prep-btn meal-prep-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1
-                  天</button>
+                  class="meal-prep-btn meal-prep-active px-3.5 py-1 rounded-full text-xs font-bold bg-[#111111] text-white transition cursor-pointer">1 天</button>
                 <button type="button" data-prep="3"
-                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3
-                  天</button>
+                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">3 天</button>
+                <button type="button" data-prep="5"
+                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">5 天</button>
                 <button type="button" data-prep="7"
-                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">7
-                  天</button>
+                  class="meal-prep-btn px-3.5 py-1 rounded-full text-xs font-bold text-[#555560] transition cursor-pointer">7 天</button>
               </div>
             </div>
 
@@ -2188,8 +2187,8 @@
 
           <!-- 精簡營養完整度燈號（以細線區隔，清爽好讀） -->
           <div class="pt-3 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2.5">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-xs font-bold text-[#7A7A86] pl-1">營養</span>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-sm font-extrabold text-[#111111]">今天的營養夠嗎？</span>
               <span id="nutritionScoreBadge"
                 class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#F4F4F9] text-[#111111] tabular-nums">—</span>
               <div id="nutritionLightsGrid" class="flex flex-wrap items-center gap-1.5"></div>
@@ -2211,20 +2210,14 @@
         <!-- 3 張招牌 Pastel Bento 摘要卡 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16a1 1 0 0 1 1 1 9 9 0 0 1-18 0 1 1 0 0 1 1-1z"/><path d="M7 21h10"/><path d="M9 7c0-1.2.8-2 .8-3"/><path d="M14.2 7c0-1.2.8-2 .8-3"/></svg>
-              <span>鮮食</span>
-            </div>
+            <div class="text-base font-extrabold text-[#111111]">鮮食</div>
             <div id="mealSummaryKcal"
               class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
             <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
           </div>
 
           <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12l2 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8l2-6z"/><path d="M4 8h16"/><circle cx="12" cy="14" r="2"/></svg>
-              <span>飼料</span>
-            </div>
+            <div class="text-base font-extrabold text-[#111111]">飼料</div>
             <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
             <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
             <button type="button" onclick="jumpToRecommendedKibble()"
@@ -2234,10 +2227,7 @@
           </div>
 
           <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
-            <div class="flex items-center gap-1.5 text-xs font-bold text-[#111111]">
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
-              <span>缺乏的營養</span>
-            </div>
+            <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
             <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
             <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed mt-auto"></div>
           </div>
@@ -7407,8 +7397,8 @@
       ];
       const TEXT_NODE_REPLACE = [
         ["每天分幾餐餵？", "Meals per day?"],
-        ["份數", "Meal Prep"],
-        ["營養", "Nutrition"],
+        ["今天備餐幾天份？", "Meal Prep Days?"],
+        ["今天的營養夠嗎？", "Nutrition Check"],
         ["鮮食", "Fresh Summary"],
         ["飼料", "Kibble Pairing"],
         ["缺乏的營養", "Nutrient Gaps"],
