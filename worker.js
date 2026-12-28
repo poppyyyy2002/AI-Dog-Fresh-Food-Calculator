@@ -37,14 +37,18 @@ function extractJson(rawText) {
   return JSON.parse(match ? match[0] : cleaned);
 }
 
-async function callGemini(env, prompt, { useSearch = false, temperature = 0.25 } = {}) {
+async function callGemini(env, prompt, { useSearch = false, temperature = 0.25, imageBase64 = "", imageMime = "image/jpeg" } = {}) {
   const apiKey = String(env.GEMINI_API_KEY || "").trim();
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
     encodeURIComponent(apiKey);
 
+  const parts = [{ text: prompt }];
+  if (imageBase64) {
+    parts.push({ inline_data: { mime_type: imageMime || "image/jpeg", data: imageBase64 } });
+  }
   const payload = {
-    contents: [{ parts: [{ text: prompt }] }],
+    contents: [{ parts }],
     generationConfig: { temperature },
   };
 
@@ -241,6 +245,38 @@ export default {
 }`;
 
         const { parsed } = await callGemini(env, prompt, { useSearch: false, temperature: 0.3 });
+        return new Response(JSON.stringify({ action, ...parsed }), {
+          status: 200,
+          headers: cors,
+        });
+      }
+
+      // ===== 模式 4：AI 拍照辨識（飼料成分表／桌上食材） =====
+      if (action === "analyze_image") {
+        const imageBase64 = String(body.imageBase64 || "").replace(/^data:[^;]+;base64,/, "").trim();
+        const imageMime = String(body.imageMime || "image/jpeg").slice(0, 40);
+        if (!imageBase64) {
+          return new Response(JSON.stringify({ error: "請提供圖片內容" }), { status: 400, headers: cors });
+        }
+        const p = body.profile || {};
+        const allergens = Array.isArray(p.allergens) && p.allergens.length > 0 ? p.allergens.join("、") : "無";
+        const notes = String(p.notes || "無").slice(0, 120);
+
+        const prompt = `你是犬隻營養與成分把關助手。請分析這張圖片（可能是飼料背面成分表、營養標示或桌上食材）：
+- 狗狗過敏原／忌口：${allergens}
+- 狗狗健康備註：${notes}
+
+請用繁體中文、極度精簡（每點 22 字內，重點用 **粗體**），只回傳純 JSON：
+{
+  "kind": "label | food | other",
+  "title": "辨識出的物品或飼料名稱（15 字內）",
+  "status": "safe | caution | avoid | toxic",
+  "kcalPer100g": null,
+  "summary": "一句話重點結論（25 字內）",
+  "highlights": ["重點 1（如熱量、蛋白、優點）"],
+  "warnings": ["過敏原、高鈉、木糖醇、危險成分提醒（若無可放空陣列）"]
+}`;
+        const { parsed } = await callGemini(env, prompt, { useSearch: false, temperature: 0.2, imageBase64, imageMime });
         return new Response(JSON.stringify({ action, ...parsed }), {
           status: 200,
           headers: cors,

@@ -773,6 +773,26 @@
     body.dark #weightMiniCalWrap {
       background-color: #2C2C32 !important;
     }
+    body.dark #aiPhotoSection {
+      background-color: #1D1D21 !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    body.dark #aiPhotoResultCard {
+      background-color: #2C2C32 !important;
+      color: #E8E8EE !important;
+    }
+    body.dark #aiPhotoResultCard strong {
+      color: #FFFFFF !important;
+    }
+    body.dark .health-tag-btn:not(.is-active) {
+      background-color: #2C2C32 !important;
+      color: #E8E8EE !important;
+      border-color: rgba(255, 255, 255, 0.12) !important;
+    }
+    body.dark .health-tag-btn.is-active {
+      background-color: #FFF0A6 !important;
+      color: #111111 !important;
+    }
     body.dark #weightMiniCalTitle,
     body.dark .weight-cal-day:not(.is-selected):not(.has-record) {
       color: #E8E8EE !important;
@@ -1244,6 +1264,20 @@
               <svg id="weightChartSvg" viewBox="0 0 400 120" class="w-full h-32 overflow-visible" aria-label="體重變化折線圖"></svg>
             </div>
             <div id="weightHistoryList" class="flex flex-wrap gap-2"></div>
+
+            <!-- 每日健康日記（與左側小月曆連動） -->
+            <div class="pt-3 border-t border-black/[0.06] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-[#111111]">每日健康日記 <span id="healthDiaryDateLabel" class="font-bold text-[#7A7A86] tabular-nums"></span></span>
+                <span id="healthDiarySavedTip" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">已儲存 ✓</span>
+              </div>
+              <div id="healthTagChips" class="flex flex-wrap gap-1.5"></div>
+              <div class="flex gap-2">
+                <input id="healthDiaryNote" type="text" maxlength="60" placeholder="簡短記錄（如：換季抓癢、晚上咳嗽 2 聲）"
+                  class="wellny-input flex-1 h-[38px] px-3.5 text-xs font-medium" />
+                <button id="healthDiarySaveBtn" type="button" class="shrink-0 h-[38px] px-4 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer">存日記</button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1510,6 +1544,37 @@
         </div>
       </section>
 
+      <!-- AI 拍照辨識（飼料成分表／桌上食材） -->
+      <section id="aiPhotoSection" class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.04] space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">AI 拍照辨識</h3>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#DEC4FF] text-[#111111]">Gemini 視覺</span>
+            </div>
+            <p class="text-xs text-[#6E6E7A] mt-0.5">拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量</p>
+          </div>
+          <label for="aiPhotoInput" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>上傳／拍照分析</span>
+            <input id="aiPhotoInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+        </div>
+        <div id="aiPhotoLoading" class="hidden text-xs font-bold text-[#7A7A86] py-2">正在請 Gemini 辨識圖片內容，請稍候…</div>
+        <div id="aiPhotoResultCard" class="hidden bg-[#F4F4F9] rounded-[22px] p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span id="aiPhotoStatusBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">分析完成</span>
+              <span id="aiPhotoTitle" class="text-sm font-extrabold text-[#111111] truncate"></span>
+            </div>
+            <button id="aiPhotoApplyKcalBtn" type="button" class="hidden text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFF0A6] text-[#111111] hover:opacity-85 transition cursor-pointer">套用熱量到計算機</button>
+          </div>
+          <p id="aiPhotoSummary" class="text-xs text-[#555560] leading-relaxed"></p>
+          <ul id="aiPhotoHighlights" class="text-xs text-[#3F3F46] list-disc pl-5 space-y-1"></ul>
+          <ul id="aiPhotoWarnings" class="hidden text-xs text-[#BE123C] list-disc pl-5 space-y-1"></ul>
+        </div>
+      </section>
+
       <!-- 空狀態提示（獨立柔和 Bento 卡） -->
       <div id="mealEmptyState" class="meal-empty-card bg-white rounded-[28px] p-8 border border-black/[0.04] flex flex-col items-center text-center gap-3">
         <div class="wellny-char w-14 h-14 rounded-full bg-[#B8F2B6] flex items-center justify-center shrink-0" aria-hidden="true">
@@ -1549,6 +1614,10 @@
               <button id="mealCopyRecipeBtn" type="button" class="meal-action-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#F4F4F9] text-xs font-bold text-[#111111] hover:bg-[#111111] hover:text-white transition cursor-pointer">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span id="mealCopyBtnLabel">複製採買單</span>
+              </button>
+              <button id="mealShareImgBtn" type="button" class="meal-action-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF0A6] text-xs font-bold text-[#111111] hover:opacity-85 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>下載分享圖</span>
               </button>
             </div>
           </div>
@@ -2557,7 +2626,7 @@
       const DEFAULT_PROFILE = {
         name: "", weight: "", lifeStage: "", activity: "normal",
         size: "", notes: "", freshRatio: 100, kibbleKcalPer100g: 360,
-        mealsPerDay: 2, allergens: [], weightHistory: [],
+        mealsPerDay: 2, allergens: [], weightHistory: [], healthLogs: {},
       };
 
       function loadProfile() {
@@ -3860,6 +3929,7 @@
         if (typeof renderAllergens === "function") renderAllergens();
         if (typeof highlightFoodGuideAllergens === "function") highlightFoodGuideAllergens();
         if (typeof renderWeightTracker === "function") renderWeightTracker();
+        if (typeof renderHealthDiaryForDate === "function") renderHealthDiaryForDate();
         if (typeof renderOnboardingBanner === "function") renderOnboardingBanner();
       }
       function renderPetSwitcher() {
@@ -4554,15 +4624,18 @@
           const dd = String(d).padStart(2, "0");
           const ds = `${weightCalYear}-${mm}-${dd}`;
           const hasRec = Object.prototype.hasOwnProperty.call(recMap, ds);
+          const hasLog = profile.healthLogs && profile.healthLogs[ds] && ((profile.healthLogs[ds].tags || []).length > 0 || (profile.healthLogs[ds].note || "").trim());
           const isSel = ds === selectedDate;
           const isToday = ds === todayStr;
           const cls = isSel
             ? "is-selected bg-[#111111] text-white font-extrabold"
             : hasRec
               ? "has-record bg-[#B8F2B6] text-[#111111] font-extrabold"
-              : "text-[#555560] hover:bg-black/5 font-bold";
+              : hasLog
+                ? "bg-[#FFF0A6] text-[#111111] font-extrabold"
+                : "text-[#555560] hover:bg-black/5 font-bold";
           const ring = isToday && !isSel ? "ring-1 ring-[#111111]/40" : "";
-          const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg"` : "";
+          const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg${hasLog ? "（含日記）" : ""}"` : (hasLog ? ` title="${ds}：已記錄健康日記"` : "");
           cells.push(`<button type="button" data-cal-date="${ds}"${tip} class="weight-cal-day h-7 w-full rounded-full text-[11px] tabular-nums transition cursor-pointer ${cls} ${ring}">${d}</button>`);
         }
         gridEl.innerHTML = cells.join("");
@@ -4574,6 +4647,7 @@
               weightLogValEl.value = String(recMap[ds]);
             }
             renderWeightMiniCalendar(hist);
+            if (typeof renderHealthDiaryForDate === "function") renderHealthDiaryForDate(ds);
             if (weightLogValEl) weightLogValEl.focus();
           });
         });
@@ -4696,6 +4770,213 @@
       highlightFoodGuideAllergens();
       renderWeightTracker();
       renderOnboardingBanner();
+
+      // ===== 每日健康日記 =====
+      const HEALTH_TAGS = ["便便正常", "偏軟便", "便便偏硬", "咳嗽／喘", "抓癢紅腫", "精神活力佳", "食慾普通", "喝水充足"];
+      let currentDiaryTags = [];
+      function renderHealthDiaryForDate(dateStr) {
+        const ds = dateStr || (weightLogDateEl && weightLogDateEl.value) || new Date().toISOString().slice(0, 10);
+        if (!profile.healthLogs || typeof profile.healthLogs !== "object") profile.healthLogs = {};
+        const entry = profile.healthLogs[ds] || { tags: [], note: "" };
+        currentDiaryTags = Array.isArray(entry.tags) ? [...entry.tags] : [];
+        const labelEl = document.getElementById("healthDiaryDateLabel");
+        const noteEl = document.getElementById("healthDiaryNote");
+        const chipsEl = document.getElementById("healthTagChips");
+        if (labelEl) labelEl.textContent = `(${ds.slice(5)})`;
+        if (noteEl) noteEl.value = entry.note || "";
+        if (chipsEl) {
+          chipsEl.innerHTML = HEALTH_TAGS.map((t) => {
+            const active = currentDiaryTags.includes(t);
+            return `<button type="button" data-htag="${t}" class="health-tag-btn ${active ? "is-active bg-[#111111] text-white" : "bg-[#F4F4F9] text-[#555560]"} px-2.5 py-1 rounded-full text-[11px] font-bold border border-black/5 transition cursor-pointer hover:opacity-85">${t}</button>`;
+          }).join("");
+          chipsEl.querySelectorAll("[data-htag]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const t = btn.dataset.htag;
+              const idx = currentDiaryTags.indexOf(t);
+              if (idx >= 0) currentDiaryTags.splice(idx, 1);
+              else currentDiaryTags.push(t);
+              btn.classList.toggle("is-active");
+              btn.classList.toggle("bg-[#111111]");
+              btn.classList.toggle("text-white");
+              btn.classList.toggle("bg-[#F4F4F9]");
+              btn.classList.toggle("text-[#555560]");
+            });
+          });
+        }
+      }
+      const healthSaveBtn = document.getElementById("healthDiarySaveBtn");
+      if (healthSaveBtn) {
+        healthSaveBtn.addEventListener("click", () => {
+          const ds = (weightLogDateEl && weightLogDateEl.value) || new Date().toISOString().slice(0, 10);
+          const noteEl = document.getElementById("healthDiaryNote");
+          if (!profile.healthLogs || typeof profile.healthLogs !== "object") profile.healthLogs = {};
+          profile.healthLogs[ds] = { tags: [...currentDiaryTags], note: (noteEl ? noteEl.value : "").trim() };
+          saveProfile();
+          renderWeightMiniCalendar(profile.weightHistory || []);
+          const tip = document.getElementById("healthDiarySavedTip");
+          if (tip) {
+            tip.classList.remove("hidden");
+            setTimeout(() => tip.classList.add("hidden"), 2000);
+          }
+        });
+      }
+      renderHealthDiaryForDate();
+
+      // ===== 採買單一鍵下載漂亮 PNG 分享圖 =====
+      const shareImgBtn = document.getElementById("mealShareImgBtn");
+      if (shareImgBtn) {
+        shareImgBtn.addEventListener("click", () => {
+          const dogName = (profile.name || "").trim() || "狗狗";
+          const snap = computeEnergySnapshot();
+          const dayLabel = prepDays === 1 ? "1 Day" : `${prepDays} Days`;
+          const lines = (lastRecipeText || "").split("\n").filter((l) => l.startsWith("• "));
+          const W = 720;
+          const H = Math.max(460, 250 + lines.length * 46 + 90);
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // 背景
+          ctx.fillStyle = "#F5F5FA";
+          ctx.fillRect(0, 0, W, H);
+          // 白色主卡片
+          ctx.fillStyle = "#FFFFFF";
+          ctx.beginPath();
+          ctx.roundRect(28, 28, W - 56, H - 56, 32);
+          ctx.fill();
+          // 黃色標題橫幅
+          ctx.fillStyle = "#FFF0A6";
+          ctx.beginPath();
+          ctx.roundRect(52, 52, W - 104, 108, 24);
+          ctx.fill();
+
+          ctx.fillStyle = "#111111";
+          ctx.font = "800 30px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText(`〖 ${dogName}的鮮食採買單 ${dayLabel} 〗`, 76, 100);
+          ctx.font = "600 18px -apple-system, BlinkMacSystemFont, sans-serif";
+          const ratioStr = snap.hasWeight
+            ? `鮮食 ${snap.freshPct}%（${Math.round(snap.freshKcal * prepDays)} kcal） / 飼料 ${snap.kibblePct}%（${Math.round(snap.kibbleGrams * prepDays)} g）`
+            : `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%`;
+          ctx.fillText(ratioStr, 76, 136);
+
+          // 清單內容
+          let y = 204;
+          ctx.fillStyle = "#111111";
+          ctx.font = "800 18px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText("▸ 食材清單", 64, y);
+          y += 32;
+          ctx.font = "500 17px -apple-system, BlinkMacSystemFont, sans-serif";
+          lines.forEach((line) => {
+            ctx.fillStyle = "#222228";
+            ctx.fillText(line.slice(0, 38), 64, y);
+            y += 42;
+          });
+
+          // 底部提醒
+          ctx.fillStyle = "#B8F2B6";
+          ctx.beginPath();
+          ctx.roundRect(52, H - 96, W - 104, 48, 18);
+          ctx.fill();
+          ctx.fillStyle = "#111111";
+          ctx.font = "700 15px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText("鮮食皆不加鹽調味・油脂放涼拌入・避開蔥蒜葡萄巧克力熟骨", 74, H - 66);
+
+          const link = document.createElement("a");
+          link.download = `${dogName}-鮮食採買單-${prepDays}天.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        });
+      }
+
+      // ===== AI 拍照辨識（飼料成分表／桌上食材） =====
+      const aiPhotoInput = document.getElementById("aiPhotoInput");
+      let lastPhotoKcal = null;
+      const aiPhotoApplyBtn = document.getElementById("aiPhotoApplyKcalBtn");
+      if (aiPhotoApplyBtn) {
+        aiPhotoApplyBtn.addEventListener("click", () => {
+          if (!lastPhotoKcal) return;
+          profile.kibbleKcalPer100g = lastPhotoKcal;
+          if (kibbleKcalEl) kibbleKcalEl.value = String(lastPhotoKcal);
+          saveProfile();
+          renderCalories();
+          aiPhotoApplyBtn.textContent = "已套用 ✓";
+        });
+      }
+      if (aiPhotoInput) {
+        aiPhotoInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const loading = document.getElementById("aiPhotoLoading");
+          const card = document.getElementById("aiPhotoResultCard");
+          if (loading) loading.classList.remove("hidden");
+          if (card) card.classList.add("hidden");
+
+          const reader = new FileReader();
+          reader.onload = async (ev) => {
+            try {
+              const img = new Image();
+              img.onload = async () => {
+                const maxSide = 1024;
+                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                const c = document.createElement("canvas");
+                c.width = Math.round(img.width * scale);
+                c.height = Math.round(img.height * scale);
+                c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+                const dataUrl = c.toDataURL("image/jpeg", 0.78);
+                if (!AI_WORKER_URL) throw new Error("尚未設定 AI_WORKER_URL");
+                const res = await fetch(AI_WORKER_URL, {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    action: "analyze_image",
+                    imageBase64: dataUrl,
+                    imageMime: "image/jpeg",
+                    profile: { allergens: profile.allergens || [], notes: profile.notes || "" },
+                  }),
+                });
+                const data = await res.json();
+                if (!res.ok || data.error) throw new Error(data.error || "辨識失敗");
+
+                const badge = document.getElementById("aiPhotoStatusBadge");
+                const statusMap = {
+                  safe: ["可安心", "bg-[#B8F2B6] text-[#111111]"],
+                  caution: ["少量留意", "bg-[#FFF0A6] text-[#111111]"],
+                  avoid: ["建議避開", "bg-[#FFBE98] text-[#111111]"],
+                  toxic: ["危險禁用", "bg-[#111111] text-white"],
+                };
+                const st = statusMap[data.status] || statusMap.caution;
+                if (badge) { badge.textContent = st[0]; badge.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full ${st[1]}`; }
+                const tEl = document.getElementById("aiPhotoTitle");
+                if (tEl) tEl.textContent = data.title || "辨識結果";
+                const sEl = document.getElementById("aiPhotoSummary");
+                if (sEl) sEl.innerHTML = formatAdviceLine(data.summary || "");
+                const hEl = document.getElementById("aiPhotoHighlights");
+                if (hEl) hEl.innerHTML = (data.highlights || []).map((x) => `<li>${formatAdviceLine(x)}</li>`).join("");
+                const wEl = document.getElementById("aiPhotoWarnings");
+                if (wEl) {
+                  const warns = Array.isArray(data.warnings) ? data.warnings.filter(Boolean) : [];
+                  wEl.classList.toggle("hidden", warns.length === 0);
+                  wEl.innerHTML = warns.map((x) => `<li>${formatAdviceLine(x)}</li>`).join("");
+                }
+                lastPhotoKcal = Number(data.kcalPer100g) > 100 ? Math.round(Number(data.kcalPer100g)) : null;
+                if (aiPhotoApplyBtn) {
+                  aiPhotoApplyBtn.classList.toggle("hidden", !lastPhotoKcal);
+                  aiPhotoApplyBtn.textContent = lastPhotoKcal ? `套用 ${lastPhotoKcal} kcal/100g` : "";
+                }
+                if (card) card.classList.remove("hidden");
+              };
+              img.src = ev.target.result;
+            } catch (err) {
+              alert("圖片辨識暫時無法完成，請確認 Cloudflare Worker 已更新至最新版本！");
+            } finally {
+              if (loading) loading.classList.add("hidden");
+              aiPhotoInput.value = "";
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
 
       renderPetSwitcher();
       syncProfileCard();
