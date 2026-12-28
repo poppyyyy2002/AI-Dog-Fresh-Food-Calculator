@@ -2521,7 +2521,7 @@
 
           <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-3 min-h-[156px]">
             <div class="text-base font-extrabold text-[#111111]">飼料</div>
-            <div id="mealPairingTitle" class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight leading-snug"></div>
+            <div id="mealPairingTitle" class="text-[32px] font-extrabold text-[#111111] tracking-tight tabular-nums leading-[1.15]"></div>
             <button type="button" onclick="jumpToRecommendedKibble()"
               class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
               <span>查看適合飼料 →</span>
@@ -2530,7 +2530,7 @@
 
           <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-3 min-h-[156px]">
             <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
-            <div id="mealGapPills" class="flex flex-wrap gap-1.5"></div>
+            <div id="mealGapPills" class="grid grid-cols-2 gap-2 flex-1"></div>
           </div>
         </div>
 
@@ -6236,7 +6236,7 @@
         const notesStr = (profile.notes || "").trim();
         const tips = [];
         if (mealPairingTitle) {
-          mealPairingTitle.textContent = `鮮食 ${snap.freshPct}% / 飼料 ${snap.kibblePct}%`;
+          mealPairingTitle.innerHTML = `<div>鮮食 ${snap.freshPct}%</div><div>飼料 ${snap.kibblePct}%</div>`;
         }
         if (snap.freshPct === 0) {
           tips.push("可調成 10～20% 當加菜，並同步減飼料");
@@ -6325,9 +6325,9 @@
 
         if (mealGapPills) {
           if (gaps.length === 0) {
-            mealGapPills.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-[11px] font-bold">已涵蓋關鍵營養 ✓</span>`;
+            mealGapPills.innerHTML = `<span class="col-span-2 flex items-center justify-center px-3 py-3 rounded-full bg-[#111111] text-white text-sm font-extrabold">已涵蓋關鍵營養 ✓</span>`;
           } else {
-            mealGapPills.innerHTML = gaps.map((g) => `<span class="px-2.5 py-1 rounded-full bg-white/90 text-[#111111] text-[11px] font-bold">${g.name}</span>`).join("");
+            mealGapPills.innerHTML = gaps.map((g, idx) => `<span class="${gaps.length % 2 === 1 && idx === gaps.length - 1 ? "col-span-2 " : ""}flex items-center justify-center px-3 py-2 min-h-[38px] rounded-full bg-white/90 text-[#111111] text-[13px] font-extrabold">${g.name}</span>`).join("");
           }
         }
 
