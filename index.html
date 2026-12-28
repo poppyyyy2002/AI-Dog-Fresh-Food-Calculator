@@ -1030,10 +1030,30 @@
 
     /* 新功能樣式：過敏原標記 / 營養燈號 / 分餐切換 / 新手引導 */
     .pill-allergen {
-      outline: 2px dashed #E11D48 !important;
-      outline-offset: 1px;
-      text-decoration: line-through;
-      opacity: 0.72;
+      background-color: #FFFFFF !important;
+      color: #8E8E9B !important;
+      border: 1.5px dashed #111111 !important;
+      outline: none !important;
+      text-decoration: line-through !important;
+      text-decoration-color: #8E8E9B !important;
+      opacity: 0.92;
+    }
+
+    body.dark .pill-allergen {
+      background-color: #242429 !important;
+      color: #9E9EA8 !important;
+      border: 1.5px dashed rgba(255, 255, 255, 0.72) !important;
+      text-decoration: line-through !important;
+      text-decoration-color: #9E9EA8 !important;
+    }
+
+    /* 狗狗鮮食食材表格「注意事項」欄全部向左對齊 */
+    #foodGuidePanels tbody td:nth-child(3),
+    #foodGuidePanels tbody td:nth-child(3) .warn-list {
+      text-align: left !important;
+    }
+    #foodGuidePanels tbody td:nth-child(3) .warn-list {
+      display: block !important;
     }
 
     .pill-match-danger,
@@ -7311,21 +7331,99 @@
         ["#foodGuideSearch", "搜尋食材（如：鮭魚、洋蔥、鋅）", "Search foods (e.g. salmon, onion)"],
       ];
       const TEXT_NODE_REPLACE = [
+        // Home & Onboarding
+        ["基本資料", "Basic Info"],
+        ["新手引導", "Quick Start"],
+        ["3 步驟快速開始幫狗狗配鮮食", "3 easy steps to start fresh feeding"],
+        ["不再顯示 ×", "Dismiss ×"],
+        ["填寫狗狗體重", "Add dog's weight"],
+        ["自動算出每日熱量", "Auto-calc daily calories"],
+        ["調整鮮食比例", "Set fresh ratio"],
+        ["換算早晚每餐份量", "Split per meal"],
+        ["挑選今天食材", "Pick ingredients"],
+        ["查看營養燈號與採買單", "Check score & list"],
+        ["開心", "Happy"],
+        ["餓餓", "Hungry"],
+        ["驚訝", "Wow"],
+        ["想睡", "Sleepy"],
+        ["調皮", "Silly"],
+        ["撒嬌", "Clingy"],
+        ["基礎代謝 RER", "Resting Energy (RER)"],
+        ["每日需求 DER", "Daily Energy (DER)"],
+        ["按照狗狗檔案建議", "Profile-based Advice"],
+        ["按下按鈕，更了解狗狗吧！", "Tap the button to learn about your dog!"],
+        ["勾選後會在「配餐」與「食材表」自動標示提醒（每隻狗狗獨立保存）", "Selected items are flagged in Planner & Food Guide (saved per dog)"],
+        ["在月曆選日期，快速記錄狗狗的日常", "Pick a date on the calendar to log daily notes"],
+        ["已紀錄", "Logged"],
+        ["已選擇", "Selected"],
+        ["記錄", "Log"],
+        ["存日記", "Save"],
+        ["吃光光", "Finished"],
+        ["剛剛好", "Just Right"],
+        ["吃不完", "Leftovers"],
+        ["太油了", "Too Oily"],
+        ["不喜歡", "Disliked"],
+        ["便便正常", "Normal Stool"],
+        ["便便異常", "Odd Stool"],
+        ["拉肚子", "Diarrhea"],
+        // Allergens
+        ["雞肉", "Chicken"], ["牛肉", "Beef"], ["豬肉", "Pork"], ["鴨肉", "Duck"],
+        ["魚類", "Fish"], ["海鮮", "Seafood"], ["蛋", "Egg"], ["乳製品", "Dairy"],
+        ["大豆", "Soy"], ["小麥", "Wheat"], ["玉米", "Corn"], ["羊肉", "Lamb"],
+        // Calories
+        ["拖曳骨頭滑桿調整比例，系統會即時換算每天的鮮食與飼料", "Slide to adjust kibble & fresh feeding ratio"],
         ["每天分幾餐餵？", "Meals per day?"],
-        ["今天備餐幾天份？", "Meal Prep Days?"],
-        ["今天的營養夠嗎？", "Nutrition Check"],
-        ["鮮食", "Fresh Summary"],
-        ["飼料", "Kibble Pairing"],
-        ["缺乏的營養", "Nutrient Gaps"],
-        ["食材份量＆重點", "Portions & Tips"],
-        ["查看適合飼料 →", "View matching kibble →"],
+        ["1 餐", "1 Meal"], ["2 餐", "2 Meals"], ["3 餐", "3 Meals"],
         ["7 Days Plan", "7 Days Plan"],
+        ["狗狗第一次吃鮮食嗎？慢慢換才不會拉肚子", "New to fresh food? Transition slowly to avoid upset tummy"],
+        ["收合", "Collapse"], ["展開", "Expand"],
         ["基礎代謝（RER）", "Resting Energy (RER)"],
         ["每日需求（DER）", "Daily Energy (DER)"],
         ["鮮食建議", "Fresh Target"],
         ["搭配飼料建議", "Kibble Target"],
         ["飼料和鮮食比例", "Kibble / Fresh Ratio"],
-        ["按照狗狗檔案建議", "Profile-based Analysis"],
+        // Planner
+        ["拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量", "Scan kibble labels or ingredients for allergens, risks & kcal"],
+        ["今天備餐幾天份？", "Meal Prep Days?"],
+        ["1 天", "1 Day"], ["3 天", "3 Days"], ["5 天", "5 Days"], ["7 天", "7 Days"],
+        ["今天的營養夠嗎？", "Nutrition Check"],
+        ["有涵蓋", "Covered"], ["飼料補", "Via Kibble"], ["缺", "Missing"],
+        ["碗裡還是空的喔", "Bowl is empty"],
+        ["鮮食", "Fresh"],
+        ["飼料", "Kibble"],
+        ["缺乏的營養", "Nutrient Gaps"],
+        ["食材份量＆重點", "Portions & Tips"],
+        ["查看適合飼料 →", "View matching kibble →"],
+        ["烹調", "Cook"], ["優點", "Pros"], ["缺點", "Cons"],
+        ["常用食譜", "Saved Recipes"],
+        ["碗裡已有", "In Bowl"],
+        // Food Guide & Kibble tabs & headers
+        ["肉類、海鮮與蛋", "Meat, Fish & Eggs"],
+        ["內臟", "Organs"],
+        ["蔬菜 / 菇 / 藻", "Veggies / Fungi"],
+        ["澱粉", "Starches"],
+        ["油脂", "Oils"],
+        ["水果與堅果", "Fruits & Nuts"],
+        ["必備營養", "Essentials"],
+        ["禁止與避開", "Toxic & Avoid"],
+        ["類別", "Category"],
+        ["食材", "Ingredients"],
+        ["注意事項", "Notes"],
+        ["主要特點", "Highlights"],
+        ["風險說明", "Risks"],
+        ["狗狗類型", "Dog Type"],
+        ["特點", "Features"],
+        ["飼料品牌", "Brands"],
+        ["區域／產地", "Origin"],
+        ["飼料型態", "Process"],
+        ["顆粒大小／形狀", "Kibble Size"],
+        ["適合對象與特點", "Best For"],
+        ["代表飼料", "Examples"],
+        ["依照狗狗類型、產地與飼料型態快速挑選合適品牌", "Filter kibbles by dog type, origin, process, or size"],
+        ["根據狗狗檔案填寫的資料推薦！", "Recommended based on your dog's profile!"],
+        ["點任一品牌可帶入參考熱量（kcal/100g）", "Tap any brand to apply estimated kcal/100g"],
+        // Days of week in calendar
+        ["日", "S"], ["一", "M"], ["二", "T"], ["三", "W"], ["四", "T"], ["五", "F"], ["六", "S"],
       ];
 
       function applyLanguage(lang) {
@@ -7345,14 +7443,40 @@
           if (el) el.placeholder = isEn ? en : zh;
         });
 
-        // Swap simple standalone label spans/divs safely
-        const allLeaves = document.querySelectorAll("span, div, h2, h3, button");
+        // Swap simple standalone label spans/divs/th/p safely
+        const allLeaves = document.querySelectorAll("span, div, h2, h3, button, p, th");
         allLeaves.forEach((el) => {
           if (el.children.length > 0) return;
           const txt = el.textContent.trim();
           for (const [zh, en] of TEXT_NODE_REPLACE) {
             if (isEn && txt === zh) { el.textContent = en; break; }
             if (!isEn && txt === en) { el.textContent = zh; break; }
+          }
+        });
+
+        // Translate select <option> text too
+        const OPTION_MAP = [
+          ["請選擇活動量", "Select activity"],
+          ["幾乎不外出", "Very low"],
+          ["30 分鐘 / 天", "30 min / day"],
+          ["30～90 分鐘 / 天", "30–90 min / day"],
+          ["1.5 小時以上 / 天", "1.5+ hrs / day"],
+          ["高強度訓練", "High / Working"],
+          ["請選擇體型", "Select size"],
+          ["超小型（2 公斤以下）", "Toy (< 2 kg)"],
+          ["迷你型（2～4 公斤）", "Mini (2–4 kg)"],
+          ["小型（4～7 公斤）", "Small (4–7 kg)"],
+          ["偏大小型（7～11 公斤）", "Small-Med (7–11 kg)"],
+          ["中型（11～18 公斤）", "Medium (11–18 kg)"],
+          ["偏大中型（18～25 公斤）", "Med-Large (18–25 kg)"],
+          ["大型（25～40 公斤）", "Large (25–40 kg)"],
+          ["超大型（40 公斤以上）", "Giant (40+ kg)"],
+        ];
+        document.querySelectorAll("select option").forEach((opt) => {
+          const txt = opt.textContent.trim();
+          for (const [zh, en] of OPTION_MAP) {
+            if (isEn && txt === zh) { opt.textContent = en; break; }
+            if (!isEn && txt === en) { opt.textContent = zh; break; }
           }
         });
 
