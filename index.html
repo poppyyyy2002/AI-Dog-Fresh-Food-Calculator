@@ -2397,12 +2397,12 @@
       
 
       <!-- AI 拍照辨識（飼料成分表／桌上食材） -->
-      <section id="aiPhotoSection" class="pastel-card bg-[#DEC4FF] rounded-[30px] p-5 sm:p-6 space-y-3.5">
+      <section id="aiPhotoSection" class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.04] space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
               <h3 class="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">拍照辨識</h3>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 bg-white/85 text-[#111111]"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>Gemini AI</span>
+              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 bg-[#DEC4FF]/65 text-[#111111]"><svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>Gemini AI</span>
             </div>
             <p class="text-xs text-[#111111]/75 font-medium mt-0.5">拍下飼料背面成分表或桌上食材，自動抓過敏原、危險成分與參考熱量</p>
           </div>
@@ -2418,7 +2418,7 @@
           </label>
         </div>
         <div id="aiPhotoLoading" class="hidden text-xs font-bold text-[#7A7A86] py-2">正在請 Gemini 辨識圖片內容，請稍候…</div>
-        <div id="aiPhotoResultCard" class="hidden bg-white/95 rounded-[22px] p-4 space-y-2.5 shadow-[0_4px_14px_rgba(17,17,17,0.06)]">
+        <div id="aiPhotoResultCard" class="hidden bg-[#F4F4F9] rounded-[22px] p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <span id="aiPhotoStatusBadge"
@@ -2459,25 +2459,25 @@
 
         <!-- 3 張招牌 Pastel Bento 摘要卡 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">鮮食</div>
+          <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col justify-between min-h-[156px]">
+            <div class="inline-flex items-center gap-2 text-base font-extrabold text-[#111111]"><span class="w-2.5 h-2.5 rounded-full bg-[#B8F2B6] ring-2 ring-[#22C55E]/25"></span>鮮食</div>
             <div id="mealSummaryKcal"
               class="text-[28px] font-extrabold text-[#111111] tracking-tight tabular-nums my-2">—</div>
             <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
           </div>
 
-          <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">飼料</div>
+          <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col gap-2 min-h-[156px]">
+            <div class="inline-flex items-center gap-2 text-base font-extrabold text-[#111111]"><span class="w-2.5 h-2.5 rounded-full bg-[#B8E0FF] ring-2 ring-[#3B82F6]/25"></span>飼料</div>
             <div id="mealPairingTitle" class="text-sm font-extrabold text-[#111111] mt-1"></div>
             <ul id="mealPairingTips" class="text-xs text-[#111111]/80 space-y-1 leading-relaxed list-disc pl-4"></ul>
             <button type="button" onclick="jumpToRecommendedKibble()"
-              class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
+              class="mt-auto self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#B8E0FF]/45 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
               <span>查看適合飼料 →</span>
             </button>
           </div>
 
-          <div class="pastel-card bg-[#FFC2DC] rounded-[28px] p-5 sm:p-6 flex flex-col gap-2 min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
+          <div class="bg-white rounded-[28px] p-5 sm:p-6 border border-black/[0.05] flex flex-col gap-2 min-h-[156px]">
+            <div class="inline-flex items-center gap-2 text-base font-extrabold text-[#111111]"><span class="w-2.5 h-2.5 rounded-full bg-[#FFC2DC] ring-2 ring-[#EC4899]/25"></span>缺乏的營養</div>
             <div id="mealGapPills" class="flex flex-wrap gap-1.5 mt-1"></div>
             <div id="mealGapAdvice" class="text-xs text-[#111111]/80 leading-relaxed mt-auto"></div>
           </div>
@@ -6294,7 +6294,7 @@
             mealGapPills.innerHTML = `<span class="px-2.5 py-1 rounded-full bg-[#111111] text-white text-[11px] font-bold">已涵蓋關鍵營養 ✓</span>`;
             mealGapAdvice.textContent = "長期全鮮食仍建議輪替或搭預混粉。";
           } else {
-            mealGapPills.innerHTML = gaps.map((g) => `<span class="px-2.5 py-1 rounded-full bg-white text-[#111111] text-[11px] font-bold">${g.name}</span>`).join("");
+            mealGapPills.innerHTML = gaps.map((g) => `<span class="px-2.5 py-1 rounded-full bg-[#FFC2DC]/45 text-[#111111] text-[11px] font-bold">${g.name}</span>`).join("");
             const fixSummary = gaps.slice(0, 3).map((g) => `${g.name}→${g.fix}`).join(" · ");
             mealGapAdvice.textContent = snap.freshPct <= 40
               ? `飼料多半可補；若調高鮮食可加：${fixSummary}`
