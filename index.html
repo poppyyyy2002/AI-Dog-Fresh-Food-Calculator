@@ -1713,7 +1713,7 @@
             <!-- 每日健康日記（與左側小月曆連動） -->
             <div class="pt-3 border-t border-black/[0.06] space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-[#111111]">每日健康日記 <span id="healthDiaryDateLabel"
+                <span class="text-xs font-extrabold text-[#111111]">狗狗吃飯狀況 <span id="healthDiaryDateLabel"
                     class="font-bold text-[#7A7A86] tabular-nums"></span></span>
                 <span id="healthDiarySavedTip"
                   class="hidden text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">已儲存 ✓</span>
@@ -6984,7 +6984,7 @@
                 ? "bg-[#FFF0A6] text-[#111111] font-extrabold"
                 : "text-[#555560] hover:bg-black/5 font-bold";
           const ring = isToday && !isSel ? "ring-1 ring-[#111111]/40" : "";
-          const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg${hasLog ? "（含日記）" : ""}"` : (hasLog ? ` title="${ds}：已記錄健康日記"` : "");
+          const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg${hasLog ? "（含紀錄）" : ""}"` : (hasLog ? ` title="${ds}：已記錄吃飯狀況"` : "");
           cells.push(`<button type="button" data-cal-date="${ds}"${tip} class="weight-cal-day h-7 w-full rounded-full text-[11px] tabular-nums transition cursor-pointer ${cls} ${ring}">${d}</button>`);
         }
         gridEl.innerHTML = cells.join("");
