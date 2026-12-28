@@ -861,7 +861,7 @@
       color: #111111 !important;
     }
     body.dark .weight-cal-day.has-record:not(.is-selected) {
-      background-color: #B8F2B6 !important;
+      background-color: #B8E0FF !important;
       color: #111111 !important;
     }
     body.dark #onboardingBanner .onboarding-step:not(.done) {
@@ -1232,7 +1232,7 @@
               <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">專屬飲食建議</h2>
               <span id="aiAdviceModeBadge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">依檔案與備註分析</span>
             </div>
-            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下右側按鈕，依據狗狗體重、年紀與健康備註整理飲食重點</p>
+            <p id="aiAdviceHeadline" class="text-xs text-[#6E6E7A] mt-1">按下右側按鈕，依據狗狗檔案填寫的內容給出建議</p>
           </div>
           <button id="aiAdviceBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#111111] text-white text-xs font-bold hover:opacity-90 transition cursor-pointer shrink-0">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.3L19 10l-5.1 1.7L12 17l-1.9-5.3L5 10l5.1-1.7z"/></svg>
@@ -1300,7 +1300,7 @@
             </div>
             <div id="weightMiniCalGrid" class="grid grid-cols-7 gap-1 text-center"></div>
             <div class="flex items-center justify-center gap-3 text-[10px] font-bold text-[#7A7A86] pt-0.5">
-              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#B8F2B6]"></span>已紀錄</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#B8E0FF]"></span>已紀錄</span>
               <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>已選擇</span>
             </div>
           </div>
@@ -1311,7 +1311,7 @@
               <div>
                 <div class="flex items-center gap-2">
                   <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">體重追蹤</h2>
-                  <span id="weightDeltaBadge" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8F2B6] text-[#111111]">—</span>
+                  <span id="weightDeltaBadge" class="hidden text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF] text-[#111111]">—</span>
                 </div>
                 <p class="text-xs text-[#6E6E7A] mt-0.5">點左側月曆選日期，快速記錄減重、增重或熟齡犬變化</p>
               </div>
@@ -2311,8 +2311,8 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
           <div>
             <div class="flex items-center gap-2.5">
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">Dog Kibble Guide</h2>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF]/75 text-[#111111]">飼料指南</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">狗狗飼料指南</h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B8E0FF]/75 text-[#111111]">Dog Kibble Guide</span>
             </div>
             <p class="text-xs sm:text-sm text-[#6E6E7A] mt-1">依照狗狗類型、產地與飼料型態快速挑選合適品牌</p>
           </div>
@@ -4690,7 +4690,7 @@
           const cls = isSel
             ? "is-selected bg-[#111111] text-white font-extrabold"
             : hasRec
-              ? "has-record bg-[#B8F2B6] text-[#111111] font-extrabold"
+              ? "has-record bg-[#B8E0FF] text-[#111111] font-extrabold"
               : hasLog
                 ? "bg-[#FFF0A6] text-[#111111] font-extrabold"
                 : "text-[#555560] hover:bg-black/5 font-bold";
@@ -4776,7 +4776,7 @@
             });
             const poly = pts.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
             const isDark = document.body.classList.contains("dark");
-            const stroke = isDark ? "#B8F2B6" : "#111111";
+            const stroke = isDark ? "#B8E0FF" : "#111111";
             const labelColor = isDark ? "#D4D4DC" : "#555560";
             svg.innerHTML = [
               `<line x1="${px}" y1="${H - py}" x2="${W - px}" y2="${H - py}" stroke="${labelColor}" stroke-opacity="0.2" stroke-width="1"/>`,
@@ -5089,6 +5089,7 @@
         ["#kibblePkBtn", "一鍵比較", "Compare"],
         // Food guide & Kibble tabs
         ["#foodGuideSection h2", "狗狗鮮食食材", "Fresh Food Guide"],
+        ["#kibbleGuideSection h2", "狗狗飼料指南", "Dog Kibble Guide"],
         ["button[data-kibble-tab='byType']", "依狗狗類型", "By Dog Type"],
         ["button[data-kibble-tab='byOrigin']", "依產地與品牌", "By Origin"],
         ["button[data-kibble-tab='byProcess']", "依飼料型態", "By Process"],
