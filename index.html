@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Dog Fresh Food Calculator</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,21 +14,89 @@
   <style>
     * {
       font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overscroll-behavior-y: contain;
     }
 
     body {
-      background-color: #F1F0F6;
+      background-color: #F3F3F8;
       color: #111111;
       margin: 0;
-      padding: 20px 14px 116px;
+      padding: 16px 16px calc(114px + env(safe-area-inset-bottom));
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      touch-action: manipulation;
     }
 
-    /* ===== 參考 AI-Powered-Dog-Care-Assistant：App 分頁、漂浮底部導覽列、互動氣泡 ===== */
+    /* 細膩卡片層次與質感微光（呼應 Wellny 範例圖） */
+    header.bg-white,
+    section.bg-white,
+    .meal-empty-card.bg-white {
+      box-shadow: 0 8px 28px rgba(17, 17, 38, 0.042), 0 1px 2px rgba(17, 17, 38, 0.025);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .top-pill-bar {
+      position: sticky;
+      top: max(10px, env(safe-area-inset-top));
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      box-shadow: 0 8px 26px rgba(17, 17, 38, 0.06);
+    }
+
+    body.dark .top-pill-bar {
+      background: rgba(28, 28, 34, 0.86) !important;
+      border-color: rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .pastel-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 26px rgba(17, 17, 38, 0.05);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+
+    .pastel-card.bg-\[\#FFBE98\] {
+      background: linear-gradient(155deg, #FFC8A8 0%, #FFBE98 55%, #FFB183 100%) !important;
+    }
+
+    .pastel-card.bg-\[\#DEC4FF\] {
+      background: linear-gradient(155deg, #E8D5FF 0%, #DEC4FF 55%, #D0AEFF 100%) !important;
+    }
+
+    .pastel-card.bg-\[\#B8F2B6\] {
+      background: linear-gradient(155deg, #C7F7C5 0%, #B8F2B6 55%, #A3EAA1 100%) !important;
+    }
+
+    .pastel-card.bg-\[\#FFF0A6\] {
+      background: linear-gradient(155deg, #FFF5BE 0%, #FFF0A6 55%, #FDE68A 100%) !important;
+    }
+
+    .pastel-card.bg-\[\#B8E0FF\] {
+      background: linear-gradient(155deg, #CBE8FF 0%, #B8E0FF 55%, #9FD3FF 100%) !important;
+    }
+
+    .pastel-card.bg-\[\#FFC2DC\] {
+      background: linear-gradient(155deg, #FFD1E5 0%, #FFC2DC 55%, #FFAFD1 100%) !important;
+    }
+
+    body.dark .pastel-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 14px 32px rgba(0, 0, 0, 0.38);
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* ===== 參考範例圖二：質感毛玻璃漂浮底部導覽列 ===== */
     .app-tab-panel {
       display: none;
-      animation: tabFadeIn 0.22s ease;
+      animation: tabFadeIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .app-tab-panel.active {
@@ -38,7 +106,7 @@
     @keyframes tabFadeIn {
       from {
         opacity: 0;
-        transform: translateY(6px);
+        transform: translateY(8px);
       }
 
       to {
@@ -49,21 +117,21 @@
 
     .bottom-dock {
       position: fixed;
-      bottom: 16px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 490px;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(17, 17, 17, 0.06);
-      border-radius: 34px;
-      padding: 6px 8px;
+      width: calc(100% - 24px);
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(17, 17, 17, 0.08);
+      border-radius: 36px;
+      padding: 6px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 4px;
-      box-shadow: 0 14px 36px rgba(20, 20, 45, 0.11);
+      box-shadow: 0 16px 40px rgba(17, 17, 38, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
       z-index: 900;
     }
 
@@ -71,26 +139,29 @@
       position: relative;
       background: transparent;
       border: none;
-      color: #8E8E9B;
-      padding: 8px 6px;
-      border-radius: 24px;
+      color: #848494;
+      padding: 8px 4px;
+      border-radius: 28px;
       cursor: pointer;
       font-size: 11px;
       font-weight: 700;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 3px;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      min-height: 48px;
+      transition: background 0.22s ease, color 0.22s ease, transform 0.14s ease, box-shadow 0.22s ease;
     }
 
     .dock-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.93);
     }
 
     .dock-btn.active {
-      background: #F1F0F6;
-      color: #111111;
+      background: #111111;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(17, 17, 17, 0.22);
     }
 
     .dock-badge {
@@ -101,34 +172,278 @@
       height: 17px;
       padding: 0 5px;
       border-radius: 9999px;
-      background: #111111;
-      color: #FFFFFF;
+      background: #FFC2DC;
+      color: #111111;
       font-size: 10px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     }
 
     body.dark .bottom-dock {
-      background: rgba(30, 30, 34, 0.92);
-      border-color: rgba(255, 255, 255, 0.10);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      background: rgba(24, 24, 29, 0.86);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     body.dark .dock-btn {
-      color: #8E8E9A;
+      color: #8E8E9B;
     }
 
     body.dark .dock-btn.active {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: #111111;
+      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.16);
     }
 
     body.dark .dock-badge {
       background: #FFF0A6;
       color: #111111;
+    }
+
+    /* 橫向滑動條隱藏捲軸 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 情緒角色膠囊卡（呼應範例圖一） */
+    .mood-char-btn {
+      padding: 8px 6px;
+      border-radius: 20px;
+      background: #F6F6FB;
+      border: 1.5px solid transparent;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mood-char-btn.active {
+      background: #FFFFFF;
+      border-color: #111111;
+      box-shadow: 0 6px 16px rgba(17, 17, 38, 0.08);
+    }
+
+    body.dark .mood-char-btn {
+      background: #24242A;
+    }
+
+    body.dark .mood-char-btn.active {
+      background: #2E2E36;
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ===== 手機版操作體驗全面優化（<= 767px） ===== */
+    @media (max-width: 767px) {
+      body {
+        padding: 10px 12px calc(104px + env(safe-area-inset-bottom));
+      }
+
+      /* 防止 iPhone Safari 點擊輸入框自動放大 */
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+
+      /* 卡片內距與圓角更適合單手瀏覽 */
+      header.bg-white,
+      section.bg-white {
+        padding: 18px 16px !important;
+        border-radius: 26px !important;
+      }
+
+      /* 頂部膠囊列緊湊不擠壓 */
+      .top-pill-bar {
+        padding: 6px 8px !important;
+        gap: 8px !important;
+      }
+
+      .slide-switch {
+        height: 32px !important;
+        padding: 2px !important;
+      }
+
+      .slide-switch-thumb {
+        top: 2px !important;
+        left: 2px !important;
+        width: 30px !important;
+        height: 28px !important;
+      }
+
+      .slide-switch.is-right .slide-switch-thumb {
+        transform: translateX(30px) !important;
+      }
+
+      .slide-switch-seg {
+        width: 30px !important;
+        height: 28px !important;
+        font-size: 10px !important;
+      }
+
+      /* 橫向可滑動分類列（免折成三四排！） */
+      .mobile-tab-strip {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        margin-left: -4px;
+        margin-right: -4px;
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      .mobile-tab-strip > button {
+        flex: 0 0 auto !important;
+        white-space: nowrap !important;
+      }
+
+      /* 情緒角色橫向好滑、大觸控區 */
+      #quickMoodStrip {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        gap: 8px !important;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #quickMoodStrip > button {
+        flex: 0 0 68px !important;
+      }
+
+      /* 日常月曆日期更好點 */
+      .weight-cal-day {
+        height: 36px !important;
+        font-size: 12px !important;
+      }
+
+      /* 浮動提示條拉高避開底部 Dock */
+      #quickAddedToast {
+        bottom: calc(82px + env(safe-area-inset-bottom)) !important;
+        max-width: calc(100vw - 24px);
+      }
+
+      /* === 食材表 & 飼料表：手機自動變身直式質感卡片，完全免橫滑！ === */
+      #foodGuidePanels .overflow-x-auto,
+      #kibbleGuideSection .overflow-x-auto {
+        overflow: visible !important;
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+      }
+
+      #foodGuidePanels table,
+      #foodGuidePanels thead,
+      #foodGuidePanels tbody,
+      #foodGuidePanels tr,
+      #foodGuidePanels td,
+      #kibbleGuideSection table,
+      #kibbleGuideSection thead,
+      #kibbleGuideSection tbody,
+      #kibbleGuideSection tr,
+      #kibbleGuideSection td {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      #foodGuidePanels thead,
+      #kibbleGuideSection thead {
+        display: none !important;
+      }
+
+      #foodGuidePanels tbody,
+      #kibbleGuideSection tbody {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 12px !important;
+      }
+
+      #foodGuidePanels tbody tr,
+      #kibbleGuideSection tbody tr {
+        background: #F7F7FB !important;
+        border: 1px solid rgba(17, 17, 26, 0.06) !important;
+        border-radius: 22px !important;
+        padding: 14px 14px 12px !important;
+      }
+
+      body.dark #foodGuidePanels tbody tr,
+      body.dark #kibbleGuideSection tbody tr {
+        background: #24242A !important;
+        border-color: rgba(255, 255, 255, 0.08) !important;
+      }
+
+      #foodGuidePanels tbody td,
+      #kibbleGuideSection tbody td {
+        padding: 4px 0 !important;
+        text-align: left !important;
+        white-space: normal !important;
+      }
+
+      #foodGuidePanels tbody td:nth-child(1),
+      #kibbleGuideSection tbody td:nth-child(1) {
+        font-size: 15px !important;
+        font-weight: 800 !important;
+        color: #111111 !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 6px !important;
+        border-bottom: 1px solid rgba(17, 17, 26, 0.06);
+      }
+
+      body.dark #foodGuidePanels tbody td:nth-child(1),
+      body.dark #kibbleGuideSection tbody td:nth-child(1) {
+        color: #FFFFFF !important;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+
+      #foodGuidePanels tbody td:nth-child(1) br,
+      #kibbleGuideSection tbody td:nth-child(1) br {
+        display: none;
+      }
+
+      #foodGuidePanels tbody td:nth-child(2) > div {
+        justify-content: flex-start !important;
+        gap: 6px !important;
+      }
+
+      #foodGuidePanels tbody td:nth-child(3),
+      #foodGuidePanels tbody td:nth-child(4) {
+        margin-top: 8px !important;
+        padding-top: 8px !important;
+        border-top: 1px dashed rgba(17, 17, 26, 0.08);
+        font-size: 12.5px !important;
+      }
+
+      body.dark #foodGuidePanels tbody td:nth-child(3),
+      body.dark #foodGuidePanels tbody td:nth-child(4) {
+        border-top-color: rgba(255, 255, 255, 0.1);
+      }
+
+      #kibbleGuideSection tbody td:nth-child(2) {
+        font-size: 12.5px !important;
+        padding-bottom: 8px !important;
+      }
+
+      #kibbleGuideSection tbody td:nth-child(3) {
+        padding-top: 4px !important;
+      }
+
+      #kibbleGuideSection tbody tr.kibble-row-match {
+        background: #FFF7CC !important;
+        border-color: #FACC15 !important;
+      }
+
+      body.dark #kibbleGuideSection tbody tr.kibble-row-match {
+        background: rgba(255, 240, 166, 0.16) !important;
+        border-color: rgba(255, 240, 166, 0.45) !important;
+      }
     }
 
     /* 互動氣泡（呼應截圖「Pat my head please!」） */
@@ -486,16 +801,18 @@
       transform: scale(1.16) rotate(-6deg);
     }
 
-    /* ===== Wellny Dark Mode (呼應截圖二深色版) ===== */
+    /* ===== Wellny Dark Mode (呼應截圖二深色霧面質感) ===== */
     body.dark {
-      background-color: #161618;
+      background-color: #111114;
       color: #F5F5F7;
     }
 
     body.dark header.bg-white,
-    body.dark section.bg-white {
-      background-color: #222226 !important;
-      border-color: rgba(255, 255, 255, 0.08) !important;
+    body.dark section.bg-white,
+    body.dark .meal-empty-card.bg-white {
+      background-color: #1C1C21 !important;
+      border-color: rgba(255, 255, 255, 0.07) !important;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
     }
 
     body.dark .text-\[\#111111\] {
@@ -1484,7 +1801,7 @@
 
         <!-- 3. 底部：6 隻招牌 Pastel 互動情緒角色 -->
         <!-- 6 隻招牌 Pastel 互動情緒角色（點選切換氣泡台詞） -->
-        <div class="grid grid-cols-6 gap-1 sm:gap-2 mt-6 pt-5 border-t border-black/[0.05]" id="quickMoodStrip">
+        <div class="no-scrollbar grid grid-cols-6 gap-2 mt-6 pt-5 border-t border-black/[0.05]" id="quickMoodStrip">
           <button type="button" class="mood-char-btn active" data-mood="happy" data-quote="今天吃飽飽最開心！✨">
             <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#B8F2B6] flex items-center justify-center">
               <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none">
@@ -2337,8 +2654,8 @@
           </div>
         </div>
 
-        <!-- Wellny 多彩分類按鈕列 -->
-        <div id="foodCategoryTabs" class="flex flex-wrap gap-2 mb-6">
+        <!-- Wellny 多彩分類按鈕列（手機版支援橫向順滑切換） -->
+        <div id="foodCategoryTabs" class="mobile-tab-strip no-scrollbar flex flex-wrap gap-2 mb-6">
           <button data-cat="cat1" data-tint="bg-[#FFBE98]/55"
             class="food-tab food-tab-active px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-[#111111] text-white transition cursor-pointer">肉類、海鮮與蛋</button>
           <button data-cat="cat2" data-tint="bg-[#DEC4FF]/55"
@@ -4005,8 +4322,8 @@
           </div>
         </div>
 
-        <!-- 4 個 Pastel 子分類 -->
-        <div class="flex flex-wrap gap-2 mb-5">
+        <!-- 4 個 Pastel 子分類（手機版支援橫向順滑切換） -->
+        <div class="mobile-tab-strip no-scrollbar flex flex-wrap gap-2 mb-5">
           <button type="button" data-kibble-tab="byType" data-tint="bg-[#FFBE98]/65"
             class="kibble-tab kibble-tab-active px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold bg-[#111111] text-white transition cursor-pointer">依狗狗類型</button>
           <button type="button" data-kibble-tab="byOrigin" data-tint="bg-[#FFF0A6]/80"
