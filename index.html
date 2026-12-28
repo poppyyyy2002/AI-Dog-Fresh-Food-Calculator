@@ -1574,7 +1574,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="flex items-center gap-2">
-              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">專屬飲食建議</h2>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">AI 專屬獸醫師</h2>
               <span id="aiAdviceModeBadge"
                 class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">依檔案與備註分析</span>
             </div>
@@ -6321,60 +6321,104 @@
         if (aiAdviceGrid) aiAdviceGrid.classList.remove("hidden");
       }
 
+      function getRecentHealthSummary() {
+        if (!profile.healthLogs || typeof profile.healthLogs !== "object") return "";
+        const keys = Object.keys(profile.healthLogs).sort().slice(-7);
+        const parts = [];
+        keys.forEach((d) => {
+          const e = profile.healthLogs[d];
+          const tags = Array.isArray(e?.tags) ? e.tags.join("/") : "";
+          const note = (e?.note || "").trim();
+          if (tags || note) parts.push(`${d.slice(5)}:${[tags, note].filter(Boolean).join(" ")}`);
+        });
+        return parts.join("；");
+      }
+
       function buildLocalDietAdvice() {
         const notes = (profile.notes || "").trim();
         const ageNum = profile.lifeStage !== "" && !isNaN(Number(profile.lifeStage)) ? Number(profile.lifeStage) : null;
+        const weightNum = profile.weight !== "" && !isNaN(Number(profile.weight)) ? Number(profile.weight) : null;
         const freshPct = Math.min(100, Math.max(0, Number(profile.freshRatio) || 0));
+        const mealsN = Math.min(3, Math.max(1, Number(profile.mealsPerDay) || 2));
+        const allergens = Array.isArray(profile.allergens) ? profile.allergens : [];
         const name = (profile.name || "").trim() || "狗狗";
+        const logs = getRecentHealthSummary();
         const rec = [];
-        const avoid = ["蔥蒜洋蔥、葡萄、巧克力", "熟骨頭、高鹽加工肉品"];
+        const avoid = [];
         const tips = [];
 
+        // 依據已勾選過敏原挑選真正安全的低敏推薦肉類
+        const safeNovelMeats = ["鴨胸", "羊腿瘦肉", "鮭魚", "鯛魚", "火雞胸", "鹿肉"].filter((m) =>
+          !allergens.some((a) => m.includes(a.replace(/肉|類/g, "")))
+        );
+        const novelLabel = safeNovelMeats.slice(0, 2).join("、") || "單一低敏白肉";
+
+        if (/心臟|B1|B2|二尖瓣|DCM/i.test(notes)) {
+          rec.push(`**鮭魚＋南極磷蝦油**：補 **EPA/DHA** 護心抗發炎`, `**牛磺酸＋輔酶 Q10**：支持心肌能量（遵醫囑）`);
+          avoid.push(`**高豆類無穀飼料**：豌豆／扁豆為主易有 **DCM 心肌病**疑慮`, `**高鈉加工肉／湯汁**：會加重**心臟病**積水與負擔`);
+          tips.push(`**定期追蹤心超**：留意睡覺靜止呼吸次數是否 >30/分`);
+        }
+        if (/皮膚|過敏|搔癢|紅疹|異位/i.test(notes) || /抓癢/.test(logs)) {
+          rec.push(`**${novelLabel}**：**單一低敏蛋白**輪替，降低換季過敏`, `**熟牡蠣微量＋維E**：補**鋅**修復皮膚屏障`);
+          if (allergens.length > 0) avoid.push(`**已勾選過敏原（${allergens.slice(0, 4).join("、")}）**：避免誘發搔癢紅腫`);
+          avoid.push(`**複合調味零食／雞皮**：減少常見致敏蛋白與發炎`);
+          tips.push(`**換季試食法**：一次只換一種新食材，觀察 3～5 天`);
+        }
+        if (/支氣管|氣管|咳嗽|喘/i.test(notes) || /咳嗽/.test(logs)) {
+          rec.push(`**蒸南瓜泥＋綠花椰碎**：溫潤好吞、抗氧化護呼吸道`);
+          avoid.push(`**乾硬粉塵零食**：容易刺激支氣管引發**嗆咳**`);
+          tips.push(`**溫軟濕潤＋分 ${mealsN} 餐**：食材切極碎或飼料泡溫水防嗆`);
+        }
         if (/胰臟炎/.test(notes)) {
-          rec.push("低脂雞胸、鱈魚、巴沙魚", "櫛瓜、冬瓜、南瓜泥");
-          avoid.push("三層肉、雞皮、肥紅肉與過量油");
-          tips.push("嚴格低脂＋少量多餐", "油脂務必依獸醫建議控管");
+          rec.push(`**去皮白肉魚／雞胸**：嚴格低脂，搭櫛瓜冬瓜泥`);
+          avoid.push(`**三層肉／雞皮／過量油**：高脂會誘發**胰臟炎**`);
+          tips.push(`**嚴格控脂＋少量多餐**：油脂用量先與獸醫確認`);
         }
         if (/腎臟/.test(notes)) {
-          rec.push("優質好消化蛋白（適量）", "高水分瓜果蔬菜");
-          avoid.push("肝腎脾內臟與高磷食材", "鹹湯汁與調味海苔");
-          tips.push("定期追蹤血檢磷／腎指數", "務必確保充足飲水量");
+          rec.push(`**適量優質蛋白＋高水分瓜果**：減輕腎臟代謝負擔`);
+          avoid.push(`**肝腎脾內臟／高磷食品**：會加速腎指數惡化`);
+          tips.push(`**定期追蹤磷與腎指數**：務必維持充足飲水量`);
         }
         if (/糖尿病/.test(notes)) {
-          rec.push("高纖蔬菜（花椰菜、青江菜）", "瘦肉搭低升糖地瓜少量");
-          avoid.push("白飯白吐司與高糖水果");
-          tips.push("定時定量餵食配合醫師");
+          rec.push(`**高纖深綠蔬菜＋瘦肉**：穩血糖，搭極少量地瓜`);
+          avoid.push(`**白飯／吐司／高糖水果**：避免血糖劇烈波動`);
+          tips.push(`**定時定量餵食**：搭配獸醫胰島素與血糖曲線`);
         }
         if (/結石/.test(notes)) {
-          rec.push("高含水瓜果與清蒸白肉魚");
-          avoid.push("菠菜等高草酸葉菜");
-          tips.push("可在鮮食多加點原湯補水");
+          rec.push(`**高含水冬瓜／小黃瓜**：增加排尿稀釋結晶`);
+          avoid.push(`**菠菜等高草酸葉菜**：減少草酸鈣結石風險`);
+          tips.push(`**鮮食加點原湯**：提升每日總喝水量`);
         }
-        if (/腸胃炎/.test(notes)) {
-          rec.push("低脂雞胸、鱈魚、軟爛白粥");
-          avoid.push("高纖菇類、生冷與油膩食物");
-          tips.push("恢復期採少量多餐溫涼餵食");
+        if (/腸胃炎/.test(notes) || /軟便/.test(logs)) {
+          rec.push(`**清蒸白肉魚＋軟爛白粥**：溫和好消化護腸胃`);
+          avoid.push(`**高纖菇類／生冷油膩**：恢復期避免刺激腸道`);
+          tips.push(`**溫涼少量多餐**：便便穩定後再逐步加菜`);
         }
         if (/肝臟/.test(notes)) {
-          rec.push("優質好消化蛋白與南瓜");
-          avoid.push("高銅內臟（牛肝）與油炸物");
-          tips.push("內臟比例請先與獸醫確認");
+          rec.push(`**優質蛋白＋蒸南瓜**：溫和好代謝不增加肝負擔`);
+          avoid.push(`**高銅內臟（牛肝）與油炸物**：避免加重肝臟負荷`);
+          tips.push(`**內臟比例先問獸醫**：定期複查肝指數`);
         }
-        if (ageNum !== null && ageNum < 1) {
-          rec.push("高消化幼犬配方飼料搭熟軟肉");
-          tips.push("幼犬成長期鈣磷需求極高");
-        } else if (ageNum !== null && ageNum >= 10) {
-          rec.push("燉軟好嚼低脂肉與深綠菜泥");
-          tips.push("高齡犬建議少量多餐、顧關節");
+
+        if (allergens.length > 0 && !avoid.some((x) => x.includes("已勾選過敏原"))) {
+          avoid.push(`**忌口（${allergens.slice(0, 4).join("、")}）**：選購飼料鮮食務必避開`);
         }
-        if (rec.length === 0) rec.push("雞胸、牛腱、鮭魚輪替吃", "青江菜、紅蘿蔔、南瓜泥");
-        if (freshPct >= 70) tips.push("鮮食比例高，記得補鈣與 Omega-3");
-        else tips.push("可依 7 天換食表循序調整比例");
+        if (ageNum !== null && ageNum >= 10) {
+          rec.push(`**燉軟切碎低脂肉**：符合 **${ageNum} 歲高齡**牙口與消化`);
+          tips.push(`**${weightNum ? weightNum + " kg " : ""}體重管理**：控熱量減輕關節與心肺負擔`);
+        } else if (ageNum !== null && ageNum < 1) {
+          rec.push(`**幼犬主食搭熟軟肉**：顧足高鈣磷與成長熱量`);
+          tips.push(`**幼犬建議高比例幼犬糧**：避免自製微量元素不足`);
+        }
+        if (rec.length === 0) rec.push(`**${novelLabel}**：搭當季蒸熟蔬菜，輪替吃更均衡`);
+        if (avoid.length === 0) avoid.push(`**蔥蒜洋蔥／葡萄／巧克力／熟骨**：狗狗絕對禁忌`);
+        if (freshPct >= 70) tips.push(`**鮮食佔 ${freshPct}%**：記得補齊鈣粉、碘、VitE 與 Omega-3`);
+        if (tips.length === 0) tips.push(`**目前鮮食 ${freshPct}%・分 ${mealsN} 餐**：固定時間餵食更好吸收`);
 
         return {
           headline: notes
-            ? `已針對「${name}」的【${notes}】整理飲食重點`
-            : `已依「${name}」的年紀與鮮食比例整理日常建議`,
+            ? `針對「${name}」的【${notes}】量身整理重點`
+            : `依「${name}」${ageNum !== null ? ageNum + " 歲" : ""}${weightNum ? "・" + weightNum + " kg" : ""}整理飲食重點`,
           recommended: rec.slice(0, 4),
           avoid: avoid.slice(0, 4),
           tips: tips.slice(0, 4),
@@ -6407,6 +6451,7 @@
                     allergens: Array.isArray(profile.allergens) ? profile.allergens : [],
                     mealsPerDay: Number(profile.mealsPerDay) || 2,
                     freshRatio: Number(profile.freshRatio) || 0,
+                    recentLogs: getRecentHealthSummary(),
                   },
                 }),
               });
@@ -7278,7 +7323,7 @@
         ["label[for='dogNotes']", "備註", "Health Notes"],
         ["#petAddToggleBtn span", "＋ 新增狗狗", "＋ Add Dog"],
         // Home sections
-        ["#aiAdviceSection h2", "專屬飲食建議", "AI Diet Advice"],
+        ["#aiAdviceSection h2", "AI 專屬獸醫師", "AI Vet Advisor"],
         ["#aiAdviceBtnLabel", "產生飲食建議", "Generate Advice"],
         ["#aiAdviceGrid > div:nth-child(1) span", "優先推薦", "Recommended"],
         ["#aiAdviceGrid > div:nth-child(2) span", "建議避開", "Avoid"],
