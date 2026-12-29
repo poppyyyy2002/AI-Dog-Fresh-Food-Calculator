@@ -1468,9 +1468,15 @@
     }
 
     body.dark .allergen-chip-active {
-      background-color: rgba(255, 194, 220, 0.85) !important;
+      background-color: #FFC2DC !important;
       color: #111111 !important;
       border-color: transparent !important;
+    }
+
+    body.dark #allergenCountBadge,
+    body.dark .basic-info-badge {
+      background-color: #FFC2DC !important;
+      color: #111111 !important;
     }
 
     body.dark .allergen-chip:not(.allergen-chip-active) {
@@ -1586,8 +1592,12 @@
     }
 
     body.dark .weight-cal-day:not(.is-selected):not(.has-record):not(.has-log) {
-      background-color: #3A3A42 !important;
+      background-color: transparent !important;
       color: #F0F0F5 !important;
+    }
+
+    body.dark .weight-cal-day:not(.is-selected):not(.has-record):not(.has-log):hover {
+      background-color: rgba(255, 255, 255, 0.08) !important;
     }
 
     body.dark .weight-cal-day.has-log:not(.is-selected):not(.has-record) {
@@ -1818,7 +1828,7 @@
                   </div>
                 </div>
               </div>
-              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFC2DC]/60 text-[#111111]">基本資料</span>
+              <span class="basic-info-badge text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFC2DC] text-[#111111]">基本資料</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -2119,7 +2129,7 @@
             <div class="flex items-center gap-2">
               <h2 class="text-lg sm:text-xl font-extrabold text-[#111111] tracking-tight">過敏清單</h2>
               <span id="allergenCountBadge"
-                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFC2DC]/75 text-[#111111]">0 項</span>
+                class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFC2DC] text-[#111111]">0 項</span>
             </div>
             <p class="text-xs text-[#6E6E7A] mt-0.5">勾選後會在「配餐」與「食材表」自動提醒（每隻狗狗獨立保存）</p>
           </div>
@@ -5196,7 +5206,6 @@
         if (themeLabel) themeLabel.textContent = isDark ? "淺色模式" : "深色模式";
         if (iconMoon) iconMoon.classList.toggle("hidden", isDark);
         if (iconSun) iconSun.classList.toggle("hidden", !isDark);
-        if (typeof renderWeightTracker === "function") renderWeightTracker();
       }
 
       let savedTheme = "light";
@@ -5207,6 +5216,7 @@
         themeBtn.addEventListener("click", () => {
           const next = document.body.classList.contains("dark") ? "light" : "dark";
           applyTheme(next);
+          if (typeof renderWeightTracker === "function") renderWeightTracker();
           try { localStorage.setItem(THEME_KEY, next); } catch (e) { }
         });
       }
