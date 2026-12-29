@@ -2511,26 +2511,26 @@
         
 
         <!-- 3 張招牌 Pastel Bento 摘要卡 -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="pastel-card bg-[#DEC4FF] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">鮮食</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="pastel-card bg-[#DEC4FF] rounded-[26px] p-5 flex flex-col justify-between gap-3 min-h-[164px]">
+            <div class="text-[15px] font-extrabold text-[#111111]">鮮食</div>
             <div id="mealSummaryKcal"
-              class="text-[32px] font-extrabold text-[#111111] tracking-tight tabular-nums leading-none my-3">—</div>
-            <div id="mealSummaryMeta" class="text-xs text-[#111111]/80 leading-relaxed"></div>
+              class="text-[30px] font-extrabold text-[#111111] tracking-tight tabular-nums leading-none">—</div>
+            <div id="mealSummaryMeta" class="text-[12px] text-[#111111]/75 leading-snug"></div>
           </div>
 
-          <div class="pastel-card bg-[#B8F2B6] rounded-[28px] p-5 sm:p-6 flex flex-col justify-between gap-3 min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">飼料</div>
-            <div id="mealPairingTitle" class="text-[32px] font-extrabold text-[#111111] tracking-tight tabular-nums leading-[1.15]"></div>
+          <div class="pastel-card bg-[#B8F2B6] rounded-[26px] p-5 flex flex-col justify-between gap-3 min-h-[164px]">
+            <div class="text-[15px] font-extrabold text-[#111111]">飼料</div>
+            <div id="mealPairingTitle" class="text-[26px] font-extrabold text-[#111111] tracking-tight tabular-nums leading-[1.2]"></div>
             <button type="button" onclick="jumpToRecommendedKibble()"
-              class="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/85 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
+              class="self-start inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 text-[#111111] text-[11px] font-bold hover:bg-[#111111] hover:text-white transition cursor-pointer">
               <span>查看適合飼料 →</span>
             </button>
           </div>
 
-          <div class="pastel-card bg-[#B8E0FF] rounded-[28px] p-5 sm:p-6 flex flex-col gap-3 min-h-[156px]">
-            <div class="text-base font-extrabold text-[#111111]">缺乏的營養</div>
-            <div id="mealGapPills" class="grid grid-cols-2 gap-2 flex-1"></div>
+          <div class="pastel-card bg-[#B8E0FF] rounded-[26px] p-5 flex flex-col justify-between gap-3 min-h-[164px]">
+            <div class="text-[15px] font-extrabold text-[#111111]">缺乏的營養</div>
+            <div id="mealGapPills" class="grid grid-cols-2 gap-1.5"></div>
           </div>
         </div>
 
@@ -6322,9 +6322,9 @@
 
         if (mealGapPills) {
           if (gaps.length === 0) {
-            mealGapPills.innerHTML = `<span class="col-span-2 flex items-center justify-center px-3 py-3 rounded-full bg-[#111111] text-white text-sm font-extrabold">已涵蓋關鍵營養 ✓</span>`;
+            mealGapPills.innerHTML = `<span class="col-span-2 flex items-center justify-center h-9 px-3 rounded-full bg-[#111111] text-white text-xs font-bold">已涵蓋關鍵營養 ✓</span>`;
           } else {
-            mealGapPills.innerHTML = gaps.map((g, idx) => `<span class="${gaps.length % 2 === 1 && idx === gaps.length - 1 ? "col-span-2 " : ""}flex items-center justify-center px-3 py-2 min-h-[38px] rounded-full bg-white/90 text-[#111111] text-[13px] font-extrabold">${g.name}</span>`).join("");
+            mealGapPills.innerHTML = gaps.map((g, idx) => `<span class="${gaps.length % 2 === 1 && idx === gaps.length - 1 ? "col-span-2 " : ""}flex items-center justify-center h-8 px-2.5 rounded-full bg-white/90 text-[#111111] text-[12px] font-bold whitespace-nowrap">${g.name}</span>`).join("");
           }
         }
 
