@@ -1293,6 +1293,26 @@
       color: #111111 !important;
     }
 
+    body.dark #kibbleGuidePanels .kibble-brand-pill[class*="bg-[#FFBE98]"] {
+      background-color: #FFBE98 !important;
+      color: #111111 !important;
+    }
+
+    body.dark #kibbleGuidePanels .kibble-brand-pill[class*="bg-[#FFF0A6]"] {
+      background-color: #FFF0A6 !important;
+      color: #111111 !important;
+    }
+
+    body.dark #kibbleGuidePanels .kibble-brand-pill[class*="bg-[#FFC2DC]"] {
+      background-color: #FFC2DC !important;
+      color: #111111 !important;
+    }
+
+    body.dark #kibbleGuidePanels .kibble-brand-pill[class*="bg-[#B8E0FF]"] {
+      background-color: #B8E0FF !important;
+      color: #111111 !important;
+    }
+
     body.dark .kibble-brand-pill.pill-match {
       background-color: #111111 !important;
       color: #FFF0A6 !important;
@@ -1395,7 +1415,7 @@
     }
 
     body.dark .meal-transition-box {
-      background-color: #2C2C32 !important;
+      background-color: transparent !important;
     }
 
     body.dark #mealCopyFallbackArea {
@@ -1469,11 +1489,49 @@
     }
 
     body.dark #mealNutritionBar,
+    body.dark #mealsSplitBar,
     body.dark #allergenSection,
     body.dark #weightTrackerSection,
     body.dark #onboardingBanner {
       background-color: #1D1D21 !important;
       border-color: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    body.dark #mealsSplitBar > div > span {
+      color: #F5F5F7 !important;
+    }
+
+    body.dark #mealsSplitBar .meals-split-stat {
+      color: #111111 !important;
+    }
+
+    body.dark #mealsSplitBar .meals-split-stat strong,
+    body.dark #mealsSplitBar .meals-split-stat span {
+      color: #111111 !important;
+    }
+
+    body.dark #weightDeltaBadge {
+      color: #111111 !important;
+    }
+
+    body.dark #weightChartSvg polyline {
+      stroke: #B8E0FF !important;
+    }
+
+    body.dark #weightChartSvg circle {
+      fill: #B8E0FF !important;
+    }
+
+    body.dark #weightChartSvg text:nth-of-type(odd) {
+      fill: #B8E0FF !important;
+    }
+
+    body.dark #weightChartSvg text:nth-of-type(even) {
+      fill: #D4D4DC !important;
+    }
+
+    body.dark #weightMiniCalWrap .weight-cal-legend-selected {
+      background-color: #FFFFFF !important;
     }
 
     body.dark .weight-pill {
@@ -1523,9 +1581,18 @@
       color: #111111 !important;
     }
 
-    body.dark #weightMiniCalTitle,
-    body.dark .weight-cal-day:not(.is-selected):not(.has-record) {
+    body.dark #weightMiniCalTitle {
       color: #E8E8EE !important;
+    }
+
+    body.dark .weight-cal-day:not(.is-selected):not(.has-record):not(.has-log) {
+      background-color: #3A3A42 !important;
+      color: #F0F0F5 !important;
+    }
+
+    body.dark .weight-cal-day.has-log:not(.is-selected):not(.has-record) {
+      background-color: #FFF0A6 !important;
+      color: #111111 !important;
     }
 
     body.dark .weight-cal-nav {
@@ -2097,7 +2164,7 @@
               <span class="inline-flex items-center gap-1"><span
                   class="w-2.5 h-2.5 rounded-full bg-[#B8E0FF]"></span>已紀錄</span>
               <span class="inline-flex items-center gap-1"><span
-                  class="w-2.5 h-2.5 rounded-full bg-[#111111]"></span>已選擇</span>
+                  class="weight-cal-legend-selected w-2.5 h-2.5 rounded-full bg-[#111111]"></span>已選擇</span>
             </div>
           </div>
 
@@ -2270,7 +2337,7 @@
         </div>
 
         <!-- 每餐份量拆分（1 / 2 / 3 餐） -->
-        <div
+        <div id="mealsSplitBar"
           class="bg-white rounded-[28px] p-5 border border-black/[0.04] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <span class="text-sm font-extrabold text-[#111111]">每天分幾餐餵？</span>
@@ -2287,11 +2354,11 @@
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2.5 text-xs font-bold tabular-nums">
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B8F2B6] text-[#111111]">
+            <span class="meals-split-stat inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B8F2B6] text-[#111111]">
               <span class="w-2 h-2 rounded-full bg-[#111111]"></span>
               <span>每餐鮮食 <strong id="perMealFreshKcal">—</strong></span>
             </span>
-            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B8E0FF] text-[#111111]">
+            <span class="meals-split-stat inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#B8E0FF] text-[#111111]">
               <span class="w-2 h-2 rounded-full bg-[#111111]"></span>
               <span>每餐飼料 <strong id="perMealKibbleGrams">—</strong></span>
             </span>
@@ -5129,6 +5196,7 @@
         if (themeLabel) themeLabel.textContent = isDark ? "淺色模式" : "深色模式";
         if (iconMoon) iconMoon.classList.toggle("hidden", isDark);
         if (iconSun) iconSun.classList.toggle("hidden", !isDark);
+        if (typeof renderWeightTracker === "function") renderWeightTracker();
       }
 
       let savedTheme = "light";
@@ -7288,7 +7356,7 @@
             : hasRec
               ? "has-record bg-[#B8E0FF] text-[#111111] font-extrabold"
               : hasLog
-                ? "bg-[#FFF0A6] text-[#111111] font-extrabold"
+                ? "has-log bg-[#FFF0A6] text-[#111111] font-extrabold"
                 : "bg-white/75 text-[#555560] hover:bg-white font-bold";
           const ring = isToday && !isSel ? "ring-2 ring-[#111111]/35" : "";
           const tip = hasRec ? ` title="${ds}：${recMap[ds].toFixed(1)} kg${hasLog ? "（含紀錄）" : ""}"` : (hasLog ? ` title="${ds}：已記錄吃飯狀況"` : "");
