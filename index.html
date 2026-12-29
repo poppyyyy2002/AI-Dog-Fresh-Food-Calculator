@@ -1289,6 +1289,16 @@
       color: #FFFFFF !important;
     }
 
+    body.dark #kibbleGuidePanels tbody td {
+      color: #F5F5F7 !important;
+    }
+
+    body.dark #transitionToggleBtn .transition-cal-icon,
+    body.dark .smart-analysis-badge {
+      background-color: #FFF0A6 !important;
+      color: #111111 !important;
+    }
+
     body.dark .kibble-brand-pill {
       color: #111111 !important;
     }
@@ -2383,7 +2393,7 @@
           <button id="transitionToggleBtn" type="button" aria-expanded="true"
             class="w-full flex items-center justify-between gap-3 text-left cursor-pointer focus:outline-none">
             <div class="flex items-center gap-2.5 min-w-0">
-              <span class="shrink-0 w-8 h-8 rounded-full bg-[#FFF0A6] text-[#111111] flex items-center justify-center">
+              <span class="transition-cal-icon shrink-0 w-8 h-8 rounded-full bg-[#FFF0A6] text-[#111111] flex items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                   stroke-linecap="round" stroke-linejoin="round">
                   <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -2422,7 +2432,7 @@
           <div>
             <div class="flex items-center gap-2.5">
               <h2 class="text-xl sm:text-2xl font-extrabold text-[#111111] tracking-tight">食材搭配</h2>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6]/70 text-[#111111]">智慧分析</span>
+              <span class="smart-analysis-badge text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0A6] text-[#111111]">智慧分析</span>
             </div>
             <p class="text-xs text-[#6E6E7A] mt-1">輸入或點選食材，自動計算份量、營養與缺口</p>
           </div>
@@ -7233,18 +7243,18 @@
       // 過敏原 / 忌口清單
       const COMMON_ALLERGENS = ["雞肉", "牛肉", "豬肉", "鴨肉", "魚類", "海鮮", "蛋", "乳製品", "大豆", "小麥", "玉米", "羊肉"];
       const ALLERGEN_REGEX = {
-        "雞肉": /雞/,
-        "牛肉": /牛/,
+        "雞肉": /(?<!火)雞(?!蛋)/,
+        "牛肉": /牛(?!奶|蒡|磺酸)/,
         "豬肉": /豬/,
-        "鴨肉": /鴨/,
-        "魚類": /魚|鮭|鮪|鯛|鯖|鱈|秋刀|沙丁|鱸|巴沙/,
-        "海鮮": /蝦|蟹|貝|蛤|蚵|牡蠣|魷|透抽|小卷|干貝|海/,
-        "蛋": /蛋(?!殼)/,
-        "乳製品": /奶|乳|起司|優格/,
-        "大豆": /豆(?!芽|季|苗)/,
-        "小麥": /麥|麵|吐司/,
+        "鴨肉": /鴨(?!蛋)/,
+        "魚類": /鮭|鮪|鯛|鯖|鱈|秋刀|沙丁|鱸|巴沙|多利|比目|虱目|鬼頭刀|旗魚|白帶魚|吳郭魚|午仔魚|柳葉魚|竹筴魚|香魚|鰹魚|鯷魚|脂肪魚|生魚片|魚丸|魚刺|魚鬆|鹽漬魚|(?<![墨魷章])魚/,
+        "海鮮": /蝦|蟹|貝|蛤|蚵|牡蠣|魷|透抽|小卷|干貝|墨魚|淡菜|花枝|章魚|軟絲|生蠔|扇貝|龍蝦|生食海鮮/,
+        "蛋": /(?<!膠原)蛋(?!殼)/,
+        "乳製品": /奶|乳(?!鴿)|起司|優格/,
+        "大豆": /大豆|毛豆|豆腐|豆漿|豆干|豆皮|納豆|黑豆/,
+        "小麥": /小麥|白吐司|吐司|麵包|麵團|麵條|泡麵|義大利麵|通心粉/,
         "玉米": /玉米/,
-        "羊肉": /羊/,
+        "羊肉": /羊(?!奶)/,
       };
       function getPetAllergens() {
         if (!Array.isArray(profile.allergens)) profile.allergens = [];
