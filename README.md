@@ -21,7 +21,7 @@
 
 ---
 
-## 核心功能
+## 功能
 
 | 模組 | 說明 |
 | :--- | :--- |
@@ -87,7 +87,7 @@ AI-Dog-Fresh-Food-Calculator/
 
 ---
 
-## 技術棧
+## 技術
 
 - **Frontend**：HTML5、Tailwind CSS（CDN）、Vanilla JavaScript（零建置架構）、HTML5 Canvas、SVG
 - **Backend / Proxy**：Cloudflare Workers（Serverless Edge Function）
